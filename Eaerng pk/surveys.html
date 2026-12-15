@@ -1,11 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Surveys - EarnPK</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0a120a;color:#fff;padding-bottom:90px}
+.top{position:sticky;top:0;background:#0a120a;padding:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1a3d2a}
+.top b{font-size:24px;color:#facc15}.top b span{color:#fff}
+.top .bal{background:#facc15;color:#000;padding:8px 15px;border-radius:20px;font-weight:900}
+.banner{background:linear-gradient(135deg,#14532d,#0a2e1a);border:1px solid #22c55e;border-radius:15px;padding:18px;margin:15px}
+.banner h2{color:#facc15}
+.banner p{color:#d1d5db;font-size:14px;margin-top:5px}
+.banner .tag{background:#facc15;color:#000;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:900;display:inline-block;margin-top:10px}
+.card{background:#14281a;border:1px solid #1a3d2a;border-radius:15px;padding:15px;margin:0 15px 12px;display:flex;justify-content:space-between;align-items:center}
+.card b{font-size:16px}
+.card small{color:#9ca3af}
+.card .reward{color:#facc15;font-weight:900;margin-top:4px}
+.btn{background:#374151;color:#fff;border:none;padding:10px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn.live{background:#facc15;color:#000}
+.done{background:#22c55e!important;color:#fff!important}
+.balance{margin:0 15px;background:#14281a;border:1px solid #22c55e;border-radius:15px;padding:18px;text-align:center}
+.balance h1{color:#facc15;font-size:36px;margin:5px 0}
+/* GREEN THEME BOTTOM - 70px */
+.bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a120a !important;border-top:1px solid #22c55e !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
+.bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important;line-height:1.2 !important}
+.bottom div.active{color:#facc15 !important}
+.bottom span{font-size:28px !important;display:block !important;line-height:1 !important}
+.popup{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.9);z-index:200;padding:15px}
+.popup .box2{background:#14281a;border:1px solid #22c55e;border-radius:15px;padding:18px;margin-top:40px;text-align:center}
+.popup select{width:100%;padding:10px;border-radius:10px;margin-bottom:8px;background:#0a120a;color:#fff;border:1px solid #22c55e}
+.claim{background:#facc15;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:12px;color:#000}
+.close{background:#ef4444;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top"><b>💰 Earn<span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
+
 <div class="banner">
 <h2>📋 Surveys 💰</h2>
 <p>Share your opinions and earn rewards with EarnPK!</p>
 <span class="tag">🚀 COMING SOON</span>
 </div>
 
-<div style="text-align:center; padding:30px 15px;">
-<h1 style="font-size:40px;">🚀</h1>
-<h2 style="color:#facc15; margin:10px 0;">Coming Soon!</h2>
-<p style="color:#cbd5e1; font-size:15px;">Surveys bohat jald start hone wale hain.<br>Thora wait karo, phir roz Surveys se kamao!</p>
+<div class="balance"><p>Total Balance</p><h1 id="total">Rs 0.00</h1><p>Today Earning: Rs <span id="today">0</span></p></div>
+
+<div style="height:15px"></div>
+<div class="card"><div><b>📋 Survey 1 - General Questions</b><br><small>Answer simple questions.</small><div class="reward">Reward: 20 Points</div></div><button class="btn live" onclick="alert('Coming Soon! 🚀')">Coming Soon</button></div>
+<div class="card"><div><b>⭐ Survey 2 - Your Interests</b><br><small>Tell us about your interests.</small><div class="reward">Reward: 30 Points</div></div><button class="btn live" onclick="alert('Coming Soon! 🚀')">Coming Soon</button></div>
+<div class="card"><div><b>🌍 Survey 3 - General Feedback</b><br><small>Share your feedback.</small><div class="reward">Reward: 50 Points</div></div><button class="btn live" onclick="alert('Coming Soon! 🚀')">Coming Soon</button></div>
+<div class="card"><div><b>💡 Survey 4 - Daily Opinion</b><br><small>Quick 1 min survey.</small><div class="reward">Reward: 15 Points</div></div><button class="btn live" onclick="alert('Coming Soon! 🚀')">Coming Soon</button></div>
+
+<div class="popup" id="popup"><div class="box2">
+<h3 id="surveyTitle" style="color:#facc15">Survey 📝</h3>
+<p style="margin:12px 0">Q1: Do you use Easypaisa?</p><select><option>Yes</option><option>No</option></select>
+<p style="margin:8px 0">Q2: Do you watch YouTube daily?</p><select><option>Yes</option><option>No</option></select>
+<p style="margin:8px 0">Q3: Do you like EarnPK App?</p><select><option>Yes</option><option>Very Much</option></select>
+<button class="claim" onclick="claimSurvey()">Submit Survey ✅</button>
+<br><button class="close" onclick="closePopup()">Close ❌</button>
+</div></div>
+
+<div class="bottom">
+<div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
+<div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
+<div onclick="location.href='plans.html'"><span>💎</span>Plans</div>
+<div onclick="location.href='referrals.html'"><span>👥</span>Refer</div>
+<div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
 </div>
+
+<script>
+let balance = Number(localStorage.getItem('balance') || 0);
+let today = Number(localStorage.getItem('today') || 0);
+let doneSurveys = JSON.parse(localStorage.getItem('doneSurveys') || '[]');
+let currentBtn=null, currentAmount=0;
+function show(){ document.getElementById('bal').innerText='Rs '+balance+'.00'; document.getElementById('total').innerText='Rs '+balance+'.00'; document.getElementById('today').innerText=today; document.querySelectorAll('.card .btn').forEach((b,i)=>{ if(doneSurveys.includes(i)){ b.innerText='Done ✅'; b.classList.add('done'); } }); }
+show();
+function openSurvey(btn, amount){
+  let allBtns=Array.from(document.querySelectorAll('.card .btn'));
+  let index=allBtns.indexOf(btn);
+  if(doneSurveys.includes(index)){ alert('Ye survey aaj ho chuka hai!'); return; }
+  currentBtn=btn; currentAmount=amount;
+  document.getElementById('surveyTitle').innerText='Survey - Rs '+amount+' 📝';
+  document.getElementById('popup').style.display='block';
+}
+function claimSurvey(){
+  let allBtns=Array.from(document.querySelectorAll('.card .btn'));
+  let index=allBtns.indexOf(currentBtn);
+  balance+=currentAmount; today+=currentAmount; doneSurveys.push(index);
+  localStorage.setItem('balance',balance); localStorage.setItem('today',today); localStorage.setItem('doneSurveys',JSON.stringify(doneSurveys));
+  show(); closePopup(); alert('Mubarak! Rs '+currentAmount+' mil gaye!');
+}
+function closePopup(){ document.getElementById('popup').style.display='none'; }
+</script>
+</body>
+</html>
