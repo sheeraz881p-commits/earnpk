@@ -89,11 +89,13 @@ function goPayment(name, price){
       let users = snap.val() || {};
       let foundKey = null;
       Object.entries(users).forEach(([key,u])=>{
-        let matchEmail = myEmail && u.email && u.email.toLowerCase() === myEmail;
-        let matchPhone = myPhone && u.phone && u.phone === myPhone;
-        let matchName = myName && u.name && u.name.toLowerCase() === myName;
-        if(matchEmail || matchPhone || matchName){ foundKey = key; }
+        if(myEmail && u.email && u.email.toLowerCase() === myEmail) foundKey = key;
       });
+      if(!foundKey){
+        Object.entries(users).forEach(([key,u])=>{
+          if(myPhone && u.phone && u.phone === myPhone) foundKey = key;
+        });
+      }
       if(foundKey){
         db.ref('users/'+foundKey).update({plan: 'Free Plan - Active', activatedAt: new Date().toLocaleString(), pendingPlan: '', pendingStatus: ''});
         alert('Free Plan Activated! Now Tasks Are Unlocked!');
@@ -119,14 +121,23 @@ function setActivated(planName){
 }
 function setPending(planName){
   let btn = document.getElementById('btn-'+planName);
-  // AGAR PEHLE SE ACTIVATED HAI TO PENDING NAHI DIKHANA - YEHI FIX HAI
-  if(btn && btn.classList.contains('activated')) return;
-  if(btn){
+  if(btn && !btn.classList.contains('activated')){
     btn.innerText = 'Pending...';
     btn.classList.add('pending');
     btn.disabled = true;
     btn.onclick = null;
   }
+}
+function resetAllButtons(){
+  document.querySelectorAll('.buy').forEach(b=>{
+    b.classList.remove('activated','pending');
+    b.disabled = false;
+  });
+  document.getElementById('btn-Free Plan').innerText = 'Claim Free';
+  document.querySelectorAll('.buy').forEach(b=>{
+    if(b.id !== 'btn-Free Plan') b.innerText = 'Buy Now';
+  });
+  document.querySelectorAll('.expiry').forEach(e=>{ e.style.display='none'; e.innerText=''; });
 }
 let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
 let myPhone = localStorage.getItem('userPhone') || '';
@@ -134,44 +145,62 @@ let myName = (localStorage.getItem('userName') || '').toLowerCase();
 if(myEmail || myPhone){
   db.ref('users').on('value',(snap)=>{
     let users = snap.val() || {};
-    Object.values(users).forEach((u)=>{
-      let matchEmail = myEmail && u.email && u.email.toLowerCase() === myEmail;
-      let matchPhone = myPhone && u.phone && u.phone === myPhone;
-      let matchName = myName && u.name && u.name.toLowerCase() === myName;
-      if(matchEmail || matchPhone || matchName){
-        if(u.balance !== undefined){
-          document.getElementById('bal').innerText='Rs '+u.balance+'.00';
-          localStorage.setItem('balance', u.balance);
-        }
-        // PEHLE ACTIVE CHECK KARO - PHIR PENDING
-        let isActive = false;
-        let activePlan = '';
-        if(u.plan && u.plan.includes('Active')){
-          if(u.plan.includes('Free Plan')) activePlan = 'Free Plan';
-          if(u.plan.includes('Basic Plan')) activePlan = 'Basic Plan';
-          if(u.plan.includes('Pro Plan')) activePlan = 'Pro Plan';
-          if(u.plan.includes('Premium Plan')) activePlan = 'Premium Plan';
-          if(u.plan.includes('Gold Plan')) activePlan = 'Gold Plan';
-          if(u.plan.includes('Diamond Plan')) activePlan = 'Diamond Plan';
-          if(activePlan){
-            isActive = true;
-            setActivated(activePlan);
-            let act = u.activatedAt || u.date;
-            if(act) showExpiryAfterBuy(activePlan, act);
-          }
-        }
-        // AGAR ACTIVE NAHI HAI TAB HI PENDING DIKHAO
-        if(!isActive){
-          if(u.pendingPlan && u.pendingStatus === 'Pending'){
-            setPending(u.pendingPlan);
-          }
-          if(u.plan && u.plan.includes('Pending')){
-            let p = u.plan.replace(' - Pending','').trim();
-            setPending(p);
+    // FIX: SIRF 1 USER LO - DUPLICATE WALON KO IGNORE KARO
+    // PEHLE EMAIL SE EXACT MATCH DHOONDO
+    let myUser = null;
+    let myKey = null;
+    Object.entries(users).forEach(([key,u])=>{
+      if(myEmail && u.email && u.email.toLowerCase() === myEmail){
+        // AGAR 2 USER MILEN TO JO LATEST HAI WO LO (jis me pending ya active hai)
+        if(!myUser) { myUser = u; myKey = key; }
+        else {
+          // LATEST WALA CHUNO - JIS ME PENDING/ACTIVE HAI
+          if((u.pendingStatus === 'Pending' || (u.plan && u.plan.includes('Active'))) && !(myUser.pendingStatus === 'Pending' || (myUser.plan && myUser.plan.includes('Active')))){
+            myUser = u; myKey = key;
           }
         }
       }
     });
+    // AGAR EMAIL SE NA MILA TO PHONE SE DHOONDO
+    if(!myUser){
+      Object.entries(users).forEach(([key,u])=>{
+        if(myPhone && u.phone && u.phone === myPhone){ myUser = u; myKey = key; }
+      });
+    }
+    if(!myUser) return;
+    // PEHLE SAB BUTTON RESET KARO - TAKE PURANA PENDING NA RAHE
+    resetAllButtons();
+    let u = myUser;
+    if(u.balance !== undefined){
+      document.getElementById('bal').innerText='Rs '+u.balance+'.00';
+      localStorage.setItem('balance', u.balance);
+    }
+    // 1. ACTIVE HAI TO SIRF WO HI ACTIVATED DIKHAO - BAAKI SAB BUY NOW
+    if(u.plan && u.plan.includes('Active')){
+      let pName = '';
+      if(u.plan.includes('Free Plan')) pName = 'Free Plan';
+      if(u.plan.includes('Basic Plan')) pName = 'Basic Plan';
+      if(u.plan.includes('Pro Plan')) pName = 'Pro Plan';
+      if(u.plan.includes('Premium Plan')) pName = 'Premium Plan';
+      if(u.plan.includes('Gold Plan')) pName = 'Gold Plan';
+      if(u.plan.includes('Diamond Plan')) pName = 'Diamond Plan';
+      if(pName){
+        setActivated(pName);
+        let act = u.activatedAt || u.date;
+        if(act) showExpiryAfterBuy(pName, act);
+      }
+      return;
+    }
+    // 2. ACTIVE NAHI HAI TO SIRF PENDING WALA PENDING DIKHAO - BAAKI SAB BUY NOW
+    if(u.pendingPlan && u.pendingStatus === 'Pending'){
+      setPending(u.pendingPlan);
+      return;
+    }
+    if(u.plan && u.plan.includes('Pending')){
+      let p = u.plan.replace(' - Pending','').trim();
+      setPending(p);
+      return;
+    }
   });
 }
 </script>
