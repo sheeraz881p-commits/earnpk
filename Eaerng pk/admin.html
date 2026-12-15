@@ -2,336 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarnPK - Admin Panel</title>
-<!-- ===== PWA - APP JESA BANANE KE LIYE - DESIGN KO KUCH NAHI KAREGA ===== -->
-<meta name="theme-color" content="#0f172a">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="EarnPK Admin">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Admin Panel - EarnPK</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0f172a;color:#fff;display:flex;min-height:100vh}
-.sidebar{width:230px;background:#1e293b;padding:20px;position:fixed;height:100vh}
-.sidebar h2{color:#22c55e;font-size:22px;margin-bottom:30px}
-.sidebar button{display:block;width:100%;padding:12px;text-align:left;background:none;border:none;color:#cbd5e1;font-size:15px;cursor:pointer;border-radius:8px;margin-bottom:5px}
-.sidebar button.active,.sidebar button:hover{background:#22c55e;color:#fff}
-.main{flex:1;margin-left:230px;padding:20px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
-.card{background:#1e293b;padding:20px;border-radius:12px;text-align:center}
-.card h3{font-size:13px;color:#94a3b8}
-.card b{font-size:26px;color:#22c55e}
-.section{background:#1e293b;padding:20px;border-radius:12px;display:none}
-.section.active{display:block}
-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
-th,td{padding:12px 8px;text-align:left;border-bottom:1px solid #334155;word-break:break-all}
-th{color:#94a3b8}
-.approve{background:#22c55e;color:#fff;border:none;padding:7px 12px;border-radius:6px;cursor:pointer}
-.reject{background:#ef4444;color:#fff;border:none;padding:7px 12px;border-radius:6px;cursor:pointer;margin-left:5px}
-#status{margin-top:10px;padding:10px;background:#0f172a;border-radius:8px;font-size:14px}
-input{padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;width:100%;margin-bottom:10px}
-#lockScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#0f172a;z-index:9999;display:flex;align-items:center;justify-content:center}
-.lockBox{background:#1e293b;padding:30px;border-radius:12px;width:320px;text-align:center}
-.lockBox h2{color:#22c55e;margin-bottom:15px}
-.lockBox button{background:#22c55e;color:#fff;border:none;padding:12px;width:100%;border-radius:8px;cursor:pointer;font-size:16px;margin-top:10px}
-.badge{background:#facc15;color:#000;font-size:11px;font-weight:bold;padding:2px 7px;border-radius:20px;margin-left:5px}
-/* ===== VIP CONFIRM MODAL - SIRF YE NAYA HAI ===== */
-#vipModal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10000;padding:15px}
-#vipModal.show{display:flex}
-.vipBox{background:linear-gradient(180deg,#1e293b,#0f172a);border:2px solid #facc15;border-radius:18px;padding:28px 24px;width:360px;max-width:95%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.vipBox .vipIcon{font-size:48px;margin-bottom:10px}
-.vipBox h3{font-size:20px;color:#facc15;margin:0 0 8px}
-.vipBox p{color:#cbd5e1;font-size:14px;line-height:1.6;margin:0 0 20px}
-.vipBtns{display:flex;gap:10px}
-.vipBtns button{flex:1;padding:12px;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
-#vipYes{background:#22c55e;color:#fff}
-#vipYes.rejectMode{background:#ef4444}
-#vipNo{background:#334155;color:#fff}
-@media(max-width:768px){.sidebar{width:100%;position:relative;height:auto}.main{margin-left:0}.cards{grid-template-columns:repeat(2,1fr)}body{flex-direction:column}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#051040;color:#fff;padding-bottom:90px}
+.top{position:sticky;top:0;background:#051040;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:24px;color:#facc15}.top b span{color:#fff}
+.top .bal{background:#ef4444;color:#fff;padding:8px 15px;border-radius:20px;font-weight:900}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px}
+.grid div{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;text-align:center}
+.grid b{color:#facc15;font-size:24px;display:block;margin-top:4px}
+.tabs{display:flex;gap:8px;margin:15px;overflow-x:auto}
+.tabs button{background:#132a7a;color:#fff;border:1px solid #facc15;padding:10px 20px;border-radius:20px;cursor:pointer;white-space:nowrap}
+.tabs button.active{background:#facc15;color:#000;font-weight:900}
+.list{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;margin:15px}
+.list h3{color:#facc15;margin-bottom:10px}
+.item{border:1px solid #1e3a8a;border-radius:10px;padding:12px;margin-bottom:10px}
+.item b{font-size:15px}
+.item p{color:#cbd5e1;font-size:13px;margin:3px 0}
+.btnRow{display:flex;gap:8px;margin-top:8px}
+.approve{background:#22c55e;color:#fff;border:none;padding:8px 16px;border-radius:10px;font-weight:900;cursor:pointer;flex:1}
+.reject{background:#ef4444;color:#fff;border:none;padding:8px 16px;border-radius:10px;font-weight:900;cursor:pointer;flex:1}
+.loginBox{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;margin:30px 15px;text-align:center}
+.loginBox input{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0}
+.loginBox button{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;cursor:pointer}
+.bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
+.bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important}
+.bottom div.active{color:#facc15 !important}
+.bottom span{font-size:28px !important;display:block !important}
 </style>
 </head>
 <body>
+<div class="top"><b>🛡️ Admin<span> Panel</span></b><div class="bal">ADMIN</div></div>
 
-<div id="lockScreen">
-<div class="lockBox">
-<h2>🔒 EarnPK Admin</h2>
-<p style="color:#94a3b8;margin-bottom:15px">Admin Login</p>
-<input type="text" id="adminUser" placeholder="User Name">
-<input type="password" id="adminPass" placeholder="Password">
-<button onclick="checkAdmin()">Unlock</button>
-<p id="lockMsg" style="color:#ef4444;margin-top:10px;font-size:13px"></p>
-</div>
-</div>
-
-<!-- VIP CONFIRM POPUP -->
-<div id="vipModal">
-<div class="vipBox">
-<div class="vipIcon" id="vipIcon">💎</div>
-<h3 id="vipTitle">Confirm Karo</h3>
-<p id="vipMsg">Kya aap confirm karna chahte hain?</p>
-<div class="vipBtns">
-<button id="vipYes" onclick="vipConfirmYes()">✅ Yes, Karo</button>
-<button id="vipNo" onclick="closeVipModal()">Cancel</button>
-</div>
+<div id="loginDiv">
+<div class="loginBox">
+<h2 style="color:#facc15">Admin Login 🔐</h2>
+<p style="color:#cbd5e1;font-size:14px;margin:8px 0">Only Admin Can Login</p>
+<input type="password" id="adminPass" placeholder="Enter Admin Password">
+<button onclick="adminLogin()">Login ✅</button>
+<p style="color:#cbd5e1;font-size:12px;margin-top:10px">Default Password: admin123<br>Baad me badal lena</p>
 </div>
 </div>
 
-<div class="sidebar">
-<h2>💰 EarnPK Admin</h2>
-<button class="active" onclick="show('dash',this)">📊 Dashboard</button>
-<button onclick="show('users',this)">👥 Users</button>
-<button onclick="show('plans',this)">💎 Plan Requests <span id="planPendBadge" class="badge" style="display:none">0</span></button>
-<button onclick="show('withdraw',this)">💸 Withdrawals</button>
-<button onclick="show('settings',this)">⚙️ Settings</button>
+<div id="adminDiv" style="display:none">
+<div class="grid">
+<div><p>Total Users</p><b id="totalUsers">1</b></div>
+<div><p>Pending Payments</p><b id="pendingPay">0</b></div>
+<div><p>Pending Withdraw</p><b id="pendingWith">0</b></div>
+<div><p>Total Earning</p><b id="totalEarn">Rs 0</b></div>
 </div>
 
-<div class="main">
-<div class="top"><h1>Admin Panel</h1><span>Admin</span></div>
-
-<div id="dash" class="section active">
-<div class="cards">
-<div class="card"><h3>Total Users</h3><b id="totalUsers">0</b></div>
-<div class="card"><h3>Total Balance</h3><b id="totalBal">0 Rs</b></div>
-<div class="card"><h3>Pending Withdraw</h3><b id="totalPend">0</b></div>
-<div class="card"><h3>Total Withdraw</h3><b id="totalWith">0</b></div>
-</div>
-<div id="status">Connecting...</div>
+<div class="tabs">
+<button class="active" onclick="showTab('payments',this)">💎 Payments</button>
+<button onclick="showTab('withdraw',this)">💸 Withdrawals</button>
+<button onclick="showTab('users',this)">👥 Users</button>
 </div>
 
-<div id="users" class="section">
-<h2>All Users</h2>
-<table id="usersTable"></table>
+<div class="list" id="paymentsList">
+<h3>💎 Plan Payments</h3>
+<div id="payItems"><p style="color:#cbd5e1">No payments yet.</p></div>
 </div>
 
-<div id="plans" class="section">
-<h2>💎 Plan Requests</h2>
-<p style="color:#94a3b8;font-size:13px;margin-top:5px">User ne jo Plan khareeda hai, yahan se Approve / Reject karo. Approve karte hi uska Plan Active ho jayega.</p>
-<button class="approve" onclick="loadData()" style="margin-top:10px">🔄 Refresh</button>
-<table id="plansTable"></table>
+<div class="list" id="withdrawList" style="display:none">
+<h3>💸 Withdraw Requests</h3>
+<div id="withItems"><p style="color:#cbd5e1">No withdraw requests yet.</p></div>
 </div>
 
-<div id="withdraw" class="section">
-<h2>Withdrawal Requests</h2>
-<table id="withTable"></table>
+<div class="list" id="usersList" style="display:none">
+<h3>👥 Users</h3>
+<div id="userItems"></div>
 </div>
 
-<div id="settings" class="section">
-<h2>Settings</h2>
-<p style="margin-top:10px;color:#94a3b8">Supabase Connected: <span id="connText">Checking...</span></p>
+<button onclick="adminLogout()" style="background:#ef4444;color:#fff;border:none;padding:12px;width:calc(100% - 30px);margin:0 15px;border-radius:20px;font-weight:900;cursor:pointer">Logout 🚪</button>
 </div>
+
+<div class="bottom">
+<div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
+<div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
+<div onclick="location.href='plans.html'"><span>💎</span>Plans</div>
+<div onclick="location.href='referrals.html'"><span>👥</span>Refer</div>
+<div onclick="location.href='settings.html'"><span>⚙️</span>Settings</div>
 </div>
 
 <script>
-const SUPABASE_URL = "https://uqnrhiuaodonxzptblsc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_mv0En3uT3rTA1GOFiBEgcQ_bdZ9UGwb";
-const ADMIN_USER = "sheeraz888";
-const ADMIN_PASSWORD = "Sheeraz888@";
+let payments = JSON.parse(localStorage.getItem('payments') || '[]');
+let withdraws = JSON.parse(localStorage.getItem('withdraws') || '[]');
+let userName = localStorage.getItem('userName') || 'Sheeraz Ahmed';
+let userEmail = localStorage.getItem('userEmail') || 'sheeraz@email.com';
+let userPhone = localStorage.getItem('userPhone') || '03440000000';
 
-// ===== STEP 3 - VIP SIDE NOTIFICATION - SIRF YE NAYA HAI, BACKGROUND KO KUCH NAHI KAREGA =====
-function showVipNotify(msg, type){
-var old = document.getElementById('vipSideNotify');
-if(old) old.remove();
-var isError = (type === 'error');
-var div = document.createElement('div');
-div.id = 'vipSideNotify';
-div.style.cssText = "position:fixed;top:20px;right:20px;z-index:10001;max-width:320px;background:#0a1f14;border:2px solid #facc15;border-left:6px solid #22c55e;border-radius:14px;padding:14px 16px;color:white;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Arial,sans-serif;";
-var icon = isError ? '❌' : '👑';
-var title = isError ? 'Oops!' : 'Mubarak ho!';
-div.innerHTML = "<div style='font-size:28px;line-height:1'>"+icon+"</div><div style='flex:1'><div style='color:#facc15;font-weight:bold;font-size:14px;margin-bottom:2px'>"+title+"</div><div style='font-size:13px;line-height:1.4;color:#e8f5ee'>"+msg+"</div></div><div onclick=\"document.getElementById('vipSideNotify').remove()\" style='cursor:pointer;color:#94a3b8;font-size:18px;padding:0 4px'>×</div>";
-document.body.appendChild(div);
-setTimeout(function(){ var n = document.getElementById('vipSideNotify'); if(n) n.remove(); }, 4000);
+function adminLogin(){
+  let p = document.getElementById('adminPass').value;
+  if(p === 'admin123'){
+    localStorage.setItem('isAdmin', 'yes');
+    document.getElementById('loginDiv').style.display='none';
+    document.getElementById('adminDiv').style.display='block';
+    showData();
+  } else { alert('Wrong Password!'); }
 }
+if(localStorage.getItem('isAdmin')==='yes'){ document.getElementById('loginDiv').style.display='none'; document.getElementById('adminDiv').style.display='block'; showData(); }
 
-// ===== VIP CONFIRM - BROWSER WALA GANDA POPUP KHATAM =====
-let vipCallback = null;
-function showVipConfirm(title, msg, icon, isReject, cb){
-document.getElementById('vipTitle').innerText = title;
-document.getElementById('vipMsg').innerText = msg;
-document.getElementById('vipIcon').innerText = icon || '💎';
-let yesBtn = document.getElementById('vipYes');
-yesBtn.innerText = isReject ? '❌ Yes, Reject Karo' : '✅ Yes, Approve Karo';
-yesBtn.className = isReject ? 'rejectMode' : '';
-vipCallback = cb;
-document.getElementById('vipModal').classList.add('show');
-}
-function closeVipModal(){
-document.getElementById('vipModal').classList.remove('show');
-vipCallback = null;
-}
-function vipConfirmYes(){
-let cb = vipCallback;
-closeVipModal();
-if(cb) cb();
-}
-document.getElementById('vipModal').addEventListener('click', function(e){ if(e.target.id==='vipModal') closeVipModal(); });
+function adminLogout(){ localStorage.removeItem('isAdmin'); location.reload(); }
 
-function checkAdmin(){
-let u = document.getElementById('adminUser').value;
-let p = document.getElementById('adminPass').value;
-if(u === ADMIN_USER && p === ADMIN_PASSWORD){
-document.getElementById('lockScreen').style.display = 'none';
-loadData();
-} else {
-document.getElementById('lockMsg').innerText = "Galat User Name ya Password!";
-}
+function showTab(type, btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('paymentsList').style.display = type=='payments' ? 'block' : 'none';
+  document.getElementById('withdrawList').style.display = type=='withdraw' ? 'block' : 'none';
+  document.getElementById('usersList').style.display = type=='users' ? 'block' : 'none';
 }
 
-function show(id,btn){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
-if(btn) btn.classList.add('active');
-}
-
-async function loadData(){
-try{
-let res = await fetch(SUPABASE_URL + "/rest/v1/profiles?select=*&order=created_at.desc", {
-headers:{ "apikey": SUPABASE_KEY, "Authorization": "Bearer "+SUPABASE_KEY }
-});
-if(!res.ok) throw new Error("Profiles load nahi hui - Status: "+res.status);
-let users = await res.json();
-document.getElementById('totalUsers').innerText = users.length;
-let totalBal = users.reduce((s,u)=>s + (u.balance||0), 0);
-document.getElementById('totalBal').innerText = totalBal + " Rs";
-document.getElementById('status').innerHTML = "✅ Connected - " + users.length + " Real Users mil gaye!";
-document.getElementById('connText').innerText = "✅ Connected";
-let t = document.getElementById('usersTable');
-t.innerHTML = "<tr><th>Name</th><th>Email</th><th>Number</th><th>Balance</th><th>Action</th></tr>";
-users.forEach(u=>{
-let tr = document.createElement('tr');
-tr.innerHTML = `<td>${u.name || 'User'}</td><td>${u.email || ''}</td><td>${u.phone || 'No Number'}</td><td>${u.balance || 0} Rs</td><td><button class="approve" onclick="addBalance('${u.id}', ${u.balance||0})">+ Add</button></td>`;
-t.appendChild(tr);
-});
-try{
-let wres = await fetch(SUPABASE_URL + "/rest/v1/withdrawals?select=*&order=created_at.desc", {
-headers:{ "apikey": SUPABASE_KEY, "Authorization": "Bearer "+SUPABASE_KEY }
-});
-let wdata = await wres.json();
-let wt = document.getElementById('withTable');
-wt.innerHTML = "<tr><th>User</th><th>Amount</th><th>Method</th><th>Status</th><th>Action</th></tr>";
-let pend = 0;
-if(Array.isArray(wdata)){
-wdata.forEach(w=>{
-if(w.status==='pending') pend++;
-let tr=document.createElement('tr');
-tr.innerHTML=`<td>${w.user_id||''}</td><td>${w.amount||0} Rs</td><td>${w.method||''}</td><td>${w.status||''}</td><td><button class="approve" onclick="updateWith('${w.id}','approved')">Approve</button><button class="reject" onclick="updateWith('${w.id}','rejected')">Reject</button></td>`;
-wt.appendChild(tr);
-});
-document.getElementById('totalPend').innerText = pend;
-}
-}catch(e){}
-
-try{
-let pres = await fetch(SUPABASE_URL + "/rest/v1/plan_orders?select=*&order=created_at.desc", {
-headers:{ "apikey": SUPABASE_KEY, "Authorization": "Bearer "+SUPABASE_KEY }
-});
-let pdata = await pres.json();
-let pt = document.getElementById('plansTable');
-pt.innerHTML = "<tr><th>User ID</th><th>Plan</th><th>Amount</th><th>Trx ID</th><th>Number / Note</th><th>Status</th><th>Date</th><th>Action</th></tr>";
-if(!pres.ok || !Array.isArray(pdata)){
-pt.innerHTML += "<tr><td colspan='8' style='text-align:center;color:#ef4444;padding:20px'>Plan Orders load nahi hue (RLS Block).<br>Supabase SQL Editor me SELECT wali Policy chalao.<br>Error: "+JSON.stringify(pdata)+"</td></tr>";
-return;
-}
-let pPend = 0;
-pdata.forEach(o=>{
-if(o.status==='pending') pPend++;
-let trx = o.transaction_id || o.trx_id || o.trx || '-';
-let num = o.sender_number || o.phone || o.number || o.sender_name || o.note || '-';
-let amt = o.amount || o.price || '-';
-let date = o.created_at ? new Date(o.created_at).toLocaleString('en-PK') : '-';
-let tr=document.createElement('tr');
-let actionHtml = o.status==='pending' ? `<button class="approve" onclick="updatePlan('${o.id}','approved','${o.plan_name||''}')">Approve</button><button class="reject" onclick="updatePlan('${o.id}','rejected','${o.plan_name||''}')">Reject</button>` : `<span style="color:#94a3b8">${o.status}</span>`;
-tr.innerHTML=`<td style="font-size:11px">${(o.user_id||'').toString().slice(0,8)}...</td><td><b style="color:#facc15">${o.plan_name||'-'}</b></td><td>${amt} Rs</td><td>${trx}</td><td>${num}</td><td>${o.status||''}</td><td style="font-size:12px">${date}</td><td>${actionHtml}</td>`;
-pt.appendChild(tr);
-});
-if(pdata.length===0){
-pt.innerHTML += "<tr><td colspan='8' style='text-align:center;color:#94a3b8;padding:20px'>Koi Plan Request nahi hai abhi</td></tr>";
-}
-let badge = document.getElementById('planPendBadge');
-if(pPend > 0){ badge.style.display='inline-block'; badge.innerText = pPend; } else { badge.style.display='none'; }
-}catch(e){
-document.getElementById('plansTable').innerHTML = "<tr><td colspan='8' style='color:#ef4444'>Plan Orders load nahi hue: "+e.message+"<br>Supabase me 'plan_orders' table check karo.</td></tr>";
-}
-}catch(err){
-document.getElementById('status').innerHTML = "❌ Error: " + err.message;
-document.getElementById('connText').innerText = "❌ Not Connected - " + err.message;
-}
-}
-
-async function addBalance(id, oldBal){
-let amt = prompt("Kitne Rs add karne hain?", "100");
-if(!amt) return;
-let newBal = oldBal + parseInt(amt);
-let res = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq."+id, {
-method:"PATCH",
-headers:{ "apikey": SUPABASE_KEY, "Authorization": "Bearer "+SUPABASE_KEY, "Content-Type":"application/json", "Prefer":"return=representation" },
-body: JSON.stringify({balance: newBal})
-});
-// STEP 4 - alert ki jagah VIP side notification
-if(res.ok){ showVipNotify("Balance Updated!"); loadData(); } else { showVipNotify("Error! Balance update nahi hua", 'error'); }
-}
-
-async function updateWith(id, status){
-showVipConfirm(
-status==='approved' ? '💎 Withdraw Approve Karo?' : '❌ Withdraw Reject Karo?',
-'Is Withdrawal Request ko ' + status.toUpperCase() + ' karna hai?',
-status==='approved' ? '💸' : '❌',
-status==='rejected',
-async function(){
-let res = await fetch(SUPABASE_URL + "/rest/v1/withdrawals?id=eq."+id, {
-method:"PATCH",
-headers:{ "apikey": SUPABASE_KEY, "Authorization": "Bearer "+SUPABASE_KEY, "Content-Type":"application/json" },
-body: JSON.stringify({status: status})
-});
-// STEP 5 - alert ki jagah VIP side notification
-if(res.ok){ showVipNotify("Withdraw " + status + " ho gaya!"); loadData(); } else { showVipNotify("Error! Try dobara karo", 'error'); }
-}
-);
-}
-
-async function updatePlan(id, status, planName){
-showVipConfirm(
-status==='approved' ? '💎 Plan Approve Karo?' : '❌ Plan Reject Karo?',
-'Is Plan Request (' + planName + ') ko ' + status.toUpperCase() + ' karna hai? Approve karte hi user ka plan Active ho jayega.',
-status==='approved' ? '💎' : '❌',
-status==='rejected',
-async function(){
-let body = { status: status };
-if(status === 'approved'){
-let days = 7;
-if(planName === 'Pro') days = 15;
-if(planName === 'Premium') days = 30;
-let exp = new Date(); exp.setDate(exp.getDate() + days);
-body.expires_at = exp.toISOString();
-}
-let res = await fetch(SUPABASE_URL + "/rest/v1/plan_orders?id=eq."+id, {
-method:"PATCH",
-headers:{ "apikey": SUPABASE_KEY, "Authorization": "Bearer "+SUPABASE_KEY, "Content-Type":"application/json" },
-body: JSON.stringify(body)
-});
-// STEP 5 - alert ki jagah VIP side notification
-if(res.ok){ showVipNotify("Plan " + status + " ho gaya!"); loadData(); } else { 
-let txt = await res.text();
-showVipNotify("Error! " + txt, 'error'); 
-}
-}
-);
-}
-
-// ===== PWA - APP INSTALL + AUTO UPDATE - DESIGN KO KUCH NAHI KAREGA =====
-if('serviceWorker' in navigator){
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('sw.js').then(function(reg){
-      // Har 60 second me nayi version check karega, purani App khud update ho jayegi
-      setInterval(function(){ reg.update(); }, 60000);
+function showData(){
+  document.getElementById('pendingPay').innerText = payments.filter(p=>p.status=='Pending').length;
+  document.getElementById('pendingWith').innerText = withdraws.filter(w=>w.status=='Pending').length;
+  document.getElementById('totalUsers').innerText = 1;
+  // Payments
+  let payDiv = document.getElementById('payItems');
+  if(payments.length==0){ payDiv.innerHTML='<p style="color:#cbd5e1">No payments yet.</p>'; }
+  else{
+    payDiv.innerHTML='';
+    payments.forEach((p,i)=>{
+      payDiv.innerHTML += '<div class="item"><b>'+p.plan+' - Rs '+p.price+'</b><p>Name: '+p.name+' | Number: '+p.easy+'</p><p>TRX ID: '+p.trx+' | '+p.date+'</p><p>Status: <b style="color:#facc15">'+p.status+'</b></p>' + (p.status=='Pending' ? '<div class="btnRow"><button class="approve" onclick="approvePay('+i+')">Approve ✅</button><button class="reject" onclick="rejectPay('+i+')">Reject ❌</button></div>' : '') + '</div>';
     });
-  });
+  }
+  // Withdraws
+  let withDiv = document.getElementById('withItems');
+  if(withdraws.length==0){ withDiv.innerHTML='<p style="color:#cbd5e1">No withdraw requests yet.</p>'; }
+  else{
+    withDiv.innerHTML='';
+    withdraws.forEach((w,i)=>{
+      withDiv.innerHTML += '<div class="item"><b>'+w.method+' - Rs '+w.amount+'</b><p>Name: '+w.name+' | Number: '+w.num+'</p><p>'+w.date+'</p><p>Status: <b style="color:#facc15">'+w.status+'</b></p>' + (w.status=='Pending' ? '<div class="btnRow"><button class="approve" onclick="approveWith('+i+')">Approve ✅</button><button class="reject" onclick="rejectWith('+i+')">Reject ❌</button></div>' : '') + '</div>';
+    });
+  }
+  // Users
+  document.getElementById('userItems').innerHTML = '<div class="item"><b>'+userName+'</b><p>Email: '+userEmail+'</p><p>Phone: '+userPhone+'</p><p>Plan: '+(localStorage.getItem('myPlan')||'No Plan')+' | Balance: Rs '+(localStorage.getItem('balance')||0)+'</p></div>';
 }
+
+function approvePay(i){ payments[i].status='Approved'; localStorage.setItem('payments', JSON.stringify(payments)); localStorage.setItem('myPlan', payments[i].plan); alert('Payment Approved! ✅'); showData(); }
+function rejectPay(i){ payments[i].status='Rejected'; localStorage.setItem('payments', JSON.stringify(payments)); alert('Payment Rejected! ❌'); showData(); }
+function approveWith(i){ withdraws[i].status='Approved'; localStorage.setItem('withdraws', JSON.stringify(withdraws)); alert('Withdraw Approved! ✅'); showData(); }
+function rejectWith(i){ withdraws[i].status='Rejected'; localStorage.setItem('withdraws', JSON.stringify(withdraws)); alert('Withdraw Rejected! ❌'); showData(); }
 </script>
 </body>
 </html>
