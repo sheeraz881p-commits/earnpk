@@ -7,6 +7,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Buy Plans - EarnPK</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#051040;color:#fff;padding-bottom:90px}
@@ -19,6 +21,7 @@ h2{padding:15px}
 .plan h1{font-size:32px;margin:8px 0}
 .plan p{color:#cbd5e1;font-size:14px;margin:3px 0}
 .buy{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
+.buy.activated{background:#22c55e !important;color:#fff !important;cursor:default}
 .bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
 .bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important;line-height:1.2 !important}
 .bottom div.active{color:#facc15 !important}
@@ -28,9 +31,9 @@ h2{padding:15px}
 <body>
 <div class="top"><b>Earn <span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
 <h2>💎 Buy Plans</h2>
-<div class="plan"><h3>🥉 Basic Plan</h3><h1>Rs 500</h1><p>Daily Earning: Rs 100</p><p>Valid: 30 Days</p><p>Total Profit: Rs 3000</p><button class="buy" onclick="goPayment('Basic Plan',500)">Buy Now</button></div>
-<div class="plan"><h3>🥈 Pro Plan</h3><h1>Rs 1000</h1><p>Daily Earning: Rs 250</p><p>Valid: 30 Days</p><p>Total Profit: Rs 7500</p><button class="buy" onclick="goPayment('Pro Plan',1000)">Buy Now</button></div>
-<div class="plan"><h3>🥇 Premium Plan</h3><h1>Rs 2000</h1><p>Daily Earning: Rs 600</p><p>Valid: 30 Days</p><p>Total Profit: Rs 18000</p><button class="buy" onclick="goPayment('Premium Plan',2000)">Buy Now</button></div>
+<div class="plan"><h3>🥉 Basic Plan</h3><h1>Rs 500</h1><p>Daily Earning: Rs 100</p><p>Valid: 30 Days</p><p>Total Profit: Rs 3000</p><button class="buy" id="btn-Basic Plan" onclick="goPayment('Basic Plan',500)">Buy Now</button></div>
+<div class="plan"><h3>🥈 Pro Plan</h3><h1>Rs 1000</h1><p>Daily Earning: Rs 250</p><p>Valid: 30 Days</p><p>Total Profit: Rs 7500</p><button class="buy" id="btn-Pro Plan" onclick="goPayment('Pro Plan',1000)">Buy Now</button></div>
+<div class="plan"><h3>🥇 Premium Plan</h3><h1>Rs 2000</h1><p>Daily Earning: Rs 600</p><p>Valid: 30 Days</p><p>Total Profit: Rs 18000</p><button class="buy" id="btn-Premium Plan" onclick="goPayment('Premium Plan',2000)">Buy Now</button></div>
 <div class="bottom">
 <div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
 <div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
@@ -39,10 +42,57 @@ h2{padding:15px}
 <div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
 </div>
 <script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
+  authDomain: "earnpk-58b93.firebaseapp.com",
+  databaseURL: "https://earnpk-58b93-default-rtdb.firebaseio.com",
+  projectId: "earnpk-58b93",
+  storageBucket: "earnpk-58b93.firebasestorage.app",
+  messagingSenderId: "586937710484",
+  appId: "1:586937710484:web:c8ac9255c847dc2e5a4181"
+};
+firebase.initializeApp(firebaseConfig);
+let db = firebase.database();
 let balance = Number(localStorage.getItem('balance') || 0);
 document.getElementById('bal').innerText='Rs '+balance+'.00';
 function goPayment(name, price){
   location.href = 'payment.html?plan=' + encodeURIComponent(name) + '&price=' + price;
+}
+function setActivated(planName){
+  let btn = document.getElementById('btn-'+planName);
+  if(btn){
+    btn.innerText = 'Activated ✅';
+    btn.classList.add('activated');
+    btn.disabled = true;
+    btn.onclick = null;
+  }
+}
+// USER KA ACTIVE PLAN CHECK KARO - LIVE
+let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
+let myPhone = localStorage.getItem('userPhone') || '';
+let myName = (localStorage.getItem('userName') || '').toLowerCase();
+if(myEmail || myPhone){
+  db.ref('users').on('value',(snap)=>{
+    let users = snap.val() || {};
+    Object.values(users).forEach((u)=>{
+      let matchEmail = myEmail && u.email && u.email.toLowerCase() === myEmail;
+      let matchPhone = myPhone && u.phone && u.phone === myPhone;
+      let matchName = myName && u.name && u.name.toLowerCase() === myName;
+      if(matchEmail || matchPhone || matchName){
+        // BALANCE BHI UPDATE KAR DO
+        if(u.balance !== undefined){
+          document.getElementById('bal').innerText='Rs '+u.balance+'.00';
+          localStorage.setItem('balance', u.balance);
+        }
+        // AGAR PLAN ACTIVE HAI TO BUTTON BADAL DO
+        if(u.plan && u.plan.includes('Active')){
+          if(u.plan.includes('Basic Plan')) setActivated('Basic Plan');
+          if(u.plan.includes('Pro Plan')) setActivated('Pro Plan');
+          if(u.plan.includes('Premium Plan')) setActivated('Premium Plan');
+        }
+      }
+    });
+  });
 }
 </script>
 </body>
