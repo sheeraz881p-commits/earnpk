@@ -28,7 +28,7 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 <input type="text" id="userName" placeholder="Your Full Name">
 <input type="text" id="easyNumber" placeholder="Your Easypaisa Number">
 <input type="text" id="trxId" placeholder="TRX ID">
-<button class="submit" onclick="submitPayment()">Submit Payment ✅</button>
+<button class="submit" id="submitBtn" onclick="submitPayment()">Submit Payment ✅</button>
 <p id="msg" style="text-align:center;margin-top:10px;color:#22c55e;font-weight:900"></p></div>
 <div class="bottom"><div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div><div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div><div onclick="location.href='plans.html'"><span>💎</span>Plans</div><div onclick="location.href='referrals.html'"><span>👥</span>Refer</div><div onclick="location.href='settings.html'"><span>⚙️</span>Settings</div></div>
 <script>
@@ -54,15 +54,66 @@ function submitPayment(){
   let easy=document.getElementById('easyNumber').value.trim();
   let trx=document.getElementById('trxId').value.trim();
   if(!name || !easy || !trx){ alert('Please fill all fields!'); return; }
-  let userEmail = localStorage.getItem('userEmail') || 'no-email';
-  // 1. PAYMENT ADMIN KO BHEJO
-  db.ref('payments').push({plan:plan, price:price, name:name, easy:easy, trx:trx, email:userEmail, date:new Date().toLocaleString(), status:'Pending'}).then(()=>{
-    // 2. USER KO BHI SAVE KARO - TAKE ADMIN KE USERS ME DIKHE
-    db.ref('users').push({name:name, email:userEmail, phone:easy, plan:plan+' - Pending', balance:0, date:new Date().toLocaleString()});
-    alert('Payment Submit ho gaya! Admin ko mil gayi! ✅');
-    document.getElementById('msg').innerText='Payment Submitted! ✅ Admin will approve soon.';
-    setTimeout(()=>{ location.href='plans.html'; },1000);
-  }).catch((e)=>{ alert('Error: '+e.message); });
+  let btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerText = 'Submitting... Please Wait';
+  let userEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
+  let myPhone = localStorage.getItem('userPhone') || '';
+  let myName = (localStorage.getItem('userName') || '').toLowerCase();
+  // 1. PEHLE PURANA USER DHOONDO - NAYA USER NAHI BANANA
+  db.ref('users').once('value').then((snap)=>{
+    let users = snap.val() || {};
+    let foundKey = null;
+    let foundUser = null;
+    Object.entries(users).forEach(([key,u])=>{
+      let matchEmail = userEmail && u.email && u.email.toLowerCase() === userEmail;
+      let matchPhone = myPhone && u.phone && u.phone === myPhone;
+      let matchName = myName && u.name && u.name.toLowerCase() === myName;
+      let matchEasy = u.phone && u.phone === easy;
+      if(matchEmail || matchPhone || matchName || matchEasy){
+        foundKey = key;
+        foundUser = u;
+      }
+    });
+    // AGAR PEHLE SE PENDING HAI TO DOBARA NAHI BHEJNE DENA
+    if(foundUser && foundUser.pendingStatus === 'Pending' && foundUser.pendingPlan === plan){
+      alert('Your Payment Is Already Pending! Please Wait For Admin Approval!');
+      btn.disabled = false;
+      btn.innerText = 'Submit Payment ✅';
+      return;
+    }
+    // AGAR PEHLE SE ACTIVE HAI TO DOBARA NAHI BHEJNE DENA
+    if(foundUser && foundUser.plan && foundUser.plan.includes('Active') && foundUser.plan.includes(plan)){
+      alert('This Plan Is Already Activated!');
+      btn.disabled = false;
+      btn.innerText = 'Submit Payment ✅';
+      return;
+    }
+    // 2. PAYMENT ADMIN KO BHEJO - payments ME
+    let paymentData = {plan:plan, price:price, name:name, easy:easy, trx:trx, email:userEmail || foundUser?.email || 'no-email', userKey: foundKey || '', date:new Date().toLocaleString(), status:'Pending'};
+    db.ref('payments').push(paymentData).then((payRef)=>{
+      // 3. USI USER KO PENDING PAR LAGAO - NAYA USER NAHI BANANA
+      if(foundKey){
+        return db.ref('users/'+foundKey).update({
+          pendingPlan: plan,
+          pendingStatus: 'Pending',
+          pendingPrice: price,
+          pendingTrx: trx,
+          pendingEasy: easy,
+          pendingDate: new Date().toLocaleString(),
+          pendingPaymentKey: payRef.key,
+          plan: foundUser.plan || ''
+        });
+      } else {
+        // AGAR USER NAHI MILA TO HI NAYA BANAO
+        return db.ref('users').push({name:name, email:userEmail || 'no-email', phone:easy, plan:'', pendingPlan: plan, pendingStatus:'Pending', pendingPrice: price, pendingTrx: trx, pendingEasy: easy, pendingDate: new Date().toLocaleString(), pendingPaymentKey: payRef.key, balance:0, date:new Date().toLocaleString()});
+      }
+    }).then(()=>{
+      alert('Payment Submitted! Status: Pending! Admin Will Approve Soon!');
+      document.getElementById('msg').innerText='Payment Submitted! Status: Pending! ✅ Admin Will Approve Soon.';
+      setTimeout(()=>{ location.href='plans.html'; },1500);
+    }).catch((e)=>{ alert('Error: '+e.message); btn.disabled = false; btn.innerText = 'Submit Payment ✅'; });
+  });
 }
 </script>
 </body>
