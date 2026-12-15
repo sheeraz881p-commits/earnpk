@@ -19,8 +19,6 @@ h2{padding:15px}
 .plan h1{font-size:32px;margin:8px 0}
 .plan p{color:#cbd5e1;font-size:14px;margin:3px 0}
 .buy{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
-.buy.active{background:#22c55e;color:#fff}
-/* SAME BOTTOM BAR FOR ALL PAGES - 70px */
 .bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
 .bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important;line-height:1.2 !important}
 .bottom div.active{color:#facc15 !important}
@@ -30,13 +28,9 @@ h2{padding:15px}
 <body>
 <div class="top"><b>Earn <span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
 <h2>💎 Buy Plans</h2>
-
 <div class="plan"><h3>🥉 Basic Plan</h3><h1>Rs 500</h1><p>Daily Earning: Rs 100</p><p>Valid: 30 Days</p><p>Total Profit: Rs 3000</p><button class="buy" onclick="goPayment('Basic Plan',500)">Buy Now</button></div>
-
 <div class="plan"><h3>🥈 Pro Plan</h3><h1>Rs 1000</h1><p>Daily Earning: Rs 250</p><p>Valid: 30 Days</p><p>Total Profit: Rs 7500</p><button class="buy" onclick="goPayment('Pro Plan',1000)">Buy Now</button></div>
-
 <div class="plan"><h3>🥇 Premium Plan</h3><h1>Rs 2000</h1><p>Daily Earning: Rs 600</p><p>Valid: 30 Days</p><p>Total Profit: Rs 18000</p><button class="buy" onclick="goPayment('Premium Plan',2000)">Buy Now</button></div>
-
 <div class="bottom">
 <div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
 <div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
@@ -44,17 +38,9 @@ h2{padding:15px}
 <div onclick="location.href='referrals.html'"><span>👥</span>Refer</div>
 <div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
 </div>
-
 <script>
 let balance = Number(localStorage.getItem('balance') || 0);
 document.getElementById('bal').innerText='Rs '+balance+'.00';
-let myPlan = localStorage.getItem('myPlan') || '';
-if(myPlan){
-  document.querySelectorAll('.buy').forEach(b=>{
-    if(b.parentElement.querySelector('h3').innerText.includes(myPlan.replace(' Plan','').replace(' - Pending',''))){ b.innerText='Pending / Active ✅'; b.classList.add('active'); }
-  });
-}
-// YEHI ASAL FIX HAI - AB BUY NOW DABATE HI PAYMENT PAGE PAR SHIFT HOGA
 function goPayment(name, price){
   location.href = 'payment.html?plan=' + encodeURIComponent(name) + '&price=' + price;
 }
