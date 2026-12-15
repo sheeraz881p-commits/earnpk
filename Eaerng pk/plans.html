@@ -84,7 +84,6 @@ function goPayment(name, price){
   if(price === 0){
     let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
     let myPhone = localStorage.getItem('userPhone') || '';
-    let myName = (localStorage.getItem('userName') || '').toLowerCase();
     db.ref('users').once('value').then((snap)=>{
       let users = snap.val() || {};
       let foundKey = null;
@@ -145,37 +144,31 @@ let myName = (localStorage.getItem('userName') || '').toLowerCase();
 if(myEmail || myPhone){
   db.ref('users').on('value',(snap)=>{
     let users = snap.val() || {};
-    // FIX: SIRF 1 USER LO - DUPLICATE WALON KO IGNORE KARO
-    // PEHLE EMAIL SE EXACT MATCH DHOONDO
     let myUser = null;
     let myKey = null;
     Object.entries(users).forEach(([key,u])=>{
       if(myEmail && u.email && u.email.toLowerCase() === myEmail){
-        // AGAR 2 USER MILEN TO JO LATEST HAI WO LO (jis me pending ya active hai)
         if(!myUser) { myUser = u; myKey = key; }
         else {
-          // LATEST WALA CHUNO - JIS ME PENDING/ACTIVE HAI
           if((u.pendingStatus === 'Pending' || (u.plan && u.plan.includes('Active'))) && !(myUser.pendingStatus === 'Pending' || (myUser.plan && myUser.plan.includes('Active')))){
             myUser = u; myKey = key;
           }
         }
       }
     });
-    // AGAR EMAIL SE NA MILA TO PHONE SE DHOONDO
     if(!myUser){
       Object.entries(users).forEach(([key,u])=>{
         if(myPhone && u.phone && u.phone === myPhone){ myUser = u; myKey = key; }
       });
     }
     if(!myUser) return;
-    // PEHLE SAB BUTTON RESET KARO - TAKE PURANA PENDING NA RAHE
     resetAllButtons();
     let u = myUser;
     if(u.balance !== undefined){
       document.getElementById('bal').innerText='Rs '+u.balance+'.00';
       localStorage.setItem('balance', u.balance);
     }
-    // 1. ACTIVE HAI TO SIRF WO HI ACTIVATED DIKHAO - BAAKI SAB BUY NOW
+    // 1. ACTIVE HAI TO SIRF WO HI ACTIVATED DIKHAO
     if(u.plan && u.plan.includes('Active')){
       let pName = '';
       if(u.plan.includes('Free Plan')) pName = 'Free Plan';
@@ -191,7 +184,11 @@ if(myEmail || myPhone){
       }
       return;
     }
-    // 2. ACTIVE NAHI HAI TO SIRF PENDING WALA PENDING DIKHAO - BAAKI SAB BUY NOW
+    // 2. REJECTED HAI TO SAB BUY NOW DIKHAO - USER DOBARA BUY KAR SAKTA HAI
+    if(u.pendingStatus === 'Rejected'){
+      return;
+    }
+    // 3. PENDING HAI TO SIRF PENDING WALA PENDING DIKHAO
     if(u.pendingPlan && u.pendingStatus === 'Pending'){
       setPending(u.pendingPlan);
       return;
