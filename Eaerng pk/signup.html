@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sign Up - Earn PK</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(180deg,#0a1a5e,#051040);color:#fff;font-family:Arial;padding:20px;min-height:100vh}
@@ -34,17 +36,52 @@ input{width:100%;padding:16px 16px 16px 55px;border-radius:30px;border:1px solid
 </div>
 <div class="banner">Create Account</div>
 <p class="sub">— Join Pakistan's No.1 Earning App —</p>
-<div class="input-box"><i>👤</i><input type="text" placeholder="Full Name"></div>
-<div class="input-box"><i>✉️</i><input type="email" placeholder="Email Address"></div>
-<div class="input-box"><i>📱</i><input type="tel" placeholder="Mobile Number"></div>
-<div class="input-box"><i>🔒</i><input type="password" placeholder="Password"><span class="eye">👁️</span></div>
-<div class="input-box"><i>🔒</i><input type="password" placeholder="Confirm Password"><span class="eye">👁️</span></div>
-<div class="row"><label><input type="checkbox" checked style="width:auto;padding:0;margin:0"> I agree to <a href="#">Terms & Conditions</a></label></div>
-<button class="btn" onclick="window.location.href='dashboard.html'">➜ Sign Up</button>
+<div class="input-box"><i>👤</i><input type="text" id="sName" placeholder="Full Name"></div>
+<div class="input-box"><i>✉️</i><input type="email" id="sEmail" placeholder="Email Address"></div>
+<div class="input-box"><i>📱</i><input type="tel" id="sPhone" placeholder="Mobile Number"></div>
+<div class="input-box"><i>🔒</i><input type="password" id="sPass" placeholder="Password"><span class="eye">👁️</span></div>
+<div class="input-box"><i>🔒</i><input type="password" id="sConfirm" placeholder="Confirm Password"><span class="eye">👁️</span></div>
+<div class="row"><label><input type="checkbox" id="agree" checked style="width:auto;padding:0;margin:0"> I agree to <a href="#">Terms & Conditions</a></label></div>
+<button class="btn" onclick="doSignup()">➜ Sign Up</button>
 <div class="login">Already have an account? <a href="login.html">Login</a></div>
 <div class="bottom">
 <div class="gift">🎁<br>🪙🪙</div>
 <div class="earn">Earn More...<br><b>Grow Faster...</b></div>
 </div>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
+  authDomain: "earnpk-58b93.firebaseapp.com",
+  databaseURL: "https://earnpk-58b93-default-rtdb.firebaseio.com",
+  projectId: "earnpk-58b93",
+  storageBucket: "earnpk-58b93.firebasestorage.app",
+  messagingSenderId: "586937710484",
+  appId: "1:586937710484:web:c8ac9255c847dc2e5a4181"
+};
+firebase.initializeApp(firebaseConfig);
+let db = firebase.database();
+function doSignup(){
+  let name=document.getElementById('sName').value.trim();
+  let email=document.getElementById('sEmail').value.trim();
+  let phone=document.getElementById('sPhone').value.trim();
+  let pass=document.getElementById('sPass').value.trim();
+  let confirm=document.getElementById('sConfirm').value.trim();
+  if(!name){ alert('Please Enter Full Name!'); return; }
+  if(!email){ alert('Please Enter Email!'); return; }
+  if(!phone){ alert('Please Enter Mobile Number!'); return; }
+  if(!pass){ alert('Please Enter Password!'); return; }
+  if(pass !== confirm){ alert('Password Match nahi ho raha!'); return; }
+  if(!document.getElementById('agree').checked){ alert('Please Agree to Terms!'); return; }
+  // LOCAL ME BHI SAVE + FIREBASE ME BHI - TAKE ADMIN ME DIKHE
+  localStorage.setItem('userName', name);
+  localStorage.setItem('userEmail', email);
+  localStorage.setItem('userPhone', phone);
+  localStorage.setItem('isLoggedIn', 'yes');
+  db.ref('users').push({name:name, email:email, phone:phone, balance:0, plan:'No Plan', date:new Date().toLocaleString()}).then(()=>{
+    alert('Signup Successful! ✅ Admin ko mil gaya!');
+    window.location.href='dashboard.html';
+  }).catch((e)=>{ alert('Error: '+e.message); });
+}
+</script>
 </body>
 </html>
