@@ -48,7 +48,7 @@ body{margin:0;background:#051040;color:#fff;font-family:Arial;overflow:hidden;he
 </div>
 
 <div class="bottom">
-<div class="active">🏠<span>🏠</span>Home</div>
+<div class="active"><span>🏠</span>Home</div>
 <div onclick="go('tasks.html')"><span>🎁</span>Tasks</div>
 <div onclick="go('plans.html')"><span>💎</span>Plans</div>
 <div onclick="go('referrals.html')"><span>👥</span>Refer</div>
@@ -62,10 +62,7 @@ document.getElementById('bal').innerText='Rs '+balance+'.00';
 document.getElementById('total').innerText='Rs '+balance+'.00';
 document.getElementById('today').innerText=today;
 
-// YEHI ASAL FIX HAI - Daily Tasks wala button ab khulega
 function go(page){
-  // Agar dashboard Eaerng pk folder ke andar hai to wahin raho
-  // Agar bahar hai to folder ke andar jao
   if(location.pathname.includes('Eaerng')){
     location.href = page;
   } else {
@@ -81,7 +78,6 @@ function logout(){
     location.href='login.html';
   }
 }
-// AUTO UPDATE - Ab App khud update hogi
 if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>{ regs.forEach(r=>r.unregister()); });
 }
