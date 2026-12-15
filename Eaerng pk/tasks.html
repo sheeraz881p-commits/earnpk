@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Daily Tasks - EarnPK</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#051040;color:#fff;padding-bottom:90px}
@@ -29,16 +31,21 @@ h2{padding:15px}
 .claim{background:#facc15;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:12px}
 .claim:disabled{background:#64748b;color:#fff}
 .close{background:#ef4444;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:10px}
+.lockBox{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:18px;margin:0 15px 12px;text-align:center}
+.lockBox button{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="top"><b>Earn <span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
 <div class="balance"><p>Total Balance</p><h1 id="total">Rs 0.00</h1><p>Today Earning: Rs <span id="today">0</span></p></div>
 <h2>🎁 Daily Tasks - Animals Video 🦁</h2>
+<div id="lockDiv" style="display:none"><div class="lockBox"><h3 style="color:#facc15">🔒 Tasks Locked</h3><p id="lockMsg" style="margin:10px 0;color:#cbd5e1">Pehle Plan Buy karo, phir Tasks Unlock honge!</p><button onclick="location.href='plans.html'">Buy Plan 💎</button></div></div>
+<div id="tasksDiv">
 <div class="card"><div><b>Watch Animals - Rs 10</b><br><small>30 sec Animals video dekho 🐘</small></div><button class="btn" onclick="openTask(this,10,'LXb3EKWsInQ')">Start</button></div>
 <div class="card"><div><b>Zoo Lion - Rs 15</b><br><small>30 sec Animals video dekho 🦁</small></div><button class="btn" onclick="openTask(this,15,'LXb3EKWsInQ')">Start</button></div>
 <div class="card"><div><b>Zoo Monkey - Rs 50</b><br><small>30 sec Animals video dekho 🐒</small></div><button class="btn" onclick="openTask(this,50,'LXb3EKWsInQ')">Start</button></div>
 <div class="card"><div><b>Daily Check-In - Rs 5</b><br><small>30 sec Animals video dekho 🦒</small></div><button class="btn" onclick="openTask(this,5,'LXb3EKWsInQ')">Claim</button></div>
+</div>
 <div class="popup" id="popup"><div class="box2"><h3 id="taskTitle">Watch Animals Video 🦁</h3><p id="timer" style="color:#facc15;margin:10px 0;font-weight:900">Wait 30 sec...</p><iframe id="video" src="" allow="autoplay"></iframe><button class="claim" id="claimBtn" disabled onclick="claimNow()">Wait 30 sec...</button><br><button class="close" onclick="closePopup()">Close ❌</button></div></div>
 <div class="bottom">
 <div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
@@ -48,6 +55,17 @@ h2{padding:15px}
 <div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
 </div>
 <script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
+  authDomain: "earnpk-58b93.firebaseapp.com",
+  databaseURL: "https://earnpk-58b93-default-rtdb.firebaseio.com",
+  projectId: "earnpk-58b93",
+  storageBucket: "earnpk-58b93.firebasestorage.app",
+  messagingSenderId: "586937710484",
+  appId: "1:586937710484:web:c8ac9255c847dc2e5a4181"
+};
+firebase.initializeApp(firebaseConfig);
+let db = firebase.database();
 let balance = Number(localStorage.getItem('balance') || 0);
 let today = Number(localStorage.getItem('today') || 0);
 let lastDate = localStorage.getItem('lastDate') || '';
@@ -55,10 +73,76 @@ let todayDate = new Date().toDateString();
 if(lastDate !== todayDate){ localStorage.setItem('doneTasks','[]'); localStorage.setItem('today','0'); localStorage.setItem('lastDate',todayDate); today=0; }
 let doneTasks = JSON.parse(localStorage.getItem('doneTasks') || '[]');
 let currentBtn=null,currentAmount=0,timerInt=null,sec=30;
+let isPlanActive = false;
+let myUserKey = null;
 function show(){ document.getElementById('bal').innerText='Rs '+balance+'.00'; document.getElementById('total').innerText='Rs '+balance+'.00'; document.getElementById('today').innerText=today; document.querySelectorAll('.card .btn').forEach((b,i)=>{ if(doneTasks.includes(i)){ b.innerText='Done ✅'; b.classList.add('done'); } }); }
 show();
-function openTask(btn,amount,videoId){ let allBtns=Array.from(document.querySelectorAll('.card .btn')); let index=allBtns.indexOf(btn); if(doneTasks.includes(index)){ alert('Ye task aaj ho chuka hai!'); return; } currentBtn=btn; currentAmount=amount; document.getElementById('popup').style.display='block'; document.getElementById('video').src='https://www.youtube.com/embed/'+videoId+'?autoplay=1'; document.getElementById('taskTitle').innerText='Animals Video - Rs '+amount+' 🦁'; sec=30; let claimBtn=document.getElementById('claimBtn'); claimBtn.disabled=true; claimBtn.innerText='Wait 30 sec...'; document.getElementById('timer').innerText='Wait 30 sec...'; clearInterval(timerInt); timerInt=setInterval(()=>{ sec--; document.getElementById('timer').innerText='Wait '+sec+' sec...'; if(sec<=0){ clearInterval(timerInt); document.getElementById('timer').innerText='Video Complete! Ab Claim karo!'; claimBtn.disabled=false; claimBtn.innerText='Claim Rs '+currentAmount+' ✅'; } },1000); }
-function claimNow(){ let allBtns=Array.from(document.querySelectorAll('.card .btn')); let index=allBtns.indexOf(currentBtn); balance+=currentAmount; today+=currentAmount; doneTasks.push(index); localStorage.setItem('balance',balance); localStorage.setItem('today',today); localStorage.setItem('doneTasks',JSON.stringify(doneTasks)); show(); closePopup(); alert('Mubarak! Rs '+currentAmount+' mil gaye!'); }
+function lockTasks(msg){
+  isPlanActive = false;
+  document.getElementById('lockDiv').style.display='block';
+  document.getElementById('lockMsg').innerText = msg;
+  document.getElementById('tasksDiv').style.display='none';
+}
+function unlockTasks(){
+  isPlanActive = true;
+  document.getElementById('lockDiv').style.display='none';
+  document.getElementById('tasksDiv').style.display='block';
+}
+// PLAN CHECK - FIREBASE SE
+let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
+let myPhone = localStorage.getItem('userPhone') || '';
+let myName = (localStorage.getItem('userName') || '').toLowerCase();
+if(!myEmail && !myPhone){
+  lockTasks('Pehle Login / Signup karo, phir Plan Buy karo!');
+} else {
+  lockTasks('Checking Plan... ⏳');
+  db.ref('users').on('value',(snap)=>{
+    let users = snap.val() || {};
+    let found = false;
+    Object.entries(users).forEach(([key,u])=>{
+      let matchEmail = myEmail && u.email && u.email.toLowerCase() === myEmail;
+      let matchPhone = myPhone && u.phone && u.phone === myPhone;
+      let matchName = myName && u.name && u.name.toLowerCase() === myName;
+      if(matchEmail || matchPhone || matchName){
+        found = true;
+        myUserKey = key;
+        if(u.balance !== undefined){ balance = u.balance; localStorage.setItem('balance', balance); show(); }
+        // AUTO DEACTIVATE CHECK - 30 DAYS
+        if(u.plan && u.plan.includes('Active')){
+          let activatedAt = u.activatedAt ? new Date(u.activatedAt).getTime() : null;
+          // AGAR activatedAt NAHI HAI TO PAYMENT DATE SE CHECK KARO
+          if(!activatedAt && u.date){ activatedAt = new Date(u.date).getTime(); }
+          let now = new Date().getTime();
+          let daysPassed = activatedAt ? (now - activatedAt) / (1000*60*60*24) : 0;
+          if(activatedAt && daysPassed >= 30){
+            // 30 DIN PURE - AUTO EXPIRE
+            db.ref('users/'+key).update({plan: u.plan.replace('Active','Expired')});
+            lockTasks('⏰ Tumhara Plan Expire ho gaya hai! Dobara Buy karo, phir Tasks Unlock honge!');
+          } else {
+            unlockTasks();
+          }
+        } else if(u.plan && u.plan.includes('Expired')){
+          lockTasks('⏰ Tumhara Plan Expire ho gaya hai! Dobara Buy karo, phir Tasks Unlock honge!');
+        } else {
+          lockTasks('🔒 Tasks Locked! Pehle Plan Buy karo, phir Tasks Unlock honge!');
+        }
+      }
+    });
+    if(!found){
+      lockTasks('🔒 Tasks Locked! Pehle Plan Buy karo, phir Tasks Unlock honge!');
+    }
+  });
+}
+function openTask(btn,amount,videoId){
+  if(!isPlanActive){ alert('🔒 Tasks Locked! Pehle Plan Buy karo!'); location.href='plans.html'; return; }
+  let allBtns=Array.from(document.querySelectorAll('.card .btn')); let index=allBtns.indexOf(btn); if(doneTasks.includes(index)){ alert('Ye task aaj ho chuka hai!'); return; } currentBtn=btn; currentAmount=amount; document.getElementById('popup').style.display='block'; document.getElementById('video').src='https://www.youtube.com/embed/'+videoId+'?autoplay=1'; document.getElementById('taskTitle').innerText='Animals Video - Rs '+amount+' 🦁'; sec=30; let claimBtn=document.getElementById('claimBtn'); claimBtn.disabled=true; claimBtn.innerText='Wait 30 sec...'; document.getElementById('timer').innerText='Wait 30 sec...'; clearInterval(timerInt); timerInt=setInterval(()=>{ sec--; document.getElementById('timer').innerText='Wait '+sec+' sec...'; if(sec<=0){ clearInterval(timerInt); document.getElementById('timer').innerText='Video Complete! Ab Claim karo!'; claimBtn.disabled=false; claimBtn.innerText='Claim Rs '+currentAmount+' ✅'; } },1000);
+}
+function claimNow(){
+  if(!isPlanActive){ alert('🔒 Tasks Locked! Pehle Plan Buy karo!'); return; }
+  let allBtns=Array.from(document.querySelectorAll('.card .btn')); let index=allBtns.indexOf(currentBtn); balance+=currentAmount; today+=currentAmount; doneTasks.push(index); localStorage.setItem('balance',balance); localStorage.setItem('today',today); localStorage.setItem('doneTasks',JSON.stringify(doneTasks));
+  if(myUserKey){ db.ref('users/'+myUserKey).update({balance: balance}); }
+  show(); closePopup(); alert('Mubarak! Rs '+currentAmount+' mil gaye!');
+}
 function closePopup(){ document.getElementById('popup').style.display='none'; document.getElementById('video').src=''; clearInterval(timerInt); }
 </script>
 </body>
