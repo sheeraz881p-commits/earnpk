@@ -41,10 +41,10 @@ h2{padding:15px}
 <h2>🎁 Daily Tasks - Animals Video 🦁</h2>
 <div id="lockDiv" style="display:none"><div class="lockBox"><h3 style="color:#facc15">🔒 Tasks Locked</h3><p id="lockMsg" style="margin:10px 0;color:#cbd5e1">Pehle Plan Buy karo, phir Tasks Unlock honge!</p><button onclick="location.href='plans.html'">Buy Plan 💎</button></div></div>
 <div id="tasksDiv">
-<div class="card"><div><b>Watch Animals - Rs 10</b><br><small>30 sec Animals video dekho 🐘</small></div><button class="btn" onclick="openTask(this,10,'LXb3EKWsInQ')">Start</button></div>
-<div class="card"><div><b>Zoo Lion - Rs 15</b><br><small>30 sec Animals video dekho 🦁</small></div><button class="btn" onclick="openTask(this,15,'LXb3EKWsInQ')">Start</button></div>
-<div class="card"><div><b>Zoo Monkey - Rs 50</b><br><small>30 sec Animals video dekho 🐒</small></div><button class="btn" onclick="openTask(this,50,'LXb3EKWsInQ')">Start</button></div>
-<div class="card"><div><b>Daily Check-In - Rs 5</b><br><small>30 sec Animals video dekho 🦒</small></div><button class="btn" onclick="openTask(this,5,'LXb3EKWsInQ')">Claim</button></div>
+<div class="card"><div><b id="t1Title">Watch Animals - Rs 10</b><br><small>30 sec Animals video dekho 🐘</small></div><button class="btn" id="t1Btn" onclick="openTask(this,10,'LXb3EKWsInQ')">Start</button></div>
+<div class="card"><div><b id="t2Title">Zoo Lion - Rs 15</b><br><small>30 sec Animals video dekho 🦁</small></div><button class="btn" id="t2Btn" onclick="openTask(this,15,'LXb3EKWsInQ')">Start</button></div>
+<div class="card"><div><b id="t3Title">Zoo Monkey - Rs 50</b><br><small>30 sec Animals video dekho 🐒</small></div><button class="btn" id="t3Btn" onclick="openTask(this,50,'LXb3EKWsInQ')">Start</button></div>
+<div class="card"><div><b id="t4Title">Daily Check-In - Rs 5</b><br><small>30 sec Animals video dekho 🦒</small></div><button class="btn" id="t4Btn" onclick="openTask(this,5,'LXb3EKWsInQ')">Claim</button></div>
 </div>
 <div class="popup" id="popup"><div class="box2"><h3 id="taskTitle">Watch Animals Video 🦁</h3><p id="timer" style="color:#facc15;margin:10px 0;font-weight:900">Wait 30 sec...</p><iframe id="video" src="" allow="autoplay"></iframe><button class="claim" id="claimBtn" disabled onclick="claimNow()">Wait 30 sec...</button><br><button class="close" onclick="closePopup()">Close ❌</button></div></div>
 <div class="bottom">
@@ -75,6 +75,33 @@ let doneTasks = JSON.parse(localStorage.getItem('doneTasks') || '[]');
 let currentBtn=null,currentAmount=0,timerInt=null,sec=30;
 let isPlanActive = false;
 let myUserKey = null;
+
+// PLAN KE HISAB SE DAILY TASKS - SIRF YEHI CHANGE HAI
+let planTasks = {
+  'Free Plan': [3,3,3,1],
+  'Basic Plan': [10,10,18,5],
+  'Pro Plan': [25,25,40,10],
+  'Premium Plan': [50,60,84,20],
+  'Gold Plan': [40,40,67,20],
+  'Diamond Plan': [80,80,133,40]
+};
+let planValidDays = {
+  'Free Plan': 1,
+  'Basic Plan': 7,
+  'Pro Plan': 7,
+  'Premium Plan': 7,
+  'Gold Plan': 30,
+  'Diamond Plan': 30
+};
+let taskNames = ['Watch Animals','Zoo Lion','Zoo Monkey','Daily Check-In'];
+function setTasksForPlan(planName){
+  let amounts = planTasks[planName] || [10,15,50,5];
+  for(let i=1;i<=4;i++){
+    document.getElementById('t'+i+'Title').innerText = taskNames[i-1] + ' - Rs ' + amounts[i-1];
+    document.getElementById('t'+i+'Btn').setAttribute('onclick', "openTask(this,"+amounts[i-1]+",'LXb3EKWsInQ')");
+  }
+}
+
 function show(){ document.getElementById('bal').innerText='Rs '+balance+'.00'; document.getElementById('total').innerText='Rs '+balance+'.00'; document.getElementById('today').innerText=today; document.querySelectorAll('.card .btn').forEach((b,i)=>{ if(doneTasks.includes(i)){ b.innerText='Done ✅'; b.classList.add('done'); } }); }
 show();
 function lockTasks(msg){
@@ -107,15 +134,22 @@ if(!myEmail && !myPhone){
         found = true;
         myUserKey = key;
         if(u.balance !== undefined){ balance = u.balance; localStorage.setItem('balance', balance); show(); }
-        // AUTO DEACTIVATE CHECK - 30 DAYS
+        // AUTO DEACTIVATE CHECK - PLAN KE HISAB SE DIN
         if(u.plan && u.plan.includes('Active')){
+          let planName = '';
+          if(u.plan.includes('Free Plan')) planName = 'Free Plan';
+          else if(u.plan.includes('Basic Plan')) planName = 'Basic Plan';
+          else if(u.plan.includes('Pro Plan')) planName = 'Pro Plan';
+          else if(u.plan.includes('Premium Plan')) planName = 'Premium Plan';
+          else if(u.plan.includes('Gold Plan')) planName = 'Gold Plan';
+          else if(u.plan.includes('Diamond Plan')) planName = 'Diamond Plan';
+          if(planName) setTasksForPlan(planName);
+          let validDays = planValidDays[planName] || 30;
           let activatedAt = u.activatedAt ? new Date(u.activatedAt).getTime() : null;
-          // AGAR activatedAt NAHI HAI TO PAYMENT DATE SE CHECK KARO
           if(!activatedAt && u.date){ activatedAt = new Date(u.date).getTime(); }
           let now = new Date().getTime();
           let daysPassed = activatedAt ? (now - activatedAt) / (1000*60*60*24) : 0;
-          if(activatedAt && daysPassed >= 30){
-            // 30 DIN PURE - AUTO EXPIRE
+          if(activatedAt && daysPassed >= validDays){
             db.ref('users/'+key).update({plan: u.plan.replace('Active','Expired')});
             lockTasks('⏰ Tumhara Plan Expire ho gaya hai! Dobara Buy karo, phir Tasks Unlock honge!');
           } else {
