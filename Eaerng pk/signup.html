@@ -26,6 +26,8 @@ input{width:100%;padding:16px 16px 16px 55px;border-radius:30px;border:1px solid
 .bottom{display:flex;justify-content:space-between;align-items:end;margin-top:30px}
 .gift{font-size:60px}
 .earn{font-style:italic;font-size:22px;text-align:right;line-height:1.2} .earn b{color:#facc15;font-size:26px}
+#err{color:#ff5252;font-weight:900;text-align:center;margin:10px 0;display:none}
+#ok{color:#22c55e;font-weight:900;text-align:center;margin:10px 0;display:none}
 </style>
 </head>
 <body>
@@ -42,7 +44,9 @@ input{width:100%;padding:16px 16px 16px 55px;border-radius:30px;border:1px solid
 <div class="input-box"><i>🔒</i><input type="password" id="sPass" placeholder="Password"><span class="eye">👁️</span></div>
 <div class="input-box"><i>🔒</i><input type="password" id="sConfirm" placeholder="Confirm Password"><span class="eye">👁️</span></div>
 <div class="row"><label><input type="checkbox" id="agree" checked style="width:auto;padding:0;margin:0"> I agree to <a href="#">Terms & Conditions</a></label></div>
-<button class="btn" onclick="doSignup()">➜ Sign Up</button>
+<p id="err"></p>
+<p id="ok"></p>
+<button class="btn" id="signupBtn" onclick="doSignup()">➜ Sign Up</button>
 <div class="login">Already have an account? <a href="login.html">Login</a></div>
 <div class="bottom">
 <div class="gift">🎁<br>🪙🪙</div>
@@ -60,27 +64,40 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 let db = firebase.database();
+function showErr(t){ let e=document.getElementById('err'); e.style.display='block'; e.innerText=t; document.getElementById('ok').style.display='none'; }
+function showOk(t){ let e=document.getElementById('ok'); e.style.display='block'; e.innerText=t; document.getElementById('err').style.display='none'; }
 function doSignup(){
   let name=document.getElementById('sName').value.trim();
-  let email=document.getElementById('sEmail').value.trim();
+  let email=document.getElementById('sEmail').value.trim().toLowerCase();
   let phone=document.getElementById('sPhone').value.trim();
   let pass=document.getElementById('sPass').value.trim();
   let confirm=document.getElementById('sConfirm').value.trim();
-  if(!name){ alert('Please Enter Full Name!'); return; }
-  if(!email){ alert('Please Enter Email!'); return; }
-  if(!phone){ alert('Please Enter Mobile Number!'); return; }
-  if(!pass){ alert('Please Enter Password!'); return; }
-  if(pass !== confirm){ alert('Password Match nahi ho raha!'); return; }
-  if(!document.getElementById('agree').checked){ alert('Please Agree to Terms!'); return; }
-  // LOCAL ME BHI SAVE + FIREBASE ME BHI - TAKE ADMIN ME DIKHE
-  localStorage.setItem('userName', name);
-  localStorage.setItem('userEmail', email);
-  localStorage.setItem('userPhone', phone);
-  localStorage.setItem('isLoggedIn', 'yes');
-  db.ref('users').push({name:name, email:email, phone:phone, balance:0, plan:'No Plan', date:new Date().toLocaleString()}).then(()=>{
-    alert('Signup Successful! ✅ Admin ko mil gaya!');
-    window.location.href='dashboard.html';
-  }).catch((e)=>{ alert('Error: '+e.message); });
+  if(!name){ showErr('Please Enter Full Name!'); return; }
+  if(!email){ showErr('Please Enter Email!'); return; }
+  if(!phone){ showErr('Please Enter Mobile Number!'); return; }
+  if(!pass){ showErr('Please Enter Password!'); return; }
+  if(pass !== confirm){ showErr('Password Match nahi ho raha!'); return; }
+  if(!document.getElementById('agree').checked){ showErr('Please Agree to Terms!'); return; }
+  document.getElementById('signupBtn').innerText='Checking... ⏳';
+  document.getElementById('signupBtn').disabled=true;
+  // CHECK KARO - IS EMAIL SE PEHLE ACCOUNT TO NAHI BANA?
+  db.ref('users').orderByChild('email').equalTo(email).once('value').then((snap)=>{
+    if(snap.exists()){
+      showErr('❌ Is Email se Pehle se Account Bana Hua Hai! Login Karo.');
+      document.getElementById('signupBtn').innerText='➜ Sign Up';
+      document.getElementById('signupBtn').disabled=false;
+      return;
+    }
+    // AGAR NAHI BANA TO NAYA BANAO
+    localStorage.setItem('userName', name);
+    localStorage.setItem('userEmail', email);
+    localStorage.setItem('userPhone', phone);
+    localStorage.setItem('isLoggedIn', 'yes');
+    db.ref('users').push({name:name, email:email, phone:phone, balance:0, plan:'No Plan', date:new Date().toLocaleString()}).then(()=>{
+      showOk('Signup Successful! ✅ Admin ko mil gaya!');
+      setTimeout(()=>{ window.location.href='dashboard.html'; },1000);
+    });
+  }).catch((e)=>{ showErr('Error: '+e.message); document.getElementById('signupBtn').innerText='➜ Sign Up'; document.getElementById('signupBtn').disabled=false; });
 }
 </script>
 </body>
