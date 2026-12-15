@@ -112,12 +112,15 @@ function setActivated(planName){
   if(btn){
     btn.innerText = 'Activated';
     btn.classList.add('activated');
+    btn.classList.remove('pending');
     btn.disabled = true;
     btn.onclick = null;
   }
 }
 function setPending(planName){
   let btn = document.getElementById('btn-'+planName);
+  // AGAR PEHLE SE ACTIVATED HAI TO PENDING NAHI DIKHANA - YEHI FIX HAI
+  if(btn && btn.classList.contains('activated')) return;
   if(btn){
     btn.innerText = 'Pending...';
     btn.classList.add('pending');
@@ -140,24 +143,32 @@ if(myEmail || myPhone){
           document.getElementById('bal').innerText='Rs '+u.balance+'.00';
           localStorage.setItem('balance', u.balance);
         }
-        // 1. ACTIVE CHECK - ADMIN NE APPROVE KAR DIYA
+        // PEHLE ACTIVE CHECK KARO - PHIR PENDING
+        let isActive = false;
+        let activePlan = '';
         if(u.plan && u.plan.includes('Active')){
-          let pName = '';
-          if(u.plan.includes('Free Plan')) pName = 'Free Plan';
-          if(u.plan.includes('Basic Plan')) pName = 'Basic Plan';
-          if(u.plan.includes('Pro Plan')) pName = 'Pro Plan';
-          if(u.plan.includes('Premium Plan')) pName = 'Premium Plan';
-          if(u.plan.includes('Gold Plan')) pName = 'Gold Plan';
-          if(u.plan.includes('Diamond Plan')) pName = 'Diamond Plan';
-          if(pName){
-            setActivated(pName);
+          if(u.plan.includes('Free Plan')) activePlan = 'Free Plan';
+          if(u.plan.includes('Basic Plan')) activePlan = 'Basic Plan';
+          if(u.plan.includes('Pro Plan')) activePlan = 'Pro Plan';
+          if(u.plan.includes('Premium Plan')) activePlan = 'Premium Plan';
+          if(u.plan.includes('Gold Plan')) activePlan = 'Gold Plan';
+          if(u.plan.includes('Diamond Plan')) activePlan = 'Diamond Plan';
+          if(activePlan){
+            isActive = true;
+            setActivated(activePlan);
             let act = u.activatedAt || u.date;
-            if(act) showExpiryAfterBuy(pName, act);
+            if(act) showExpiryAfterBuy(activePlan, act);
           }
         }
-        // 2. PENDING CHECK - USER NE BUY NOW KIYA, ADMIN KO WAIT HAI
-        if(u.pendingPlan && u.pendingStatus === 'Pending'){
-          setPending(u.pendingPlan);
+        // AGAR ACTIVE NAHI HAI TAB HI PENDING DIKHAO
+        if(!isActive){
+          if(u.pendingPlan && u.pendingStatus === 'Pending'){
+            setPending(u.pendingPlan);
+          }
+          if(u.plan && u.plan.includes('Pending')){
+            let p = u.plan.replace(' - Pending','').trim();
+            setPending(p);
+          }
         }
       }
     });
