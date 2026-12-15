@@ -20,7 +20,6 @@ h2{padding:15px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#0a1a5e;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #facc15}
 .bottom div{text-align:center;font-size:12px;color:#94a3b8;cursor:pointer}
 .bottom .active{color:#facc15}
-/* Video Popup */
 .popup{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.9);z-index:100;padding:15px}
 .popup .box2{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;margin-top:40px;text-align:center}
 .popup iframe{width:100%;height:220px;border-radius:10px;border:none}
@@ -35,20 +34,19 @@ h2{padding:15px}
 
 <div class="balance"><p>Total Balance</p><h1 id="total">Rs 0.00</h1><p>Today Earning: Rs <span id="today">0</span></p><p style="font-size:12px;color:#cbd5e1;margin-top:5px">Tasks Raat 12 Baje Dobara Khulenge</p></div>
 
-<h2>🎁 Daily Tasks</h2>
+<h2>🎁 Daily Tasks - Zoo Video 🦁</h2>
 
-<div class="card"><div><b>Watch Video - Rs 10</b><br><small>30 sec YouTube video dekho</small></div><button class="btn" onclick="openTask(this,10,'dQw4w9WgXcQ')">Start</button></div>
+<div class="card"><div><b>Watch Zoo Video - Rs 10</b><br><small>30 sec Zoo video dekho 🐘</small></div><button class="btn" onclick="openTask(this,10,'jNQXAC9IVRw')">Start</button></div>
 
-<div class="card"><div><b>Visit Website - Rs 15</b><br><small>30 sec video dekho</small></div><button class="btn" onclick="openTask(this,15,'dQw4w9WgXcQ')">Start</button></div>
+<div class="card"><div><b>Visit Zoo - Rs 15</b><br><small>30 sec Zoo video dekho 🦁</small></div><button class="btn" onclick="openTask(this,15,'jNQXAC9IVRw')">Start</button></div>
 
-<div class="card"><div><b>Download App - Rs 50</b><br><small>30 sec video dekho</small></div><button class="btn" onclick="openTask(this,50,'dQw4w9WgXcQ')">Start</button></div>
+<div class="card"><div><b>Zoo Animals - Rs 50</b><br><small>30 sec Zoo video dekho 🐒</small></div><button class="btn" onclick="openTask(this,50,'jNQXAC9IVRw')">Start</button></div>
 
-<div class="card"><div><b>Daily Check-In - Rs 5</b><br><small>30 sec video dekho</small></div><button class="btn" onclick="openTask(this,5,'dQw4w9WgXcQ')">Claim</button></div>
+<div class="card"><div><b>Daily Check-In - Rs 5</b><br><small>30 sec Zoo video dekho 🦒</small></div><button class="btn" onclick="openTask(this,5,'jNQXAC9IVRw')">Claim</button></div>
 
-<!-- VIDEO POPUP -->
 <div class="popup" id="popup">
 <div class="box2">
-<h3 id="taskTitle">Watch Video</h3>
+<h3 id="taskTitle">Watch Zoo Video 🦁</h3>
 <p id="timer" style="color:#facc15;margin:10px 0;font-weight:900">Wait 30 sec...</p>
 <iframe id="video" src="" allow="autoplay"></iframe>
 <button class="claim" id="claimBtn" disabled onclick="claimNow()">Wait 30 sec...</button>
@@ -67,7 +65,6 @@ h2{padding:15px}
 <script>
 let balance = Number(localStorage.getItem('balance') || 0);
 let today = Number(localStorage.getItem('today') || 0);
-// Raat 12 baje reset
 let lastDate = localStorage.getItem('lastDate') || '';
 let todayDate = new Date().toDateString();
 if(lastDate !== todayDate){
@@ -78,7 +75,6 @@ if(lastDate !== todayDate){
 }
 let doneTasks = JSON.parse(localStorage.getItem('doneTasks') || '[]');
 let currentBtn = null, currentAmount = 0, timerInt = null, sec = 30;
-
 function show(){
   document.getElementById('bal').innerText='Rs '+balance+'.00';
   document.getElementById('total').innerText='Rs '+balance+'.00';
@@ -88,7 +84,6 @@ function show(){
   });
 }
 show();
-
 function openTask(btn, amount, videoId){
   let allBtns = Array.from(document.querySelectorAll('.card .btn'));
   let index = allBtns.indexOf(btn);
@@ -96,7 +91,7 @@ function openTask(btn, amount, videoId){
   currentBtn = btn; currentAmount = amount;
   document.getElementById('popup').style.display='block';
   document.getElementById('video').src='https://www.youtube.com/embed/'+videoId+'?autoplay=1';
-  document.getElementById('taskTitle').innerText='Task - Rs '+amount;
+  document.getElementById('taskTitle').innerText='Zoo Video - Rs '+amount+' 🦁';
   sec = 30;
   let claimBtn = document.getElementById('claimBtn');
   claimBtn.disabled = true;
