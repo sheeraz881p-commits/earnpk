@@ -37,15 +37,15 @@ h2{padding:15px}
 <body>
 <div class="top"><b>Earn <span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
 <div class="balance"><p>Total Balance</p><h1 id="total">Rs 0.00</h1><p>Today Earning: Rs <span id="today">0</span></p></div>
-<h2>🎁 Daily Tasks - Animals Video 🦁</h2>
-<div id="lockDiv" style="display:none"><div class="lockBox"><h3 style="color:#facc15">🔒 Tasks Locked</h3><p id="lockMsg" style="margin:10px 0;color:#cbd5e1">Pehle Plan Buy karo, phir Tasks Unlock honge!</p><button onclick="location.href='plans.html'">Buy Plan 💎</button></div></div>
+<h2>Daily Tasks - Animals Video</h2>
+<div id="lockDiv" style="display:none"><div class="lockBox"><h3 style="color:#facc15">Tasks Locked</h3><p id="lockMsg" style="margin:10px 0;color:#cbd5e1">Buy a Plan First, Then Tasks Will Unlock!</p><button onclick="location.href='plans.html'">Buy Plan</button></div></div>
 <div id="tasksDiv">
-<div class="card"><div><b id="t1Title">Watch Animals - Rs 10</b><br><small>30 sec Animals video dekho 🐘</small></div><button class="btn" id="t1Btn" onclick="openTask(this,10,'LXb3EKWsInQ')">Start</button></div>
-<div class="card"><div><b id="t2Title">Zoo Lion - Rs 15</b><br><small>30 sec Animals video dekho 🦁</small></div><button class="btn" id="t2Btn" onclick="openTask(this,15,'LXb3EKWsInQ')">Start</button></div>
-<div class="card"><div><b id="t3Title">Zoo Monkey - Rs 50</b><br><small>30 sec Animals video dekho 🐒</small></div><button class="btn" id="t3Btn" onclick="openTask(this,50,'LXb3EKWsInQ')">Start</button></div>
-<div class="card"><div><b id="t4Title">Daily Check-In - Rs 5</b><br><small>30 sec Animals video dekho 🦒</small></div><button class="btn" id="t4Btn" onclick="openTask(this,5,'LXb3EKWsInQ')">Claim</button></div>
+<div class="card"><div><b id="t1Title">Watch Animals - Rs 10</b><br><small>Watch 30 sec Animals video</small></div><button class="btn" id="t1Btn" onclick="openTask(this,10,'LXb3EKWsInQ')">Start</button></div>
+<div class="card"><div><b id="t2Title">Zoo Lion - Rs 15</b><br><small>Watch 30 sec Animals video</small></div><button class="btn" id="t2Btn" onclick="openTask(this,15,'LXb3EKWsInQ')">Start</button></div>
+<div class="card"><div><b id="t3Title">Zoo Monkey - Rs 50</b><br><small>Watch 30 sec Animals video</small></div><button class="btn" id="t3Btn" onclick="openTask(this,50,'LXb3EKWsInQ')">Start</button></div>
+<div class="card"><div><b id="t4Title">Daily Check-In - Rs 5</b><br><small>Watch 30 sec Animals video</small></div><button class="btn" id="t4Btn" onclick="openTask(this,5,'LXb3EKWsInQ')">Claim</button></div>
 </div>
-<div class="popup" id="popup"><div class="box2"><h3 id="taskTitle">Watch Animals Video 🦁</h3><p id="timer" style="color:#facc15;margin:10px 0;font-weight:900">Wait 30 sec...</p><iframe id="video" src="" allow="autoplay"></iframe><button class="claim" id="claimBtn" disabled onclick="claimNow()">Wait 30 sec...</button><br><button class="close" onclick="closePopup()">Close ❌</button></div></div>
+<div class="popup" id="popup"><div class="box2"><h3 id="taskTitle">Watch Animals Video</h3><p id="timer" style="color:#facc15;margin:10px 0;font-weight:900">Wait 30 sec...</p><iframe id="video" src="" allow="autoplay"></iframe><button class="claim" id="claimBtn" disabled onclick="claimNow()">Wait 30 sec...</button><br><button class="close" onclick="closePopup()">Close</button></div></div>
 <div class="bottom">
 <div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
 <div class="active"><span>🎁</span>Tasks</div>
@@ -76,11 +76,11 @@ let isPlanActive = false;
 let myUserKey = null;
 let planTasks = {
   'Free Plan': [3,3,3,1],
-  'Basic Plan': [10,10,18,5],
-  'Pro Plan': [25,25,40,10],
-  'Premium Plan': [50,60,84,20],
-  'Gold Plan': [40,40,67,20],
-  'Diamond Plan': [80,80,133,40]
+  'Basic Plan': [30,30,44,10],
+  'Pro Plan': [60,60,98,25],
+  'Premium Plan': [125,125,200,50],
+  'Gold Plan': [80,80,133,40],
+  'Diamond Plan': [160,160,266,80]
 };
 let planValidDays = {
   'Free Plan': 1,
@@ -98,7 +98,7 @@ function setTasksForPlan(planName){
     document.getElementById('t'+i+'Btn').setAttribute('onclick', "openTask(this,"+amounts[i-1]+",'LXb3EKWsInQ')");
   }
 }
-function show(){ document.getElementById('bal').innerText='Rs '+balance+'.00'; document.getElementById('total').innerText='Rs '+balance+'.00'; document.getElementById('today').innerText=today; document.querySelectorAll('.card .btn').forEach((b,i)=>{ if(doneTasks.includes(i)){ b.innerText='Done ✅'; b.classList.add('done'); } }); }
+function show(){ document.getElementById('bal').innerText='Rs '+balance+'.00'; document.getElementById('total').innerText='Rs '+balance+'.00'; document.getElementById('today').innerText=today; document.querySelectorAll('.card .btn').forEach((b,i)=>{ if(doneTasks.includes(i)){ b.innerText='Done'; b.classList.add('done'); } }); }
 show();
 function lockTasks(msg){
   isPlanActive = false;
@@ -115,9 +115,9 @@ let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
 let myPhone = localStorage.getItem('userPhone') || '';
 let myName = (localStorage.getItem('userName') || '').toLowerCase();
 if(!myEmail && !myPhone){
-  lockTasks('Pehle Login / Signup karo, phir Plan Buy karo!');
+  lockTasks('Please Login / Signup First, Then Buy a Plan!');
 } else {
-  lockTasks('Checking Plan... ⏳');
+  lockTasks('Checking Plan...');
   db.ref('users').on('value',(snap)=>{
     let users = snap.val() || {};
     let found = false;
@@ -145,31 +145,31 @@ if(!myEmail && !myPhone){
           let daysPassed = activatedAt ? (now - activatedAt) / (1000*60*60*24) : 0;
           if(activatedAt && daysPassed >= validDays){
             db.ref('users/'+key).update({plan: u.plan.replace('Active','Expired')});
-            lockTasks('⏰ Tumhara Plan Expire ho gaya hai! Dobara Buy karo, phir Tasks Unlock honge!');
+            lockTasks('Your Plan Has Expired! Buy Again, Then Tasks Will Unlock!');
           } else {
             unlockTasks();
           }
         } else if(u.plan && u.plan.includes('Expired')){
-          lockTasks('⏰ Tumhara Plan Expire ho gaya hai! Dobara Buy karo, phir Tasks Unlock honge!');
+          lockTasks('Your Plan Has Expired! Buy Again, Then Tasks Will Unlock!');
         } else {
-          lockTasks('🔒 Tasks Locked! Pehle Plan Buy karo, phir Tasks Unlock honge!');
+          lockTasks('Tasks Locked! Buy a Plan First, Then Tasks Will Unlock!');
         }
       }
     });
     if(!found){
-      lockTasks('🔒 Tasks Locked! Pehle Plan Buy karo, phir Tasks Unlock honge!');
+      lockTasks('Tasks Locked! Buy a Plan First, Then Tasks Will Unlock!');
     }
   });
 }
 function openTask(btn,amount,videoId){
-  if(!isPlanActive){ alert('🔒 Tasks Locked! Pehle Plan Buy karo!'); location.href='plans.html'; return; }
-  let allBtns=Array.from(document.querySelectorAll('.card .btn')); let index=allBtns.indexOf(btn); if(doneTasks.includes(index)){ alert('Ye task aaj ho chuka hai!'); return; } currentBtn=btn; currentAmount=amount; document.getElementById('popup').style.display='block'; document.getElementById('video').src='https://www.youtube.com/embed/'+videoId+'?autoplay=1'; document.getElementById('taskTitle').innerText='Animals Video - Rs '+amount+' 🦁'; sec=30; let claimBtn=document.getElementById('claimBtn'); claimBtn.disabled=true; claimBtn.innerText='Wait 30 sec...'; document.getElementById('timer').innerText='Wait 30 sec...'; clearInterval(timerInt); timerInt=setInterval(()=>{ sec--; document.getElementById('timer').innerText='Wait '+sec+' sec...'; if(sec<=0){ clearInterval(timerInt); document.getElementById('timer').innerText='Video Complete! Ab Claim karo!'; claimBtn.disabled=false; claimBtn.innerText='Claim Rs '+currentAmount+' ✅'; } },1000);
+  if(!isPlanActive){ alert('Tasks Locked! Buy a Plan First!'); location.href='plans.html'; return; }
+  let allBtns=Array.from(document.querySelectorAll('.card .btn')); let index=allBtns.indexOf(btn); if(doneTasks.includes(index)){ alert('This task is already done today!'); return; } currentBtn=btn; currentAmount=amount; document.getElementById('popup').style.display='block'; document.getElementById('video').src='https://www.youtube.com/embed/'+videoId+'?autoplay=1'; document.getElementById('taskTitle').innerText='Animals Video - Rs '+amount; sec=30; let claimBtn=document.getElementById('claimBtn'); claimBtn.disabled=true; claimBtn.innerText='Wait 30 sec...'; document.getElementById('timer').innerText='Wait 30 sec...'; clearInterval(timerInt); timerInt=setInterval(()=>{ sec--; document.getElementById('timer').innerText='Wait '+sec+' sec...'; if(sec<=0){ clearInterval(timerInt); document.getElementById('timer').innerText='Video Complete! Now Claim!'; claimBtn.disabled=false; claimBtn.innerText='Claim Rs '+currentAmount; } },1000);
 }
 function claimNow(){
-  if(!isPlanActive){ alert('🔒 Tasks Locked! Pehle Plan Buy karo!'); return; }
+  if(!isPlanActive){ alert('Tasks Locked! Buy a Plan First!'); return; }
   let allBtns=Array.from(document.querySelectorAll('.card .btn')); let index=allBtns.indexOf(currentBtn); balance+=currentAmount; today+=currentAmount; doneTasks.push(index); localStorage.setItem('balance',balance); localStorage.setItem('today',today); localStorage.setItem('doneTasks',JSON.stringify(doneTasks));
   if(myUserKey){ db.ref('users/'+myUserKey).update({balance: balance}); }
-  show(); closePopup(); alert('Mubarak! Rs '+currentAmount+' mil gaye!');
+  show(); closePopup(); alert('Congratulations! You Got Rs '+currentAmount+'!');
 }
 function closePopup(){ document.getElementById('popup').style.display='none'; document.getElementById('video').src=''; clearInterval(timerInt); }
 </script>
