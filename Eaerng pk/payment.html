@@ -3,24 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>Payment - EarnPK</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#051040;color:#fff;padding-bottom:90px}
 .top{position:sticky;top:0;background:#051040;padding:15px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:24px}.top b span{color:#facc15}
+.top b{font-size:24px;color:#facc15}.top b span{color:#fff}
 .box{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:18px;margin:15px;text-align:center}
 .box h2{color:#facc15}
 .num{background:#facc15;color:#000;padding:12px;border-radius:10px;font-size:22px;font-weight:900;margin:10px 0}
 .copy{background:#fff;color:#000;border:none;padding:8px 20px;border-radius:20px;font-weight:900;cursor:pointer}
 .form{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:18px;margin:15px}
-.form input{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0;font-size:15px}
-.submit{background:#facc15;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer}
+.form input{width:100%;padding:14px;border-radius:10px;border:none;margin:8px 0;font-size:15px;background:#fff;color:#000}
+.submit{background:#facc15;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:10px;cursor:pointer;color:#000}
 .bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
-.bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important;line-height:1.2 !important}
+.bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important}
 .bottom div.active{color:#facc15 !important}
-.bottom span{font-size:28px !important;display:block !important;line-height:1 !important}
+.bottom span{font-size:28px !important;display:block !important}
 </style>
 </head>
 <body>
@@ -29,11 +28,10 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 <h2 id="planName">Buy Plan</h2>
 <p style="margin:8px 0">Send payment to this Easypaisa number:</p>
 <p style="font-size:14px;color:#cbd5e1">Account Name:</p>
-<h3 style="color:#fff;font-size:20px;margin:5px 0">Sheeraz Ahmed</h3>
+<h3 style="font-size:20px;margin:5px 0">Sheeraz Ahmed</h3>
 <p style="font-size:14px;color:#cbd5e1;margin-top:8px">Easypaisa Number:</p>
 <div class="num" id="easyNum">0344000000000</div>
 <button class="copy" onclick="copyNum()">Copy Number 📋</button>
-<p style="font-size:13px;color:#cbd5e1;margin-top:10px">1. Easypaisa App kholo<br>2. Is number par paisay bhejo<br>3. TRX ID copy karo<br>4. Neeche form bharo</p>
 </div>
 <div class="form">
 <h3 style="text-align:center;color:#facc15">Payment Details</h3>
@@ -48,7 +46,7 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 <div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
 <div onclick="location.href='plans.html'"><span>💎</span>Plans</div>
 <div onclick="location.href='referrals.html'"><span>👥</span>Refer</div>
-<div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
+<div onclick="location.href='settings.html'"><span>⚙️</span>Settings</div>
 </div>
 <script>
 let params = new URLSearchParams(location.search);
@@ -61,14 +59,22 @@ function submitPayment(){
   let name=document.getElementById('userName').value.trim();
   let easy=document.getElementById('easyNumber').value.trim();
   let trx=document.getElementById('trxId').value.trim();
-  if(!name || !easy || !trx){ alert('Please fill all fields!'); return; }
-  let payments = JSON.parse(localStorage.getItem('payments') || '[]');
+  if(!name){ alert('Please Enter Your Name!'); return; }
+  if(!easy){ alert('Please Enter Your Easypaisa Number!'); return; }
+  if(!trx){ alert('Please Enter TRX ID!'); return; }
+
+  // YEHI ASAL SAVE HAI
+  let payments = [];
+  try{ payments = JSON.parse(localStorage.getItem('payments') || '[]'); }catch(e){ payments=[]; }
   payments.push({plan:plan, price:price, name:name, easy:easy, trx:trx, date:new Date().toLocaleString(), status:'Pending'});
   localStorage.setItem('payments', JSON.stringify(payments));
   localStorage.setItem('myPlan', plan + ' - Pending');
-  document.getElementById('msg').innerText = 'Payment Submitted! Admin will approve in 1-2 hours ✅';
-  alert('Payment Submit ho gaya!');
-  setTimeout(()=>{ location.href='plans.html'; }, 2000);
+
+  alert('Payment Submit ho gaya! ✅\nPlan: '+plan+'\nTRX: '+trx+'\nAb Admin me check karo!');
+  document.getElementById('msg').innerText = 'Payment Submitted! ✅ Admin will approve soon.';
+  console.log('SAVED PAYMENTS:', localStorage.getItem('payments'));
+
+  setTimeout(()=>{ location.href='admin.html'; }, 1500);
 }
 </script>
 </body>
