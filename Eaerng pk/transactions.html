@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnPK - Transactions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0a0f0d;color:#e8f5ee}
+.sidebar{position:fixed;inset:0 auto 0 0;width:270px;background:linear-gradient(180deg,#02120a,#001007);color:white;padding:25px 18px;overflow-y:auto;z-index:100;border-right:1px solid #1a3a28;transition:0.3s}
+.logo{font-size:31px;font-weight:bold;color:#facc15;margin:4px 5px 35px}
+.logo small{display:block;font-size:12px;color:#a7f3d0;margin-top:6px}
+.nav a{display:block;padding:14px 14px;margin:5px 0;color:#cbd5e1;text-decoration:none;border-radius:12px;font-size:16px}
+.nav a:hover,.nav a.active{background:#facc15;color:#002a1c;font-weight:bold}
+.invite{margin-top:30px;text-align:center;border:1px solid #facc15;border-radius:15px;padding:18px;background:#0f2a1a}
+.invite .gift{font-size:42px}
+.invite button{background:#facc15;color:#002a1c;border:0;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
+.main{margin-left:270px}
+.topbar{height:72px;background:#0f1f16;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #1e3a2a;color:white}
+.topbar .crumb{color:#94a3b8;font-size:14px}
+.topbar .right{display:flex;align-items:center;gap:18px}
+.topbar .bell{font-size:20px;background:#1e3a2a;padding:8px 10px;border-radius:50%}
+.lang-wrap{position:relative}
+.lang-btn2{display:flex;align-items:center;gap:6px;background:#1e3a2a;color:#facc15;border:1px solid #facc15;border-radius:20px;padding:8px 12px;cursor:pointer;font-weight:bold;font-size:14px;white-space:nowrap}
+.lang-btn2 .lang-arrow{font-size:10px}
+.lang-menu{display:none;position:absolute;top:42px;right:0;background:#122a1d;border:1px solid #facc15;border-radius:12px;overflow:hidden;min-width:140px;z-index:9999;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.lang-menu.show{display:block}
+.lang-menu button{display:block;width:100%;text-align:left;background:transparent;color:white;padding:11px 14px;border:0;border-radius:0;font-size:14px;cursor:pointer}
+.lang-menu button:hover{background:#facc15;color:#002a1c}
+.menu-btn{display:none;background:#facc15;color:#002a1c;border:0;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:18px}
+.avatar{width:auto;height:auto;background:transparent;color:white;display:flex;align-items:center;justify-content:center;font-size:18px}
+.profile-chip{display:flex;align-items:center;gap:6px}
+.profile-chip b{color:white}
+.content{padding:25px 30px}
+.hero{background:linear-gradient(110deg,#052e1b,#0a5a35 60%,#0f2a1a);border:1px solid #facc15;border-radius:20px;padding:35px 30px 75px;color:white;position:relative}
+.hero h1{margin:0 0 8px;font-size:34px}
+.hero h1 span{color:#facc15}
+.hero p{margin:0;color:#d1fae5;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:-55px 20px 22px;position:relative;z-index:2}
+.stat{background:#122a1d;border:1px solid #2a4a35;padding:20px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.4);display:flex;gap:12px;align-items:flex-start}
+.stat:hover{border-color:#facc15}
+.stat .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.stat h2{margin:2px 0 4px;font-size:26px;color:white}
+.stat p{margin:0;color:#cbd5e1;font-size:14px}
+.stat small{color:#facc15;font-size:12px}
+.filters{display:flex;gap:10px;justify-content:center;margin:5px 0 20px;flex-wrap:wrap}
+.filters button{background:#1e3a2a;border:1px solid #2a4a35;color:#e8f5ee;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:bold}
+.filters button.active{background:#facc15;color:#002a1c;border-color:#facc15}
+.panel{background:#122a1d;border:1px solid #2a4a35;border-radius:16px;padding:22px;box-shadow:0 5px 20px rgba(0,0,0,.4)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.panel-head h2{color:#facc15}
+.panel-head span{color:#94a3b8;font-size:14px}
+.transaction{display:flex;align-items:center;padding:16px 5px;border-bottom:1px solid #1e3a2a;gap:14px}
+.transaction:last-child{border:0}
+.icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;color:white}
+.icon.green{background:#22c55e}.icon.orange{background:#f97316}.icon.blue{background:#3b82f6}.icon.red{background:#ef4444}
+.details{flex:1}
+.details h3{margin:0 0 5px;font-size:16px;color:white}
+.muted{color:#94a3b8;font-size:13px}
+.right-amt{display:flex;align-items:center;gap:12px}
+.amount{font-weight:bold;font-size:18px;color:#facc15;white-space:nowrap}
+.amount.minus{color:#f87171}
+.badge{padding:6px 12px;border-radius:8px;font-size:13px;font-weight:bold;color:white}
+.badge.Approved,.badge.approved{background:#22c55e}.badge.Pending,.badge.pending{background:#f59e0b}.badge.Rejected,.badge.rejected{background:#dc2626}
+.empty{text-align:center;padding:35px;color:#94a3b8}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:99999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.wa-float img{width:34px;height:34px}
+@media(max-width:900px){
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0}.content{padding:14px}
+.stats{grid-template-columns:1fr;margin:-40px 0 18px}
+.menu-btn{display:block}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">💰 EarnPK<small data-lang="logoSub">Earn • Complete • Withdraw</small></div>
+<nav class="nav">
+<a href="dashboard.html" data-lang="navDashboard">🏠 Dashboard</a>
+<a href="tasks.html" data-lang="navTasks">☑️ Daily Tasks</a>
+<a href="dashboard.html#plans" data-lang="navPlans">💎 Buy Plans</a>
+<a href="surveys.html" data-lang="navSurveys">📋 Surveys</a>
+<a href="referrals.html" data-lang="navRefer">👥 Refer & Earn</a>
+<a href="withdraw.html" data-lang="navWithdraw">💳 Withdraw</a>
+<a class="active" href="transactions.html" data-lang="navTrans">🔄 Transactions</a>
+<a href="profile.html" data-lang="navProfile">👤 Profile</a>
+<a href="settings.html" data-lang="navSettings">⚙️ Settings</a>
+</nav>
+<div class="invite"><div class="gift">🎁</div><h3 style="color:#facc15" data-lang="inviteTitle">Invite Friends</h3><p style="color:#a7f3d0" data-lang="inviteText">Invite your friends to EarnPK!</p><button onclick="location.href='referrals.html'" data-lang="inviteBtn">Invite Now →</button></div>
+</aside>
+
+<main class="main">
+<div class="topbar"><button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><span class="crumb" data-lang="crumb">Transactions / History</span><div class="right"><span>🔍</span><span class="bell">🔔</span><div class="lang-wrap"><button class="lang-btn2" onclick="toggleLangMenu(event)">🌐 <span id="langText">English</span> <span class="lang-arrow">▼</span></button><div class="lang-menu" id="langMenu"><button onclick="setLang('en')">English</button><button onclick="setLang('ur')">اردو - Urdu</button></div></div><div class="profile-chip"><span class="avatar" id="avatarLetter">👤</span><b id="topName">sheraz</b></div></div></div>
+<div class="content">
+
+<section class="hero">
+<div><h1><span data-lang="heroTitle">Transactions</span> <span>💰</span></h1><p data-lang="heroText">View your earnings and withdrawal history</p></div>
+</section>
+
+<div class="stats">
+<div class="stat"><div class="ic" style="background:#14532d">📈</div><div><p data-lang="totalEarnLabel">Total Earnings</p><h2 id="totalEarnings">Rs 90</h2><small data-lang="todayUp">↑ +Rs 10 today</small></div></div>
+<div class="stat"><div class="ic" style="background:#7f1d1d">⬇️</div><div><p data-lang="totalWithLabel">Total Withdraw</p><h2 id="totalWithdraw">Rs 0</h2><small style="color:#94a3b8" data-lang="noWith">No withdrawals yet</small></div></div>
+<div class="stat"><div class="ic" style="background:#1e3a8a">💳</div><div><p data-lang="currBalLabel">Current Balance</p><h2 id="currentBalance">Rs 90</h2><small data-lang="availWith">Available to withdraw</small></div></div>
+</div>
+
+<div class="filters">
+<button class="active" onclick="setFilter('all',this)" data-lang="filterAll">All</button>
+<button onclick="setFilter('earning',this)" data-lang="filterEarn">Earnings</button>
+<button onclick="setFilter('withdraw',this)" data-lang="filterWith">Withdrawals</button>
+<button onclick="setFilter('plan',this)" data-lang="filterPlan">Plans</button>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h2 style="margin:0" data-lang="histTitle">Transaction History</h2><span data-lang="recentAct">Recent activity</span></div>
+<div id="txList"><p class="muted" data-lang="loading">Loading...</p></div>
+</div>
+
+</div>
+</main>
+
+<a class="wa-float" href="https://wa.me/923000000000" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/124/124034.png"></a>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script>
+let currentLang = localStorage.getItem('earnPK_lang') || 'en';
+const LANG = {
+logoSub:{en:'Earn • Complete • Withdraw',ur:'کمائیں • مکمل کریں • نکالیں'},
+navDashboard:{en:'🏠 Dashboard',ur:'🏠 ڈیش بورڈ'},
+navTasks:{en:'☑️ Daily Tasks',ur:'☑️ روزانہ ٹاسک'},
+navPlans:{en:'💎 Buy Plans',ur:'💎 پلان خریدیں'},
+navSurveys:{en:'📋 Surveys',ur:'📋 سروے'},
+navRefer:{en:'👥 Refer & Earn',ur:'👥 ریفر کریں اور کمائیں'},
+navWithdraw:{en:'💳 Withdraw',ur:'💳 رقم نکالیں'},
+navTrans:{en:'🔄 Transactions',ur:'🔄 لین دین'},
+navProfile:{en:'👤 Profile',ur:'👤 پروفائل'},
+navSettings:{en:'⚙️ Settings',ur:'⚙️ سیٹنگز'},
+inviteTitle:{en:'Invite Friends',ur:'دوستوں کو بلائیں'},
+inviteText:{en:'Invite your friends to EarnPK!',ur:'اپنے دوستوں کو EarnPK میں بلائیں!'},
+inviteBtn:{en:'Invite Now →',ur:'ابھی بلائیں →'},
+crumb:{en:'Transactions / History',ur:'لین دین / تاریخ'},
+heroTitle:{en:'Transactions',ur:'لین دین'},
+heroText:{en:'View your earnings and withdrawal history',ur:'اپنی کمائی اور رقم نکالنے کی تاریخ دیکھیں'},
+totalEarnLabel:{en:'Total Earnings',ur:'کل کمائی'},
+todayUp:{en:'↑ +Rs 10 today',ur:'↑ آج +10 روپے'},
+totalWithLabel:{en:'Total Withdraw',ur:'کل رقم نکالی'},
+noWith:{en:'No withdrawals yet',ur:'ابھی کوئی رقم نہیں نکالی'},
+currBalLabel:{en:'Current Balance',ur:'موجودہ بیلنس'},
+availWith:{en:'Available to withdraw',ur:'نکالنے کے لیے دستیاب'},
+filterAll:{en:'All',ur:'سب'},
+filterEarn:{en:'Earnings',ur:'کمائی'},
+filterWith:{en:'Withdrawals',ur:'رقم نکالنا'},
+filterPlan:{en:'Plans',ur:'پلان'},
+histTitle:{en:'Transaction History',ur:'لین دین کی تاریخ'},
+recentAct:{en:'Recent activity',ur:'حالیہ سرگرمی'},
+loading:{en:'Loading...',ur:'لوڈ ہو رہا ہے...'}
+};
+function applyLang(){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    var k = el.getAttribute('data-lang');
+    if(LANG[k]) el.textContent = LANG[k][currentLang];
+  });
+  document.documentElement.lang = currentLang === 'ur' ? 'ur' : 'en';
+  var t = document.getElementById('langText');
+  if(t) t.textContent = currentLang === 'en' ? 'English' : 'اردو';
+}
+function toggleLangMenu(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('show'); }
+function setLang(l){ currentLang = l; localStorage.setItem('earnPK_lang', currentLang); applyLang(); document.getElementById('langMenu').classList.remove('show'); }
+document.addEventListener('click', function(){ var m=document.getElementById('langMenu'); if(m) m.classList.remove('show'); });
+document.addEventListener('DOMContentLoaded', applyLang);
+</script>
+<script>
+function showVipNotify(msg, type){
+var old = document.getElementById('vipSideNotify');
+if(old) old.remove();
+var isError = (type === 'error');
+var div = document.createElement('div');
+div.id = 'vipSideNotify';
+div.style.cssText = "position:fixed;top:20px;right:20px;z-index:10001;max-width:320px;background:#0a1f14;border:2px solid #facc15;border-left:6px solid #22c55e;border-radius:14px;padding:14px 16px;color:white;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Arial,sans-serif;";
+var icon = isError ? '❌' : '👑';
+var title = isError ? 'Oops!' : 'Congratulations!';
+div.innerHTML = "<div style='font-size:28px;line-height:1'>"+icon+"</div><div style='flex:1'><div style='color:#facc15;font-weight:bold;font-size:14px;margin-bottom:2px'>"+title+"</div><div style='font-size:13px;line-height:1.4;color:#e8f5ee'>"+msg+"</div></div><div onclick=\"document.getElementById('vipSideNotify').remove()\" style='cursor:pointer;color:#94a3b8;font-size:18px;padding:0 4px'>×</div>";
+document.body.appendChild(div);
+setTimeout(function(){ var n = document.getElementById('vipSideNotify'); if(n) n.remove(); }, 4000);
+}
+let allTx = [];
+let currentFilter = 'all';
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTx();
+}
+function renderTx(){
+  let box = document.getElementById('txList');
+  let list = allTx.filter(x=> currentFilter==='all' || x.type===currentFilter);
+  if(list.length===0){
+    box.innerHTML = `<div class="empty"><div style="font-size:55px">📭</div><h3>No Transactions Yet</h3><p>Your earning and withdrawal history will appear here.</p></div>`;
+    return;
+  }
+  box.innerHTML = list.map(x=>`
+    <div class="transaction">
+      <div class="icon ${x.color}">${x.emoji}</div>
+      <div class="details"><h3>${x.title}</h3><span class="muted">${x.sub} • ${x.date}</span></div>
+      <div class="right-amt"><div class="amount ${x.amount < 0 ? 'minus' : ''}">${x.amount > 0 ? '+' : '-'}Rs ${Math.abs(x.amount)}</div><span class="badge ${x.status}">${x.status}</span></div>
+    </div>`).join('');
+}
+async function loadTx(){
+  const { data } = await supabaseClient.auth.getUser();
+  if(!data.user){ location.href='login.html'; return; }
+  let name = data.user.user_metadata?.full_name || data.user.email || 'sheraz';
+  document.getElementById('topName').textContent = name.split(' ')[0];
+  document.getElementById('avatarLetter').textContent = '👤';
+  const uid = data.user.id;
+  const { data: userRow } = await supabaseClient.from('users').select('coins').eq('id', uid).single();
+  let coins = Number(userRow?.coins || 0);
+  document.getElementById('currentBalance').textContent = 'Rs ' + coins;
+  const { data: w } = await supabaseClient.from('withdrawals').select('*').eq('user_id', uid).order('id',{ascending:false});
+  const { data: p } = await supabaseClient.from('plan_orders').select('*').eq('user_id', uid).order('id',{ascending:false});
+  const { data: s } = await supabaseClient.from('submissions').select('*').eq('user_id', uid).order('id',{ascending:false});
+  allTx = [];
+  let totalWithdraw = 0;
+  (w||[]).forEach(x=>{
+    let st = x.status || 'Pending';
+    if(st==='Approved') totalWithdraw += Number(x.amount||0);
+    allTx.push({ type:'withdraw', color:'red', emoji:'🏦', title:'Withdraw Request', sub:'Requested', date: new Date(x.created_at||Date.now()).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+', '+new Date(x.created_at||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}), status: st, amount: -Number(x.amount||0) });
+  });
+  (p||[]).forEach(x=>{
+    let st = x.status==='approved' ? 'Approved' : x.status==='rejected' ? 'Rejected' : 'Pending';
+    allTx.push({ type:'plan', color:'orange', emoji:'📦', title:'Plan Purchase', sub:'Completed', date: new Date(x.created_at||Date.now()).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+', '+new Date(x.created_at||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}), status: st, amount: -Number(x.price||0) });
+  });
+  (s||[]).forEach(x=>{
+    let st = x.status==='Approved' ? 'Approved' : 'Pending';
+    let amt = Number(x.reward || x.coins || x.amount || 10);
+    allTx.push({ type:'earning', color:'green', emoji:'🎁', title:'Task Reward', sub:'Completed', date: new Date(x.created_at||Date.now()).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+', '+new Date(x.created_at||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}), status: st, amount: amt });
+  });
+  if(allTx.length===0 && coins>0){
+    allTx.push({ type:'earning', color:'green', emoji:'🎁', title:'Task Reward', sub:'Completed', date: new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}), status:'Approved', amount: coins });
+  }
+  let totalEarnings = coins + totalWithdraw;
+  document.getElementById('totalEarnings').textContent = 'Rs ' + totalEarnings;
+  document.getElementById('totalWithdraw').textContent = 'Rs ' + totalWithdraw;
+  renderTx();
+}
+loadTx();
+</script>
+</body>
+</html>

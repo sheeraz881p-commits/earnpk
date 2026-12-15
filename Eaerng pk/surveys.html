@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarnPK - Surveys</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0a0f0d;color:#e8f5ee}
+.sidebar{position:fixed;inset:0 auto 0 0;width:270px;background:linear-gradient(180deg,#02120a,#001007);color:white;padding:25px 18px;overflow-y:auto;z-index:100;border-right:1px solid #1a3a28;transition:0.3s}
+.logo{font-size:31px;font-weight:bold;color:#facc15;margin:4px 5px 35px}
+.logo small{display:block;font-size:12px;color:#a7f3d0;margin-top:6px}
+.nav a{display:block;padding:14px 14px;margin:5px 0;color:#cbd5e1;text-decoration:none;border-radius:12px;font-size:16px}
+.nav a:hover,.nav a.active{background:#facc15;color:#002a1c;font-weight:bold}
+.invite{margin-top:30px;text-align:center;border:1px solid #facc15;border-radius:15px;padding:18px;background:#0f2a1a}
+.invite .gift{font-size:42px}
+.invite button{background:#facc15;color:#002a1c;border:0;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
+.main{margin-left:270px}
+.topbar{height:72px;background:#0f1f16;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #1e3a2a;color:white}
+.topbar .right{display:flex;align-items:center;gap:14px;color:white}
+.topbar .bell{font-size:20px;background:#1e3a2a;padding:8px 10px;border-radius:50%}
+.lang-wrap{position:relative}
+.lang-btn2{display:flex;align-items:center;gap:6px;background:#1e3a2a;color:#facc15;border:1px solid #facc15;border-radius:20px;padding:8px 12px;cursor:pointer;font-weight:bold;font-size:14px;white-space:nowrap}
+.lang-btn2 .lang-arrow{font-size:10px}
+.lang-menu{display:none;position:absolute;top:42px;right:0;background:#122a1d;border:1px solid #facc15;border-radius:12px;overflow:hidden;min-width:140px;z-index:9999;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.lang-menu.show{display:block}
+.lang-menu button{display:block;width:100%;text-align:left;background:transparent;color:white;padding:11px 14px;border:0;border-radius:0;font-size:14px;cursor:pointer}
+.lang-menu button:hover{background:#facc15;color:#002a1c}
+.menu-btn{display:none;background:#facc15;color:#002a1c;border:0;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:18px}
+.container{padding:22px;max-width:780px;margin:auto}
+.hero{background:linear-gradient(110deg,#052e1b,#0a5a35 60%,#0f2a1a);border:1px solid #facc15;color:white;padding:22px 24px;border-radius:16px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:26px}
+.hero h1 span{color:#facc15}
+.hero p{margin:0;color:#d1fae5;font-size:14px}
+.hero-pill{display:inline-block;background:#facc15;color:#002a1c;padding:7px 13px;border-radius:20px;font-weight:bold;font-size:13px;margin-top:14px}
+.survey{background:#122a1d;border:1px solid #2a4a35;padding:22px;border-radius:16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.survey:hover{border-color:#facc15}
+.survey h3{margin:0 0 10px;color:white}
+.survey p{color:#94a3b8;margin:0 0 8px}
+.reward{color:#facc15;font-weight:bold}
+button{border:0;background:#facc15;color:#002a1c;padding:12px 22px;border-radius:9px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed;background:#334155;color:#94a3b8}
+.back{display:inline-block;margin-top:15px;color:#facc15;text-decoration:none;font-weight:bold}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:99999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.wa-float img{width:34px;height:34px}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-btn{display:block}.survey{display:block}.survey button{margin-top:10px}.container{padding:14px}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">💰 EarnPK<small data-lang="logoSub">Earn • Complete • Withdraw</small></div>
+<nav class="nav">
+<a href="dashboard.html" data-lang="navDashboard">🏠 Dashboard</a>
+<a href="tasks.html" data-lang="navTasks">☑️ Daily Tasks</a>
+<a href="dashboard.html#plans" data-lang="navPlans">💎 Buy Plans</a>
+<a class="active" href="surveys.html" data-lang="navSurveys">📋 Surveys</a>
+<a href="referrals.html" data-lang="navRefer">👥 Refer & Earn</a>
+<a href="withdraw.html" data-lang="navWithdraw">💳 Withdraw</a>
+<a href="transactions.html" data-lang="navTrans">🔄 Transactions</a>
+<a href="profile.html" data-lang="navProfile">👤 Profile</a>
+<a href="settings.html" data-lang="navSettings">⚙️ Settings</a>
+<a href="#" id="logoutLink" data-lang="navLogout">🚪 Logout</a>
+</nav>
+<div class="invite"><div class="gift">🎁</div><h3 style="color:#facc15" data-lang="inviteTitle">Invite Friends</h3><p style="color:#a7f3d0" data-lang="inviteText">Invite your friends to EarnPK!</p><button onclick="location.href='referrals.html'" data-lang="inviteBtn">Invite Now →</button></div>
+</aside>
+
+<main class="main">
+<div class="topbar"><button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button><b data-lang="topTitle">📋 Surveys</b><div class="right"><span class="bell">🔔</span><div class="lang-wrap"><button class="lang-btn2" onclick="toggleLangMenu(event)">🌐 <span id="langText">English</span> <span class="lang-arrow">▼</span></button><div class="lang-menu" id="langMenu"><button onclick="setLang('en')">English</button><button onclick="setLang('ur')">اردو - Urdu</button></div></div><span>👤 <b id="topName">User</b></span></div></div>
+<div class="container">
+
+<div class="hero">
+<h1><span data-lang="heroTitle">📋 Surveys</span> <span>💰</span></h1>
+<p data-lang="heroText">Share your opinions and earn rewards with EarnPK!</p>
+<span class="hero-pill" data-lang="heroPill">⭐ Each Survey = Extra Points • Coming Soon</span>
+</div>
+
+<div class="survey">
+<div>
+<h3 data-lang="s1Title">📝 Survey 1 - General Questions</h3>
+<p data-lang="s1Text">Answer simple questions.</p>
+<div class="reward" data-lang="s1Reward">Reward: 20 Points 🪙</div>
+</div>
+<button disabled data-lang="comingSoon">Coming Soon</button>
+</div>
+
+<div class="survey">
+<div>
+<h3 data-lang="s2Title">⭐ Survey 2 - Your Interests</h3>
+<p data-lang="s2Text">Tell us about your interests.</p>
+<div class="reward" data-lang="s2Reward">Reward: 30 Points 🪙</div>
+</div>
+<button disabled data-lang="comingSoon">Coming Soon</button>
+</div>
+
+<div class="survey">
+<div>
+<h3 data-lang="s3Title">🌍 Survey 3 - General Feedback</h3>
+<p data-lang="s3Text">Share your feedback.</p>
+<div class="reward" data-lang="s3Reward">Reward: 50 Points 🪙</div>
+</div>
+<button disabled data-lang="comingSoon">Coming Soon</button>
+</div>
+
+<a class="back" href="dashboard.html" data-lang="backBtn">← Back to Dashboard</a>
+
+</div>
+</main>
+
+<a class="wa-float" href="https://wa.me/923000000000" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/124/124034.png"></a>
+
+<script>
+let currentLang = localStorage.getItem('earnPK_lang') || 'en';
+const LANG = {
+logoSub:{en:'Earn • Complete • Withdraw',ur:'کمائیں • مکمل کریں • نکالیں'},
+navDashboard:{en:'🏠 Dashboard',ur:'🏠 ڈیش بورڈ'},
+navTasks:{en:'☑️ Daily Tasks',ur:'☑️ روزانہ ٹاسک'},
+navPlans:{en:'💎 Buy Plans',ur:'💎 پلان خریدیں'},
+navSurveys:{en:'📋 Surveys',ur:'📋 سروے'},
+navRefer:{en:'👥 Refer & Earn',ur:'👥 ریفر کریں اور کمائیں'},
+navWithdraw:{en:'💳 Withdraw',ur:'💳 رقم نکالیں'},
+navTrans:{en:'🔄 Transactions',ur:'🔄 لین دین'},
+navProfile:{en:'👤 Profile',ur:'👤 پروفائل'},
+navSettings:{en:'⚙️ Settings',ur:'⚙️ سیٹنگز'},
+navLogout:{en:'🚪 Logout',ur:'🚪 لاگ آؤٹ'},
+inviteTitle:{en:'Invite Friends',ur:'دوستوں کو بلائیں'},
+inviteText:{en:'Invite your friends to EarnPK!',ur:'اپنے دوستوں کو EarnPK میں بلائیں!'},
+inviteBtn:{en:'Invite Now →',ur:'ابھی بلائیں →'},
+topTitle:{en:'📋 Surveys',ur:'📋 سروے'},
+heroTitle:{en:'📋 Surveys',ur:'📋 سروے'},
+heroText:{en:'Share your opinions and earn rewards with EarnPK!',ur:'اپنی رائے شیئر کریں اور EarnPK کے ساتھ انعام حاصل کریں!'},
+heroPill:{en:'⭐ Each Survey = Extra Points • Coming Soon',ur:'⭐ ہر سروے = اضافی پوائنٹس • جلد آ رہا ہے'},
+s1Title:{en:'📝 Survey 1 - General Questions',ur:'📝 سروے 1 - عام سوالات'},
+s1Text:{en:'Answer simple questions.',ur:'آسان سوالات کے جواب دیں۔'},
+s1Reward:{en:'Reward: 20 Points 🪙',ur:'انعام: 20 پوائنٹس 🪙'},
+s2Title:{en:'⭐ Survey 2 - Your Interests',ur:'⭐ سروے 2 - آپ کی دلچسپیاں'},
+s2Text:{en:'Tell us about your interests.',ur:'ہمیں اپنی دلچسپیوں کے بارے میں بتائیں۔'},
+s2Reward:{en:'Reward: 30 Points 🪙',ur:'انعام: 30 پوائنٹس 🪙'},
+s3Title:{en:'🌍 Survey 3 - General Feedback',ur:'🌍 سروے 3 - عام رائے'},
+s3Text:{en:'Share your feedback.',ur:'اپنی رائے شیئر کریں۔'},
+s3Reward:{en:'Reward: 50 Points 🪙',ur:'انعام: 50 پوائنٹس 🪙'},
+comingSoon:{en:'Coming Soon',ur:'جلد آ رہا ہے'},
+backBtn:{en:'← Back to Dashboard',ur:'← ڈیش بورڈ پر واپس'}
+};
+function applyLang(){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    var k = el.getAttribute('data-lang');
+    if(LANG[k]) el.textContent = LANG[k][currentLang];
+  });
+  document.documentElement.lang = currentLang === 'ur' ? 'ur' : 'en';
+  var t = document.getElementById('langText');
+  if(t) t.textContent = currentLang === 'en' ? 'English' : 'اردو';
+}
+function toggleLangMenu(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('show'); }
+function setLang(l){ currentLang = l; localStorage.setItem('earnPK_lang', currentLang); applyLang(); document.getElementById('langMenu').classList.remove('show'); }
+document.addEventListener('click', function(){ var m=document.getElementById('langMenu'); if(m) m.classList.remove('show'); });
+document.addEventListener('DOMContentLoaded', applyLang);
+</script>
+<script>
+async function logout(){ try{ await supabaseClient.auth.signOut(); }catch(e){} location.href='login.html'; }
+document.getElementById('logoutLink').addEventListener('click',function(e){ e.preventDefault(); logout(); });
+</script>
+</body>
+</html>
