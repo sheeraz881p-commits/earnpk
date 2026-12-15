@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Daily Tasks - EarnPK</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
@@ -125,6 +128,23 @@ function closePopup(){
   document.getElementById('popup').style.display='none';
   document.getElementById('video').src='';
   clearInterval(timerInt);
+}
+</script>
+
+<script>
+// AUTO UPDATE - Ab App khud update hogi, delete nahi karni paregi
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(regs=>{
+    regs.forEach(r=>r.unregister());
+  });
+}
+let appVersion = 'v3-auto-update';
+let savedVersion = localStorage.getItem('appVersion');
+if(savedVersion !== appVersion){
+  localStorage.setItem('appVersion', appVersion);
+  if(savedVersion){
+    location.reload(true);
+  }
 }
 </script>
 </body>
