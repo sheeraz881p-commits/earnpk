@@ -2,86 +2,91 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Refer & Earn - EarnPK</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#051040;color:#fff;padding-bottom:90px}
-.top{position:sticky;top:0;background:#051040;padding:15px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:24px;color:#facc15}.top b span{color:#fff}
+body{background:#0a120a;color:#fff;display:flex;min-height:100vh}
+.sidebar{width:250px;background:#0a120a;border-right:1px solid #1a3d2a;padding:20px;position:fixed;height:100vh}
+.sidebar h2{color:#facc15;font-size:26px}
+.sidebar h2 span{color:#fff}
+.sidebar a{display:block;color:#fff;text-decoration:none;padding:12px 10px;border-radius:10px;margin:6px 0}
+.sidebar a.active{background:#14532d;color:#facc15;font-weight:900}
+.main{margin-left:250px;flex:1;padding:20px;padding-bottom:90px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.top h1{font-size:26px}
 .top .bal{background:#facc15;color:#000;padding:8px 15px;border-radius:20px;font-weight:900}
-.card{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:18px;margin:15px;text-align:center}
-.card h1{color:#facc15;font-size:32px;margin:5px 0}
+.card{background:#14281a;border:1px solid #1a3d2a;border-radius:15px;padding:20px;margin-bottom:15px;text-align:center}
+.card h1{color:#facc15;font-size:34px;margin:8px 0}
 .card p{color:#cbd5e1;font-size:14px}
-.linkBox{background:#051040;border:1px dashed #facc15;border-radius:10px;padding:12px;margin:12px 0;word-break:break-all;font-size:14px;color:#fff}
-.btn{background:#facc15;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;font-size:16px;cursor:pointer;color:#000;margin-top:8px}
-.btn2{background:#22c55e;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;font-size:15px;cursor:pointer;color:#fff;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px}
-.grid div{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;text-align:center}
-.grid b{color:#facc15;font-size:22px}
-.list{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;margin:15px}
-.list div{border-bottom:1px solid #1e3a8a;padding:10px 0;display:flex;justify-content:space-between;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:15px}
+.grid div{background:#14281a;border:1px solid #1a3d2a;border-radius:15px;padding:18px;text-align:center}
+.grid b{color:#facc15;font-size:26px;display:block;margin-top:5px}
+.linkBox{background:#0a120a;border:1px dashed #facc15;border-radius:10px;padding:12px;margin:12px 0;word-break:break-all;font-size:14px}
+.btn{background:#facc15;border:none;padding:14px;width:100%;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;color:#000;margin-top:8px}
+.btn2{background:#22c55e;border:none;padding:12px;width:100%;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer;color:#fff;margin-top:8px}
+.list{background:#14281a;border:1px solid #1a3d2a;border-radius:15px;padding:18px;margin-bottom:15px}
+.list h3{color:#facc15;margin-bottom:8px}
+.list div{border-bottom:1px solid #1a3d2a;padding:10px 0;display:flex;justify-content:space-between;font-size:14px}
 .list div:last-child{border:none}
-.bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
-.bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important}
-.bottom div.active{color:#facc15 !important}
-.bottom span{font-size:28px !important;display:block !important}
+@media(max-width:768px){ .sidebar{width:70px;padding:10px} .sidebar a{font-size:12px;text-align:center;padding:10px 2px} .main{margin-left:70px;padding:12px} }
 </style>
 </head>
 <body>
-<div class="top"><b>💰 Earn<span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
+<div class="sidebar">
+<h2>💰 Earn<span>PK</span></h2>
+<br>
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="tasks.html">🎁 Tasks</a>
+<a href="plans.html">💎 Plans</a>
+<a href="surveys.html">📋 Surveys</a>
+<a href="withdraw.html">💸 Withdraw</a>
+<a href="referrals.html" class="active">👥 Refer & Earn</a>
+<a href="profile.html">👤 Profile</a>
+</div>
+
+<div class="main">
+<div class="top"><h1>👥 Refer & Earn</h1><div class="bal">Balance: Rs 0.00</div></div>
 
 <div class="card">
 <h2 style="color:#facc15">👥 Refer & Earn</h2>
-<p style="margin:8px 0">Dost ko invite karo, dono ko faida!</p>
+<p style="margin:8px 0">Invite your friends and earn rewards together!</p>
 <h1>Rs 100 / Friend</h1>
-<p>Har dost ke Plan lene par tumhe Rs 100 milega!</p>
+<p>You will earn Rs 100 for every friend who joins and buys a plan!</p>
 </div>
 
 <div class="grid">
-<div><p>Total Referrals</p><b id="totalRef">0</b></div>
-<div><p>Referral Earning</p><b id="refEarn">Rs 0</b></div>
+<div><p>Total Referrals</p><b>0</b></div>
+<div><p>Referral Earnings</p><b>Rs 0</b></div>
 </div>
 
 <div class="card">
 <h3 style="color:#facc15">Your Referral Link 🔗</h3>
-<div class="linkBox" id="refLink">https://sheeraz881p-commits.github.io/earnpk/Eaerng%20pk/signup.html?ref=USER123</div>
+<div class="linkBox" id="refLink">https://sheeraz881p-commits.github.io/earnpk/Eaerng%20pk/signup.html?ref=EARNPK-12345</div>
 <button class="btn" onclick="copyLink()">Copy Link 📋</button>
 <button class="btn2" onclick="shareWhatsApp()">Share on WhatsApp 🟢</button>
-<p style="font-size:12px;margin-top:10px">Link copy karke dost ko WhatsApp par bhejo!</p>
+<p style="font-size:12px;margin-top:10px">Copy the link and share it with your friends on WhatsApp!</p>
 </div>
 
 <div class="list">
-<h3 style="color:#facc15;margin-bottom:5px">How It Works? 📋</h3>
-<div><span>1. Link share karo</span><span>🔗</span></div>
-<div><span>2. Dost Signup kare</span><span>✅</span></div>
-<div><span>3. Dost Plan le</span><span>💎</span></div>
-<div><span>4. Tumhe Rs 100 milega</span><span>💰</span></div>
+<h3>How It Works? 📋</h3>
+<div><span>1. Share your referral link</span><span>🔗</span></div>
+<div><span>2. Your friend signs up</span><span>✅</span></div>
+<div><span>3. Your friend buys a plan</span><span>💎</span></div>
+<div><span>4. You earn Rs 100</span><span>💰</span></div>
 </div>
 
 <div class="list">
-<h3 style="color:#facc15;margin-bottom:5px">My Referrals 👥</h3>
-<div id="refList"><p style="color:#cbd5e1">Abhi koi referral nahi hai. Link share karo!</p></div>
+<h3>My Referrals 👥</h3>
+<div><p style="color:#cbd5e1">No referrals yet. Share your link to start earning!</p></div>
 </div>
 
-<div class="bottom">
-<div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
-<div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
-<div onclick="location.href='plans.html'"><span>💎</span>Plans</div>
-<div class="active"><span>👥</span>Refer</div>
-<div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
 </div>
 
 <script>
-let balance = Number(localStorage.getItem('balance') || 0);
-document.getElementById('bal').innerText='Rs '+balance+'.00';
-// User ka apna referral code banao
-let userPhone = localStorage.getItem('userPhone') || 'USER123';
-let myCode = 'EARN' + userPhone.slice(-4);
-let link = 'https://sheeraz881p-commits.github.io/earnpk/Eaerng%20pk/signup.html?ref=' + myCode;
-document.getElementById('refLink').innerText = link;
-function copyLink(){ navigator.clipboard.writeText(link); alert('Link Copy ho gaya! ✅\n'+link); }
-function shareWhatsApp(){ let msg = 'Mujhe EarnPK se paisay mil rahe hain! Tum bhi join karo: ' + link; window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); }
+let link = document.getElementById('refLink').innerText;
+function copyLink(){ navigator.clipboard.writeText(link); alert('Link Copied Successfully! ✅\n'+link); }
+function shareWhatsApp(){ let msg = 'Join EarnPK and start earning money! Sign up here: ' + link; window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); }
 </script>
 </body>
 </html>
