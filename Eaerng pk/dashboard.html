@@ -3,56 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Dashboard - Earn PK</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#051040;color:#fff;font-family:Arial;overflow:hidden;height:100vh;display:flex;flex-direction:column}
-/* TOP FIX */
 .top{position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg,#0a1a5e,#051040);padding:12px 15px;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid #1e3a8a}
 .top b{font-size:22px} .top b span{color:#facc15}
 .bal{background:#facc15;color:#000;padding:6px 14px;border-radius:20px;font-weight:900}
-/* MIDDLE SCROLL ONLY */
 .main{flex:1;overflow-y:auto;padding:70px 15px 90px}
 .card{background:linear-gradient(135deg,#132a7a,#0a1a5e);border:1px solid #facc15;border-radius:18px;padding:18px;text-align:center}
 .card h1{font-size:36px;margin:5px 0;color:#facc15}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.box{background:#132a7a;border-radius:15px;padding:15px;text-align:center;font-weight:bold}
+.box{background:#132a7a;border-radius:15px;padding:15px;text-align:center;font-weight:bold;cursor:pointer}
 .box span{font-size:28px;display:block}
 .menu{background:#0f1e5e;border-radius:15px;padding:10px;margin-top:15px}
-.menu div{padding:13px;border-bottom:1px solid #1e3a8a;display:flex;justify-content:space-between} .menu div:last-child{border:none}
-/* BOTTOM FIX */
+.menu div{padding:13px;border-bottom:1px solid #1e3a8a;display:flex;justify-content:space-between;cursor:pointer} .menu div:last-child{border:none}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#0a1a5e;border-top:1px solid #facc15;display:flex;justify-content:space-around;padding:10px 0;z-index:10}
-.bottom a{color:#fff;text-decoration:none;text-align:center;font-size:12px} .bottom a.active{color:#facc15} .bottom span{font-size:22px;display:block}
+.bottom div{color:#fff;text-align:center;font-size:12px;cursor:pointer} .bottom div.active{color:#facc15} .bottom span{font-size:22px;display:block}
 </style>
 </head>
 <body>
-<div class="top"><b>Earn <span>PK</span></b><div class="bal">Rs 0.00</div></div>
+<div class="top"><b>Earn <span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
 
 <div class="main">
-<div class="card"><small>Total Balance</small><h1>Rs 0.00</h1><p>Today Earning: Rs 0</p></div>
+<div class="card"><small>Total Balance</small><h1 id="total">Rs 0.00</h1><p>Today Earning: Rs <span id="today">0</span></p></div>
 <div class="grid">
-<div class="box"><span>🎁</span>Daily Tasks</div>
-<div class="box"><span>💎</span>Buy Plans</div>
-<div class="box"><span>📝</span>Surveys</div>
-<div class="box"><span>👥</span>referrals & Earn</div>
-<div class="box"><span>💰</span>Withdraw</div>
-<div class="box"><span>📊</span>Transactions</div>
+<div class="box" onclick="go('tasks.html')"><span>🎁</span>Daily Tasks</div>
+<div class="box" onclick="go('plans.html')"><span>💎</span>Buy Plans</div>
+<div class="box" onclick="go('surveys.html')"><span>📝</span>Surveys</div>
+<div class="box" onclick="go('referrals.html')"><span>👥</span>Refer & Earn</div>
+<div class="box" onclick="go('withdraw.html')"><span>💰</span>Withdraw</div>
+<div class="box" onclick="go('transactions.html')"><span>📊</span>Transactions</div>
 </div>
 <div class="menu">
-<div>👤 Profile <span>›</span></div>
-<div>⚙️ Settings <span>›</span></div>
-<div>🎁 Invite Friends - Get Rs 500 <span>›</span></div>
-<div>💬 WhatsApp Support <span>›</span></div>
-<div>🚪 Logout <span>›</span></div>
+<div onclick="go('profile.html')">👤 Profile <span>›</span></div>
+<div onclick="go('settings.html')">⚙️ Settings <span>›</span></div>
+<div onclick="go('referrals.html')">🎁 Invite Friends - Get Rs 500 <span>›</span></div>
+<div onclick="openWhatsApp()">💬 WhatsApp Support <span>›</span></div>
+<div onclick="logout()">🚪 Logout <span>›</span></div>
 </div>
 </div>
 
 <div class="bottom">
-<a href="#" class="active"><span>🏠</span>Home</a>
-<a href="#"><span>🎁</span>Tasks</a>
-<a href="#"><span>💎</span>Plans</a>
-<a href="#"><span>👥</span>Refer</a>
-<a href="#"><span>👤</span>Profile</a>
+<div class="active">🏠<span>🏠</span>Home</div>
+<div onclick="go('tasks.html')"><span>🎁</span>Tasks</div>
+<div onclick="go('plans.html')"><span>💎</span>Plans</div>
+<div onclick="go('referrals.html')"><span>👥</span>Refer</div>
+<div onclick="go('profile.html')"><span>👤</span>Profile</div>
 </div>
+
+<script>
+let balance = Number(localStorage.getItem('balance') || 0);
+let today = Number(localStorage.getItem('today') || 0);
+document.getElementById('bal').innerText='Rs '+balance+'.00';
+document.getElementById('total').innerText='Rs '+balance+'.00';
+document.getElementById('today').innerText=today;
+
+// YEHI ASAL FIX HAI - Daily Tasks wala button ab khulega
+function go(page){
+  // Agar dashboard Eaerng pk folder ke andar hai to wahin raho
+  // Agar bahar hai to folder ke andar jao
+  if(location.pathname.includes('Eaerng')){
+    location.href = page;
+  } else {
+    location.href = 'Eaerng pk/' + page;
+  }
+}
+function openWhatsApp(){
+  window.open('https://wa.me/923001234567?text=Hello EarnPK Support','_blank');
+}
+function logout(){
+  if(confirm('Logout karna hai?')){
+    localStorage.removeItem('balance');
+    location.href='login.html';
+  }
+}
+// AUTO UPDATE - Ab App khud update hogi
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(regs=>{ regs.forEach(r=>r.unregister()); });
+}
+</script>
 </body>
 </html>
