@@ -2,352 +2,57 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarnPK - Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dashboard - Earn PK</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0a0f0d;color:#e8f5ee}
-.sidebar{position:fixed;inset:0 auto 0 0;width:270px;background:linear-gradient(180deg,#02120a,#001007);color:white;padding:25px 18px;overflow-y:auto;z-index:100;border-right:1px solid #1a3a28}
-.logo{font-size:31px;font-weight:bold;color:#facc15;margin:4px 5px 35px}
-.logo small{display:block;font-size:12px;color:#a7f3d0;margin-top:6px}
-.nav a{display:block;padding:14px 14px;margin:5px 0;color:#cbd5e1;text-decoration:none;border-radius:12px;font-size:16px}
-.nav a:hover,.nav a.active{background:#facc15;color:#002a1c;font-weight:bold}
-.invite{margin-top:30px;text-align:center;border:1px solid #facc15;border-radius:15px;padding:18px;background:#0f2a1a}
-.invite .gift{font-size:42px}
-.invite button{background:#facc15;color:#002a1c;border:0;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
-.main{margin-left:270px;padding:22px}
-.toprow{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:14px}
-.toprow .bell{font-size:20px;background:#1e3a2a;padding:8px 10px;border-radius:50%;cursor:pointer}
-.lang-wrap{position:relative}
-.lang-btn2{display:flex;align-items:center;gap:6px;background:#1e3a2a;color:#facc15;border:1px solid #facc15;border-radius:20px;padding:8px 12px;cursor:pointer;font-weight:bold;font-size:14px;white-space:nowrap}
-.lang-btn2 .lang-arrow{font-size:10px}
-.lang-menu{display:none;position:absolute;top:42px;right:0;background:#122a1d;border:1px solid #facc15;border-radius:12px;overflow:hidden;min-width:140px;z-index:9999;box-shadow:0 10px 25px rgba(0,0,0,.5)}
-.lang-menu.show{display:block}
-.lang-menu button{display:block;width:100%;text-align:left;background:transparent;color:white;padding:11px 14px;border:0;border-radius:0;font-size:14px;cursor:pointer}
-.lang-menu button:hover{background:#facc15;color:#002a1c}
-.hero{background:linear-gradient(110deg,#052e1b,#0a5a35 60%,#0f2a1a);border:1px solid #facc15;border-radius:20px;padding:28px;color:white;display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
-.hero h1{margin:0 0 10px;font-size:34px}
-.hero h1 span{color:#facc15}
-.hero p{margin:0 0 10px;color:#d1fae5;font-size:15px}
-.hero .gold{color:#facc15;font-weight:bold;font-size:15px}
-.pill{display:inline-block;background:#facc15;color:#002a1c;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:14px;margin-top:14px}
-.hero-right{flex-shrink:0;width:300px}
-.hero-icons{display:flex;justify-content:flex-end;gap:8px;font-size:48px;line-height:1;margin-bottom:6px}
-.balance-box{background:#0a1f14;border:1px solid #2a4a35;border-radius:14px;padding:18px;text-align:center}
-.balance-box h3{margin:0 0 6px;font-size:15px}
-.balance-box b{font-size:32px;color:#facc15}
-.balance-box button{width:100%;background:#facc15;color:#002a1c;border:0;padding:11px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:12px;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:18px}
-.stat{background:#122a1d;border:1px solid #2a4a35;padding:18px;border-radius:14px}
-.stat .ic{font-size:26px}
-.stat b{font-size:28px;color:#facc15;display:block;margin:6px 0 4px}
-.stat span{color:#a7f3d0;font-size:13px}
-.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:18px}
-.panel{background:#122a1d;border:1px solid #2a4a35;border-radius:16px;padding:22px}
-.panel h2{color:#facc15;margin:0 0 14px}
-.task-box{border:1px solid #facc15;border-radius:12px;padding:20px;display:flex;gap:18px;align-items:flex-start;background:#0a1f14;text-align:left}
-.task-icon{font-size:62px;flex-shrink:0;line-height:1}
-.task-box h3{margin:0 0 10px;color:white;font-size:19px}
-.task-box p{color:#d1fae5;font-size:14px;margin:0 0 8px;line-height:1.5}
-.task-box button{background:#facc15;color:#002a1c;border:0;padding:10px 18px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:6px}
-.locked-box{background:#2a1f0a;border:1px solid #f59e0b;border-radius:10px;padding:12px 14px;color:#fde68a;font-size:13px;line-height:1.6;margin-top:12px}
-.act{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #1e3a2a}
-.act:last-child{border:0}
-.act .ic{font-size:26px}
-.act b{display:block}
-.act span{color:#94a3b8;font-size:13px}
-.plans-section{margin-top:18px;text-align:center}
-.plans-section h2{margin:0 0 6px;color:white;font-size:26px}
-.plans-section h2 span{color:#facc15}
-.plans-section .sub{color:#a7f3d0;font-size:13px}
-.plans-section .curr{color:#94a3b8;font-size:13px;margin-top:8px}
-.plans-section .curr b{color:#facc15}
-.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px;text-align:left}
-.plan{position:relative;background:#0a1f14;border:1px solid #22c55e;border-radius:14px;padding:18px;padding-top:28px}
-.plan .badge-top{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#facc15;color:#002a1c;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
-.plan .badge-top.green{background:#22c55e;color:white}
-.plan .medal{font-size:34px;text-align:center}
-.plan h3{text-align:center;color:white;margin:8px 0 2px;font-size:18px}
-.plan .for{text-align:center;color:#94a3b8;font-size:12px;margin:0}
-.plan .price{text-align:center;color:#facc15;font-size:26px;font-weight:bold;margin:8px 0 2px}
-.plan .per{text-align:center;color:#94a3b8;font-size:12px;margin:0 0 12px}
-.plan .row{display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1;padding:5px 0;border-bottom:1px solid #1e3a2a}
-.plan .row b{color:#22c55e}
-.plan .daily{background:#22c55e;color:white;text-align:center;padding:8px;border-radius:8px;font-size:12px;font-weight:bold;margin:12px 0}
-.plan .daily.yellow{background:#facc15;color:#002a1c}
-.plan ul{list-style:none;padding:0;margin:0}
-.plan ul li{font-size:13px;color:#d1fae5;padding:4px 0}
-.plan ul li:before{content:"✅ ";font-size:12px}
-.plan .buy{width:100%;background:#334155;color:white;border:0;padding:11px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:14px}
-.plan .buy.yellow{background:#facc15;color:#002a1c}
-.plan .buy.green{background:#22c55e;color:white}
-.plan .active-note{background:#122a1d;border:1px solid #22c55e;color:#a7f3d0;text-align:center;padding:7px;border-radius:8px;font-size:12px;margin-top:10px}
-.plan .wa{background:white;color:#002a1c;border:0;padding:9px 12px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:10px;width:100%;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
-.plan .wa .wa-img{width:20px;height:20px;flex-shrink:0}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:99999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}
-.wa-float img{width:34px;height:34px}
-@media(max-width:900px){.sidebar{position:relative;width:100%;height:auto}.main{margin-left:0}.hero{display:block}.hero-right{width:100%;margin-top:18px}.stats{grid-template-columns:repeat(2,1fr)}.bottom{grid-template-columns:1fr}.plans-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.plans-grid{grid-template-columns:1fr}.task-box{display:block}.task-icon{margin-bottom:10px}}
+body{margin:0;background:#051040;color:#fff;font-family:Arial;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+/* TOP FIX */
+.top{position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg,#0a1a5e,#051040);padding:12px 15px;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid #1e3a8a}
+.top b{font-size:22px} .top b span{color:#facc15}
+.bal{background:#facc15;color:#000;padding:6px 14px;border-radius:20px;font-weight:900}
+/* MIDDLE SCROLL ONLY */
+.main{flex:1;overflow-y:auto;padding:70px 15px 90px}
+.card{background:linear-gradient(135deg,#132a7a,#0a1a5e);border:1px solid #facc15;border-radius:18px;padding:18px;text-align:center}
+.card h1{font-size:36px;margin:5px 0;color:#facc15}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.box{background:#132a7a;border-radius:15px;padding:15px;text-align:center;font-weight:bold}
+.box span{font-size:28px;display:block}
+.menu{background:#0f1e5e;border-radius:15px;padding:10px;margin-top:15px}
+.menu div{padding:13px;border-bottom:1px solid #1e3a8a;display:flex;justify-content:space-between} .menu div:last-child{border:none}
+/* BOTTOM FIX */
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0a1a5e;border-top:1px solid #facc15;display:flex;justify-content:space-around;padding:10px 0;z-index:10}
+.bottom a{color:#fff;text-decoration:none;text-align:center;font-size:12px} .bottom a.active{color:#facc15} .bottom span{font-size:22px;display:block}
 </style>
 </head>
 <body>
-<aside class="sidebar">
-<div class="logo">💰 EarnPK<small data-lang="logoSub">Earn • Complete • Withdraw</small></div>
-<nav class="nav">
-<a class="active" href="dashboard.html" data-lang="navDashboard">🏠 Dashboard</a>
-<a href="tasks.html" data-lang="navTasks">☑️ Daily Tasks</a>
-<a href="dashboard.html#plans" data-lang="navPlans">💎 Buy Plans</a>
-<a href="surveys.html" data-lang="navSurveys">📋 Surveys</a>
-<a href="referrals.html" data-lang="navRefer">👥 Refer & Earn</a>
-<a href="withdraw.html" data-lang="navWithdraw">💳 Withdraw</a>
-<a href="transactions.html" data-lang="navTrans">🔄 Transactions</a>
-<a href="profile.html" data-lang="navProfile">👤 Profile</a>
-<a href="settings.html" data-lang="navSettings">⚙️ Settings</a>
-<a href="#" id="logoutLink" data-lang="navLogout">🚪 Logout</a>
-</nav>
-<div class="invite"><div class="gift">🎁</div><h3 style="color:#facc15" data-lang="inviteTitle">Invite Friends</h3><p style="color:#a7f3d0" data-lang="inviteText">Invite your friends to EarnPK!</p><button onclick="location.href='referrals.html'" data-lang="inviteBtn">Invite Now →</button></div>
-</aside>
+<div class="top"><b>Earn <span>PK</span></b><div class="bal">Rs 0.00</div></div>
 
-<main class="main">
-<div class="toprow">
-<span class="bell">🔔</span>
-<div class="lang-wrap">
-<button class="lang-btn2" onclick="toggleLangMenu(event)">🌐 <span id="langText">English</span> <span class="lang-arrow">▼</span></button>
-<div class="lang-menu" id="langMenu">
-<button onclick="setLang('en')">English</button>
-<button onclick="setLang('ur')">اردو - Urdu</button>
+<div class="main">
+<div class="card"><small>Total Balance</small><h1>Rs 0.00</h1><p>Today Earning: Rs 0</p></div>
+<div class="grid">
+<div class="box"><span>🎁</span>Daily Tasks</div>
+<div class="box"><span>💎</span>Buy Plans</div>
+<div class="box"><span>📝</span>Surveys</div>
+<div class="box"><span>👥</span>Refer & Earn</div>
+<div class="box"><span>💰</span>Withdraw</div>
+<div class="box"><span>📊</span>Transactions</div>
 </div>
+<div class="menu">
+<div>👤 Profile <span>›</span></div>
+<div>⚙️ Settings <span>›</span></div>
+<div>🎁 Invite Friends - Get Rs 500 <span>›</span></div>
+<div>💬 WhatsApp Support <span>›</span></div>
+<div>🚪 Logout <span>›</span></div>
 </div>
-<span>👤 <b id="topName">sheraz</b></span>
-</div>
-
-<section class="hero">
-<div>
-<h1><span data-lang="welcome">Welcome Back,</span> <span id="heroName">sheraz</span>! 👋</h1>
-<p data-lang="heroSub">Keep earning and achieve your goals with EarnPK 🚀</p>
-<div class="gold" data-lang="heroGold">📈 Rs. Coins • Growth • Premium Earning</div>
-<span class="pill" data-lang="heroPill">🎯 Today's Target: Complete Tasks</span>
-</div>
-<div class="hero-right">
-<div class="hero-icons">🧑‍💻 💰</div>
-<small style="color:#facc15;font-weight:bold;display:block;text-align:right;margin-bottom:10px">📈 + Rs. Earning</small>
-<div class="balance-box">
-<h3 data-lang="balTitle">💰 Your Balance</h3>
-<b id="userBalance">Rs. 0.00</b>
-<button onclick="location.href='withdraw.html'" data-lang="withdrawNow">Withdraw Now →</button>
-</div>
-</div>
-</section>
-
-<div class="stats">
-<div class="stat"><div class="ic">✅</div><b id="statTasks">0</b><span data-lang="statTasks">Tasks Completed</span></div>
-<div class="stat"><div class="ic">👥</div><b id="statRef">0</b><span data-lang="statRef">Total Referrals</span></div>
-<div class="stat"><div class="ic">💳</div><b id="statEarn">Rs. 0.00</b><span data-lang="statEarn">Total Earnings</span></div>
-<div class="stat"><div class="ic">⭐</div><b id="statToday">0</b><span data-lang="statToday">Today's Points</span></div>
 </div>
 
 <div class="bottom">
-<div class="panel">
-<h2 data-lang="dailyTitle">⚡ Daily Tasks</h2>
-<div class="task-box">
-<div class="task-icon">📋</div>
-<div>
-<h3 data-lang="taskHead">Complete Your Daily Tasks</h3>
-<p data-lang="taskText">Earn rewards by completing simple tasks every day!</p>
-<p data-lang="taskSub">Watch video and win 10 Coins.</p>
-<button onclick="location.href='tasks.html'" data-lang="goTasks">Go to Tasks →</button>
-<div class="locked-box" data-lang="lockedMsg">🔒 Tasks are Locked. Buy a plan first, then tasks will unlock.</div>
+<a href="#" class="active"><span>🏠</span>Home</a>
+<a href="#"><span>🎁</span>Tasks</a>
+<a href="#"><span>💎</span>Plans</a>
+<a href="#"><span>👥</span>Refer</a>
+<a href="#"><span>👤</span>Profile</a>
 </div>
-</div>
-</div>
-<div class="panel">
-<h2 data-lang="recentTitle">🕐 Recent Activity</h2>
-<div class="act"><div class="ic">🎁</div><div><b data-lang="act1">Welcome to EarnPK</b><span data-lang="act1Sub">Your account is ready</span></div></div>
-<div class="act"><div class="ic">⭐</div><div><b data-lang="act2">Start completing tasks</b><span data-lang="act2Sub">Earn coins from video tasks</span></div></div>
-</div>
-</div>
-
-<div class="plans-section" id="plans">
-<h2><span data-lang="plansTitle1">Buy Plans -</span> <span data-lang="plansTitle2">Earn More</span></h2>
-<p class="sub" data-lang="plansSub">Best value plans for serious earners - Complete tasks and get rewards</p>
-<p class="curr"><span data-lang="currLabel">Current Plan:</span> <b id="myPlan">Basic (Active)</b> | <span data-lang="expireLabel">Expires:</span> <span id="expireDate">17/12/2026</span></p>
-<div class="plans-grid">
-<div class="plan">
-<div class="badge-top" data-lang="freeBadge">⭐ FREE - START NOW</div>
-<div class="medal">🎁</div>
-<h3>Free Plan</h3><p class="for" data-lang="freeFor">For beginners - Without money</p>
-<div class="price">Rs. 0</div><p class="per" data-lang="freePer">/ Lifetime Free</p>
-<div class="row"><span data-lang="feeLabel">Plan Fee:</span><b>Rs. 0</b></div>
-<div class="row"><span data-lang="rewardLabel">Task Rewards:</span><b>+ Rs. 10 / Day</b></div>
-<div class="row"><span data-lang="totalLabel">Total Earning Up To:</span><b>Rs. 500</b></div>
-<div class="daily green" data-lang="freeDaily">Daily Reward: Rs. 10 / Day</div>
-<ul><li data-lang="freeF1">5 Tasks / Day</li><li data-lang="freeF2">10 Coins / Day</li><li data-lang="freeF3">Every Task = 2 Coins</li><li data-lang="freeF4">Lifetime Valid</li><li data-lang="freeF5">Earn from Tasks</li><li data-lang="freeF6">Earn from Surveys</li></ul>
-<button class="buy" data-lang="freeBtn">Basic is Active</button>
-</div>
-<div class="plan">
-<div class="medal">🏅</div>
-<h3>Basic Plan</h3><p class="for" data-lang="basicFor">For beginners</p>
-<div class="price">Rs. 500</div><p class="per" data-lang="basicPer">/ 7 days</p>
-<div class="row"><span data-lang="feeLabel">Plan Fee:</span><b>Rs. 500</b></div>
-<div class="row"><span data-lang="rewardLabel">Task Rewards (7 Days):</span><b>+ Rs. 200</b></div>
-<div class="row"><span data-lang="totalLabel">Total Earning Up To:</span><b>Rs. 700</b></div>
-<div class="daily yellow" data-lang="basicDaily">Daily Reward: Rs. 28 / Day Up To</div>
-<ul><li data-lang="basicF1">5 Tasks / Day</li><li data-lang="basicF2">50 Coins / Day</li><li data-lang="basicF3">7 Days Valid</li><li data-lang="basicF4">Fast Withdraw</li><li data-lang="basicF5">Earn from Tasks</li><li data-lang="basicF6">Earn from Surveys</li></ul>
-<button class="buy green" data-lang="basicBtn">✅ Active - Basic</button>
-<div class="active-note" data-lang="basicNote">✅ Plan Active - 5 Tasks / Day</div>
-</div>
-<div class="plan">
-<div class="badge-top green" data-lang="proBadge">⭐ MOST POPULAR</div>
-<div class="medal">🏅</div>
-<h3>Pro Plan</h3><p class="for" data-lang="proFor">Most popular choice</p>
-<div class="price">Rs. 1000</div><p class="per" data-lang="proPer">/ 7 days</p>
-<div class="row"><span data-lang="feeLabel">Plan Fee:</span><b>Rs. 1000</b></div>
-<div class="row"><span data-lang="rewardLabel">Task Rewards (7 Days):</span><b>+ Rs. 400</b></div>
-<div class="row"><span data-lang="totalLabel">Total Earning Up To:</span><b>Rs. 1400</b></div>
-<div class="daily yellow" data-lang="proDaily">Daily Reward: Rs. 57 / Day Up To</div>
-<ul><li data-lang="proF1">15 Tasks / Day</li><li data-lang="proF2">150 Coins / Day</li><li data-lang="proF3">7 Days Valid</li><li data-lang="proF4">Priority Withdraw</li><li data-lang="proF5">Referral Bonus 2x</li></ul>
-<button class="buy yellow" data-lang="proBtn">Buy Pro</button>
-</div>
-<div class="plan">
-<div class="medal">🏅</div>
-<h3>Premium Plan</h3><p class="for" data-lang="premFor">Maximum earnings</p>
-<div class="price">Rs. 5000</div><p class="per" data-lang="premPer">/ 7 days</p>
-<div class="row"><span data-lang="feeLabel">Plan Fee:</span><b>Rs. 5000</b></div>
-<div class="row"><span data-lang="rewardLabel">Task Rewards (7 Days):</span><b>+ Rs. 2000</b></div>
-<div class="row"><span data-lang="totalLabel">Total Earning Up To:</span><b>Rs. 7000</b></div>
-<div class="daily yellow" data-lang="premDaily">Daily Reward: Rs. 285 / Day Up To</div>
-<ul><li data-lang="premF1">30 Tasks / Day</li><li data-lang="premF2">300 Coins / Day</li><li data-lang="premF3">7 Days Valid</li><li data-lang="premF4">Instant Withdraw</li><li data-lang="premF5">Referral Bonus 5x</li></ul>
-<button class="buy yellow" data-lang="premBtn">Buy Premium</button>
-<button class="wa"><img src="https://cdn-icons-png.flaticon.com/512/124/124034.png" class="wa-img"><span data-lang="waBtn">Contact on WhatsApp</span></button>
-</div>
-</div>
-</div>
-
-</main>
-
-<a class="wa-float" href="https://wa.me/923446183269" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/124/124034.png"></a>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script>
-let currentLang = localStorage.getItem('earnPK_lang') || 'en';
-const LANG = {
-logoSub:{en:'Earn • Complete • Withdraw',ur:'کمائیں • مکمل کریں • نکالیں'},
-navDashboard:{en:'🏠 Dashboard',ur:'🏠 ڈیش بورڈ'},
-navTasks:{en:'☑️ Daily Tasks',ur:'☑️ روزانہ ٹاسک'},
-navPlans:{en:'💎 Buy Plans',ur:'💎 پلان خریدیں'},
-navSurveys:{en:'📋 Surveys',ur:'📋 سروے'},
-navRefer:{en:'👥 Refer & Earn',ur:'👥 ریفر کریں اور کمائیں'},
-navWithdraw:{en:'💳 Withdraw',ur:'💳 رقم نکالیں'},
-navTrans:{en:'🔄 Transactions',ur:'🔄 لین دین'},
-navProfile:{en:'👤 Profile',ur:'👤 پروفائل'},
-navSettings:{en:'⚙️ Settings',ur:'⚙️ سیٹنگز'},
-navLogout:{en:'🚪 Logout',ur:'🚪 لاگ آؤٹ'},
-inviteTitle:{en:'Invite Friends',ur:'دوستوں کو بلائیں'},
-inviteText:{en:'Invite your friends to EarnPK!',ur:'اپنے دوستوں کو EarnPK میں بلائیں!'},
-inviteBtn:{en:'Invite Now →',ur:'ابھی بلائیں →'},
-welcome:{en:'Welcome Back,',ur:'واپس خوش آمدید،'},
-heroSub:{en:'Keep earning and achieve your goals with EarnPK 🚀',ur:'کمانا جاری رکھیں اور EarnPK کے ساتھ اپنے مقاصد حاصل کریں 🚀'},
-heroGold:{en:'📈 Rs. Coins • Growth • Premium Earning',ur:'📈 روپے کوائن • ترقی • پریمیم کمائی'},
-heroPill:{en:"🎯 Today's Target: Complete Tasks",ur:'🎯 آج کا ہدف: ٹاسک مکمل کرو'},
-balTitle:{en:'💰 Your Balance',ur:'💰 آپ کا بیلنس'},
-withdrawNow:{en:'Withdraw Now →',ur:'ابھی نکالیں →'},
-statTasks:{en:'Tasks Completed',ur:'مکمل ٹاسک'},
-statRef:{en:'Total Referrals',ur:'کل ریفرلز'},
-statEarn:{en:'Total Earnings',ur:'کل کمائی'},
-statToday:{en:"Today's Points",ur:'آج کے پوائنٹس'},
-dailyTitle:{en:'⚡ Daily Tasks',ur:'⚡ روزانہ ٹاسک'},
-taskHead:{en:'Complete Your Daily Tasks',ur:'اپنے روزانہ ٹاسک مکمل کریں'},
-taskText:{en:'Earn rewards by completing simple tasks every day!',ur:'روزانہ آسان ٹاسک مکمل کر کے انعام حاصل کریں!'},
-taskSub:{en:'Watch video and win 10 Coins.',ur:'ویڈیو دیکھو اور 10 کوائن جیتو۔'},
-goTasks:{en:'Go to Tasks →',ur:'ٹاسک پر جائیں →'},
-lockedMsg:{en:'🔒 Tasks are Locked. Buy a plan first, then tasks will unlock.',ur:'🔒 ٹاسک بند ہیں۔ پہلے کوئی پلان خریدیں، پھر ٹاسک کھل جائیں گے۔'},
-recentTitle:{en:'🕐 Recent Activity',ur:'🕐 حالیہ سرگرمی'},
-act1:{en:'Welcome to EarnPK',ur:'EarnPK میں خوش آمدید'},
-act1Sub:{en:'Your account is ready',ur:'آپ کا اکاؤنٹ تیار ہے'},
-act2:{en:'Start completing tasks',ur:'ٹاسک مکمل کرنا شروع کریں'},
-act2Sub:{en:'Earn coins from video tasks',ur:'ویڈیو ٹاسک سے کوائن کمائیں'},
-plansTitle1:{en:'Buy Plans -',ur:'پلان خریدیں -'},
-plansTitle2:{en:'Earn More',ur:'زیادہ کمائیں'},
-plansSub:{en:'Best value plans for serious earners - Complete tasks and get rewards',ur:'سنجیدہ کمانے والوں کے لیے بہترین پلان - ٹاسک مکمل کریں اور انعام پائیں'},
-currLabel:{en:'Current Plan:',ur:'موجودہ پلان:'},
-expireLabel:{en:'Expires:',ur:'ختم:'},
-freeBadge:{en:'⭐ FREE - START NOW',ur:'⭐ مفت - ابھی شروع کریں'},
-freeFor:{en:'For beginners - Without money',ur:'نئے لوگوں کے لیے - بغیر پیسے کے'},
-freePer:{en:'/ Lifetime Free',ur:'/ ہمیشہ مفت'},
-feeLabel:{en:'Plan Fee:',ur:'پلان فیس:'},
-rewardLabel:{en:'Task Rewards:',ur:'ٹاسک انعام:'},
-totalLabel:{en:'Total Earning Up To:',ur:'کل کمائی تک:'},
-freeDaily:{en:'Daily Reward: Rs. 10 / Day',ur:'روزانہ انعام: 10 روپے / دن'},
-freeF1:{en:'5 Tasks / Day',ur:'5 ٹاسک / دن'},
-freeF2:{en:'10 Coins / Day',ur:'10 کوائن / دن'},
-freeF3:{en:'Every Task = 2 Coins',ur:'ہر ٹاسک = 2 کوائن'},
-freeF4:{en:'Lifetime Valid',ur:'ہمیشہ درست'},
-freeF5:{en:'Earn from Tasks',ur:'ٹاسک سے کمائیں'},
-freeF6:{en:'Earn from Surveys',ur:'سروے سے کمائیں'},
-freeBtn:{en:'Basic is Active',ur:'بنیادی فعال ہے'},
-basicFor:{en:'For beginners',ur:'نئے لوگوں کے لیے'},
-basicPer:{en:'/ 7 days',ur:'/ 7 دن'},
-basicDaily:{en:'Daily Reward: Rs. 28 / Day Up To',ur:'روزانہ انعام: 28 روپے / دن تک'},
-basicF1:{en:'5 Tasks / Day',ur:'5 ٹاسک / دن'},
-basicF2:{en:'50 Coins / Day',ur:'50 کوائن / دن'},
-basicF3:{en:'7 Days Valid',ur:'7 دن درست'},
-basicF4:{en:'Fast Withdraw',ur:'تیز رقم نکالنا'},
-basicF5:{en:'Earn from Tasks',ur:'ٹاسک سے کمائیں'},
-basicF6:{en:'Earn from Surveys',ur:'سروے سے کمائیں'},
-basicBtn:{en:'✅ Active - Basic',ur:'✅ فعال - بنیادی'},
-basicNote:{en:'✅ Plan Active - 5 Tasks / Day',ur:'✅ پلان فعال - 5 ٹاسک / دن'},
-proBadge:{en:'⭐ MOST POPULAR',ur:'⭐ سب سے مقبول'},
-proFor:{en:'Most popular choice',ur:'سب سے مقبول انتخاب'},
-proPer:{en:'/ 7 days',ur:'/ 7 دن'},
-proDaily:{en:'Daily Reward: Rs. 57 / Day Up To',ur:'روزانہ انعام: 57 روپے / دن تک'},
-proF1:{en:'15 Tasks / Day',ur:'15 ٹاسک / دن'},
-proF2:{en:'150 Coins / Day',ur:'150 کوائن / دن'},
-proF3:{en:'7 Days Valid',ur:'7 دن درست'},
-proF4:{en:'Priority Withdraw',ur:'ترجیحی رقم نکالنا'},
-proF5:{en:'Referral Bonus 2x',ur:'ریفرل بونس 2x'},
-proBtn:{en:'Buy Pro',ur:'پرو خریدیں'},
-premFor:{en:'Maximum earnings',ur:'زیادہ سے زیادہ کمائی'},
-premPer:{en:'/ 7 days',ur:'/ 7 دن'},
-premDaily:{en:'Daily Reward: Rs. 285 / Day Up To',ur:'روزانہ انعام: 285 روپے / دن تک'},
-premF1:{en:'30 Tasks / Day',ur:'30 ٹاسک / دن'},
-premF2:{en:'300 Coins / Day',ur:'300 کوائن / دن'},
-premF3:{en:'7 Days Valid',ur:'7 دن درست'},
-premF4:{en:'Instant Withdraw',ur:'فوری رقم نکالنا'},
-premF5:{en:'Referral Bonus 5x',ur:'ریفرل بونس 5x'},
-premBtn:{en:'Buy Premium',ur:'پریمیم خریدیں'},
-waBtn:{en:'Contact on WhatsApp',ur:'واٹس ایپ پر رابطہ کریں'}
-};
-function applyLang(){
-  document.querySelectorAll('[data-lang]').forEach(function(el){
-    var k = el.getAttribute('data-lang');
-    if(LANG[k]) el.textContent = LANG[k][currentLang];
-  });
-  var t = document.getElementById('langText');
-  if(t) t.textContent = currentLang === 'en' ? 'English' : 'اردو';
-}
-function toggleLangMenu(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('show'); }
-function setLang(l){ currentLang = l; localStorage.setItem('earnPK_lang', currentLang); applyLang(); document.getElementById('langMenu').classList.remove('show'); }
-document.addEventListener('click', function(){ var m=document.getElementById('langMenu'); if(m) m.classList.remove('show'); });
-document.addEventListener('DOMContentLoaded', applyLang);
-</script>
-<script>
-async function loadDashboard(){
-  try{
-    const {data} = await supabaseClient.auth.getUser();
-    if(!data.user){ location.href='login.html'; return; }
-    let name = data.user.user_metadata?.full_name || data.user.email || 'sheraz';
-    document.getElementById('topName').textContent = name.split(' ')[0];
-    document.getElementById('heroName').textContent = name.split(' ')[0];
-    const { data: row } = await supabaseClient.from('users').select('coins').eq('id', data.user.id).single();
-    let coins = Number(row?.coins || 0);
-    document.getElementById('userBalance').textContent = 'Rs. ' + coins.toFixed(2);
-    document.getElementById('statEarn').textContent = 'Rs. ' + coins.toFixed(2);
-  }catch(e){}
-}
-async function logout(){ await supabaseClient.auth.signOut(); location.href='login.html'; }
-document.getElementById('logoutLink').addEventListener('click',function(e){ e.preventDefault(); logout(); });
-loadDashboard();
-</script>
 </body>
 </html>
