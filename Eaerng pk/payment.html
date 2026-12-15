@@ -59,40 +59,38 @@ function submitPayment(){
   btn.innerText = 'Submitting... Please Wait';
   let userEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
   let myPhone = localStorage.getItem('userPhone') || '';
-  let myName = (localStorage.getItem('userName') || '').toLowerCase();
-  // 1. PEHLE PURANA USER DHOONDO - NAYA USER NAHI BANANA
+  let myKey = localStorage.getItem('userKey') || '';
+  // 1. USER DHOONDO - SAB SE PEHLE userKey SE, PHIR EMAIL SE, PHIR PHONE SE - NAAM SE NAHI
   db.ref('users').once('value').then((snap)=>{
     let users = snap.val() || {};
     let foundKey = null;
     let foundUser = null;
-    Object.entries(users).forEach(([key,u])=>{
-      let matchEmail = userEmail && u.email && u.email.toLowerCase() === userEmail;
-      let matchPhone = myPhone && u.phone && u.phone === myPhone;
-      let matchName = myName && u.name && u.name.toLowerCase() === myName;
-      let matchEasy = u.phone && u.phone === easy;
-      if(matchEmail || matchPhone || matchName || matchEasy){
-        foundKey = key;
-        foundUser = u;
-      }
-    });
-    // AGAR PEHLE SE PENDING HAI TO DOBARA NAHI BHEJNE DENA
+    if(myKey && users[myKey]){ foundKey = myKey; foundUser = users[myKey]; }
+    if(!foundKey){
+      Object.entries(users).forEach(([key,u])=>{
+        if(userEmail && u.email && u.email.toLowerCase() === userEmail){ foundKey = key; foundUser = u; }
+      });
+    }
+    if(!foundKey){
+      Object.entries(users).forEach(([key,u])=>{
+        if(myPhone && u.phone && u.phone === myPhone){ foundKey = key; foundUser = u; }
+      });
+    }
     if(foundUser && foundUser.pendingStatus === 'Pending' && foundUser.pendingPlan === plan){
       alert('Your Payment Is Already Pending! Please Wait For Admin Approval!');
       btn.disabled = false;
       btn.innerText = 'Submit Payment ✅';
       return;
     }
-    // AGAR PEHLE SE ACTIVE HAI TO DOBARA NAHI BHEJNE DENA
     if(foundUser && foundUser.plan && foundUser.plan.includes('Active') && foundUser.plan.includes(plan)){
       alert('This Plan Is Already Activated!');
       btn.disabled = false;
       btn.innerText = 'Submit Payment ✅';
       return;
     }
-    // 2. PAYMENT ADMIN KO BHEJO - payments ME
+    // 2. PAYMENT ADMIN KO BHEJO - userKey + email KE SAATH
     let paymentData = {plan:plan, price:price, name:name, easy:easy, trx:trx, email:userEmail || foundUser?.email || 'no-email', userKey: foundKey || '', date:new Date().toLocaleString(), status:'Pending'};
     db.ref('payments').push(paymentData).then((payRef)=>{
-      // 3. USI USER KO PENDING PAR LAGAO - NAYA USER NAHI BANANA
       if(foundKey){
         return db.ref('users/'+foundKey).update({
           pendingPlan: plan,
@@ -105,7 +103,6 @@ function submitPayment(){
           plan: foundUser.plan || ''
         });
       } else {
-        // AGAR USER NAHI MILA TO HI NAYA BANAO
         return db.ref('users').push({name:name, email:userEmail || 'no-email', phone:easy, plan:'', pendingPlan: plan, pendingStatus:'Pending', pendingPrice: price, pendingTrx: trx, pendingEasy: easy, pendingDate: new Date().toLocaleString(), pendingPaymentKey: payRef.key, balance:0, date:new Date().toLocaleString()});
       }
     }).then(()=>{
