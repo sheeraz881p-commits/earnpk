@@ -23,6 +23,7 @@ h2{padding:15px}
 .expiry{display:none;background:#051040;border:1px solid #facc15;border-radius:10px;padding:10px;margin-top:12px;font-size:13px;color:#fde047;text-align:center}
 .buy{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
 .buy.activated{background:#22c55e !important;color:#fff !important;cursor:default}
+.buy.pending{background:#64748b !important;color:#fff !important;cursor:default}
 .bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
 .bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important;line-height:1.2 !important}
 .bottom div.active{color:#facc15 !important}
@@ -94,7 +95,7 @@ function goPayment(name, price){
         if(matchEmail || matchPhone || matchName){ foundKey = key; }
       });
       if(foundKey){
-        db.ref('users/'+foundKey).update({plan: 'Free Plan - Active', activatedAt: new Date().toLocaleString()});
+        db.ref('users/'+foundKey).update({plan: 'Free Plan - Active', activatedAt: new Date().toLocaleString(), pendingPlan: '', pendingStatus: ''});
         alert('Free Plan Activated! Now Tasks Are Unlocked!');
         location.reload();
       } else {
@@ -115,6 +116,15 @@ function setActivated(planName){
     btn.onclick = null;
   }
 }
+function setPending(planName){
+  let btn = document.getElementById('btn-'+planName);
+  if(btn){
+    btn.innerText = 'Pending...';
+    btn.classList.add('pending');
+    btn.disabled = true;
+    btn.onclick = null;
+  }
+}
 let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
 let myPhone = localStorage.getItem('userPhone') || '';
 let myName = (localStorage.getItem('userName') || '').toLowerCase();
@@ -130,6 +140,7 @@ if(myEmail || myPhone){
           document.getElementById('bal').innerText='Rs '+u.balance+'.00';
           localStorage.setItem('balance', u.balance);
         }
+        // 1. ACTIVE CHECK - ADMIN NE APPROVE KAR DIYA
         if(u.plan && u.plan.includes('Active')){
           let pName = '';
           if(u.plan.includes('Free Plan')) pName = 'Free Plan';
@@ -143,6 +154,10 @@ if(myEmail || myPhone){
             let act = u.activatedAt || u.date;
             if(act) showExpiryAfterBuy(pName, act);
           }
+        }
+        // 2. PENDING CHECK - USER NE BUY NOW KIYA, ADMIN KO WAIT HAI
+        if(u.pendingPlan && u.pendingStatus === 'Pending'){
+          setPending(u.pendingPlan);
         }
       }
     });
