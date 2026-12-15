@@ -63,7 +63,6 @@ function adminLogin(){
 if(localStorage.getItem('isAdmin')==='yes'){ document.getElementById('loginDiv').style.display='none'; document.getElementById('adminDiv').style.display='block'; loadData(); }
 function showTab(type,btn){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('paymentsList').style.display=type=='payments'?'block':'none'; document.getElementById('withdrawList').style.display=type=='withdraw'?'block':'none'; document.getElementById('usersList').style.display=type=='users'?'block':'none'; }
 function loadData(){
-  // PAYMENTS LIVE SUNO
   db.ref('payments').on('value',(snap)=>{
     paymentsData = snap.val() || {};
     let arr = Object.entries(paymentsData);
@@ -75,7 +74,6 @@ function loadData(){
       div.innerHTML += '<div class="item"><b>'+p.plan+' - Rs '+p.price+'</b><p>Name: '+p.name+' | Number: '+p.easy+'</p><p>TRX: '+p.trx+' | '+p.date+'</p><p>Status: <b style="color:#facc15">'+p.status+'</b></p><select class="statusSelect" onchange="changePayStatus(\''+key+'\',this.value)"><option value="Pending" '+(p.status=='Pending'?'selected':'')+'>⏳ Pending ▼</option><option value="Approved" '+(p.status=='Approved'?'selected':'')+'>✅ Successfully / Approved ▼</option><option value="Rejected" '+(p.status=='Rejected'?'selected':'')+'>❌ Rejected ▼</option></select></div>';
     });
   });
-  // WITHDRAW LIVE
   db.ref('withdraws').on('value',(snap)=>{
     withdrawsData = snap.val() || {};
     let arr = Object.entries(withdrawsData);
@@ -87,7 +85,6 @@ function loadData(){
       div.innerHTML += '<div class="item"><b>'+w.method+' - Rs '+w.amount+'</b><p>Name: '+w.name+' | Number: '+w.num+'</p><p>'+w.date+'</p><p>Status: <b style="color:#facc15">'+w.status+'</b></p><select class="statusSelect" onchange="changeWithStatus(\''+key+'\',this.value)"><option value="Pending" '+(w.status=='Pending'?'selected':'')+'>⏳ Pending ▼</option><option value="Approved" '+(w.status=='Approved'?'selected':'')+'>✅ Successfully ▼</option><option value="Rejected" '+(w.status=='Rejected'?'selected':'')+'>❌ Rejected ▼</option></select></div>';
     });
   });
-  // USERS LIVE
   db.ref('users').on('value',(snap)=>{
     let users = snap.val() || {};
     let arr = Object.entries(users);
@@ -100,7 +97,32 @@ function loadData(){
     });
   });
 }
-function changePayStatus(key,val){ db.ref('payments/'+key).update({status:val}); alert('Payment Status: '+val); }
+function changePayStatus(key,val){
+  let p = paymentsData[key];
+  db.ref('payments/'+key).update({status:val});
+  // AGAR APPROVED HAI TO USER KA PLAN BHI ACTIVE KAR DO
+  if(val==='Approved' && p){
+    db.ref('users').once('value').then((snap)=>{
+      let users = snap.val() || {};
+      let found = false;
+      Object.entries(users).forEach(([uk,u])=>{
+        let matchEmail = p.email && u.email && u.email.toLowerCase() === p.email.toLowerCase();
+        let matchPhone = p.easy && u.phone && u.phone === p.easy;
+        let matchName = p.name && u.name && u.name.toLowerCase() === p.name.toLowerCase();
+        if(matchEmail || matchPhone || matchName){
+          db.ref('users/'+uk).update({plan: p.plan + ' - Active'});
+          found = true;
+        }
+      });
+      if(found){ alert('Payment Approved + Plan Activated! ✅'); }
+      else{ alert('Payment Approved! ✅ Lekin User nahi mila, us ka Email/Phone match nahi hua.'); }
+    });
+  } else if(val==='Rejected' && p){
+    alert('Payment Rejected! ❌');
+  } else {
+    alert('Payment Status: '+val);
+  }
+}
 function changeWithStatus(key,val){ db.ref('withdraws/'+key).update({status:val}); alert('Withdraw Status: '+val); }
 function addBalance(key,oldBal){ let amt=Number(document.getElementById('bal_'+key).value); if(!amt){ alert('Enter Amount!'); return; } db.ref('users/'+key).update({balance:oldBal+amt}); alert('Rs '+amt+' Added! ✅'); }
 </script>
