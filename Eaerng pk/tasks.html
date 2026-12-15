@@ -3,43 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Tasks - EarnPK</title>
+<title>EarnPK - Dashboard</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#051040;color:#fff;padding-bottom:90px}
 .top{position:sticky;top:0;background:#051040;padding:15px;display:flex;justify-content:space-between;align-items:center;z-index:10}
 .top b{font-size:22px}.top b span{color:#facc15}
-.top span{font-size:14px;background:#132a7a;padding:8px 12px;border-radius:20px}
-h2{padding:15px}
-.card{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;margin:0 15px 12px;display:flex;justify-content:space-between;align-items:center}
-.card small{color:#cbd5e1}
-.btn{background:#facc15;border:none;padding:10px 20px;border-radius:20px;font-weight:900}
-.done{background:#22c55e;color:#fff}
+.top .bal{background:#132a7a;padding:8px 12px;border-radius:20px;font-size:14px}
+.banner{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;margin:10px 15px;text-align:center}
+.banner h3{color:#facc15}
+.banner p{font-size:13px;color:#cbd5e1;margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
+.box{background:#132a7a;border:1px solid #2b4acb;border-radius:15px;padding:20px 10px;text-align:center;font-weight:700;cursor:pointer}
+.box span{font-size:28px;display:block;margin-bottom:8px}
+.btn{width:calc(100% - 30px);margin:0 15px;background:#facc15;border:none;padding:14px;border-radius:20px;font-weight:900;font-size:16px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#0a1a5e;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #facc15}
-.bottom div{text-align:center;font-size:12px;color:#94a3b8}
+.bottom div{text-align:center;font-size:12px;color:#94a3b8;cursor:pointer}
 .bottom .active{color:#facc15}
-.back{background:#132a7a;color:#fff;border:none;padding:12px;width:calc(100% - 30px);margin:10px 15px;border-radius:20px}
 </style>
 </head>
 <body>
 
-<div class="top"><b>Earn <span>PK</span></b><span>Rs 0.00</span></div>
+<div class="top"><b>Earn <span>PK</span></b><div class="bal">Rs 0.00</div></div>
 
-<h2>🎁 Daily Tasks</h2>
+<div class="banner"><h3>🎉 Welcome Bonus Rs 50</h3><p>Daily Tasks karo, Rozana Kamao!</p></div>
 
-<div class="card"><div><b>Watch Video - Rs 10</b><br><small>30 sec video dekho</small></div><button class="btn" onclick="this.innerText='Done ✅';this.classList.add('done')">Start</button></div>
+<div class="grid">
+<div class="box" onclick="location.href='tasks.html'"><span>🎁</span>Daily Tasks</div>
+<div class="box" onclick="location.href='plans.html'"><span>💎</span>Buy Plans</div>
+<div class="box" onclick="location.href='surveys.html'"><span>📝</span>Surveys</div>
+<div class="box" onclick="location.href='referrals.html'"><span>👥</span>Refer & Earn</div>
+<div class="box" onclick="location.href='withdraw.html'"><span>💰</span>Withdraw</div>
+<div class="box" onclick="location.href='transactions.html'"><span>📊</span>Transactions</div>
+</div>
 
-<div class="card"><div><b>Visit Website - Rs 15</b><br><small>1 min website kholo</small></div><button class="btn" onclick="this.innerText='Done ✅';this.classList.add('done')">Start</button></div>
-
-<div class="card"><div><b>Download App - Rs 50</b><br><small>App install karo</small></div><button class="btn" onclick="this.innerText='Done ✅';this.classList.add('done')">Start</button></div>
-
-<div class="card"><div><b>Daily Check-In - Rs 5</b><br><small>Rozana login karo</small></div><button class="btn" onclick="this.innerText='Done ✅';this.classList.add('done')">Claim</button></div>
-
-<button class="back" onclick="location.href='dashboard.html'">← Back to Home</button>
+<button class="btn" onclick="location.href='tasks.html'">Start Earning Now →</button>
 
 <div class="bottom">
-<div onclick="location.href='dashboard.html'">🏠<br>Home</div>
-<div class="active">🎁<br>Tasks</div>
+<div class="active">🏠<br>Home</div>
+<div onclick="location.href='tasks.html'">🎁<br>Tasks</div>
 <div onclick="location.href='referrals.html'">👥<br>Refer</div>
 <div onclick="location.href='profile.html'">👤<br>Profile</div>
 </div>
