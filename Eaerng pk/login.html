@@ -6,45 +6,49 @@
 <title>Login - Earn PK</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0a2a1a;color:#fff;font-family:Arial;padding:25px}
-.logo{text-align:center;margin-top:10px}
-.logo .crown{font-size:28px}
-.logo h1{font-size:42px;margin:0} .logo h1 span{color:#22c55e}
-.logo p{color:#94a3b8;font-size:14px;margin:5px 0 0}
-h2{font-size:38px;margin:35px 0 5px}
-.sub{color:#94a3b8;margin:0 0 25px}
-label{display:block;margin:20px 0 8px;font-weight:bold;font-size:18px}
-input{width:100%;padding:16px;border-radius:14px;border:1px solid #2d5a3d;background:#0f3a26;color:#fff;font-size:16px;outline:none}
-input::placeholder{color:#64748b}
-.row{display:flex;justify-content:space-between;align-items:center;margin:18px 0}
+body{margin:0;background:#0a1a5e;background:linear-gradient(180deg,#0a1a5e,#051040);color:#fff;font-family:Arial;padding:20px;min-height:100vh}
+.top{text-align:center}
+.crown{font-size:45px;margin:0}
+.logo{font-size:52px;font-weight:900;margin:0;line-height:1} .logo span{color:#facc15}
+.tag{font-size:18px;font-style:italic;margin:5px 0 0}
+.banner{background:linear-gradient(180deg,#fde047,#facc15);color:#000;font-size:30px;font-weight:900;padding:10px;border-radius:6px;margin:20px 10px 5px;clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%)}
+.sub{color:#fff;margin:5px 0 20px;font-size:17px}
+label{display:none}
+input{width:100%;padding:16px 16px 16px 55px;border-radius:30px;border:1px solid #3b5bdb;background:#132a7a;color:#fff;font-size:17px;outline:none;margin-bottom:14px}
+.input-box{position:relative}
+.input-box i{position:absolute;left:18px;top:15px;font-size:20px}
+.eye{position:absolute;right:18px;top:15px;font-size:20px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:5px 5px 20px}
 .row a{color:#facc15;text-decoration:none;font-weight:bold}
-.btn{width:100%;background:#facc15;color:#000;border:none;padding:16px;border-radius:14px;font-size:20px;font-weight:bold;cursor:pointer;margin-top:10px}
-.signup{text-align:center;margin-top:22px;color:#cbd5e1} .signup a{color:#facc15;font-weight:bold;text-decoration:none}
+.btn{width:100%;background:linear-gradient(180deg,#fde047,#facc15);color:#000;border:none;padding:16px;border-radius:30px;font-size:26px;font-weight:900;cursor:pointer}
+.signup{text-align:center;margin-top:18px} .signup a{color:#facc15;font-weight:bold;text-decoration:none}
+.bottom{display:flex;justify-content:space-between;align-items:end;margin-top:30px}
+.gift{font-size:60px}
+.earn{font-style:italic;font-size:22px;text-align:right;line-height:1.2} .earn b{color:#facc15;font-size:26px}
 </style>
 </head>
 <body>
-<div class="logo">
+<div class="top">
 <div class="crown">👑</div>
-<h1>Earn<span>PK</span></h1>
-<p>Pakistan's No.1 Earning App</p>
+<div class="logo">Earn <span>PK</span></div>
+<div class="tag">— Play • Earn • Win —</div>
 </div>
 
-<h2>Welcome Back</h2>
-<p class="sub">Log in to continue earning</p>
+<div class="banner">Welcome Back</div>
+<p class="sub">— Log in to continue earning —</p>
 
-<label>Email</label>
-<input type="email" placeholder="✉️  you@gmail.com">
+<div class="input-box"><i>✉️</i><input type="email" placeholder="Email Address"></div>
+<div class="input-box"><i>🔒</i><input type="password" placeholder="Password"><span class="eye">👁️</span></div>
 
-<label>Password</label>
-<input type="password" placeholder="🔒  ........">
+<div class="row"><label><input type="checkbox" checked style="width:auto;padding:0;margin:0"> ✅ Remember me</label><a href="#">Forgot password?</a></div>
 
-<div class="row">
-<label style="margin:0"><input type="checkbox" checked style="width:auto"> Remember me</label>
-<a href="#">Forgot password?</a>
-</div>
-
-<button class="btn" onclick="window.location.href='dashboard.html'">Login →</button>
+<button class="btn" onclick="window.location.href='dashboard.html'">➜ Login</button>
 
 <div class="signup">Don't have an account? <a href="signup.html">Sign Up</a></div>
+
+<div class="bottom">
+<div class="gift">🎁<br>🪙🪙</div>
+<div class="earn">Earn More...<br><b>Grow Faster...</b></div>
+</div>
 </body>
 </html>
