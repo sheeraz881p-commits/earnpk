@@ -42,16 +42,16 @@ body{background:#0a120a;color:#fff;padding-bottom:90px}
 <div class="banner">
 <h2>📋 Surveys 💰</h2>
 <p>Share your opinions and earn rewards with EarnPK!</p>
-<span class="tag">🚀 COMING SOON</span>
+<span class="tag">⭐ Each Survey = Extra Points</span>
 </div>
 
 <div class="balance"><p>Total Balance</p><h1 id="total">Rs 0.00</h1><p>Today Earning: Rs <span id="today">0</span></p></div>
 
 <div style="height:15px"></div>
-<div class="card"><div><b>📋 Survey 1 - General Questions</b><br><small>Answer simple questions.</small><div class="reward">Reward: 20 Points</div></div><button class="btn live" onclick="alert('Coming Soon! 🚀')">Coming Soon</button></div>
-<div class="card"><div><b>⭐ Survey 2 - Your Interests</b><br><small>Tell us about your interests.</small><div class="reward">Reward: 30 Points</div></div><button class="btn live" onclick="alert('Coming Soon! 🚀')">Coming Soon</button></div>
-<div class="card"><div><b>🌍 Survey 3 - General Feedback</b><br><small>Share your feedback.</small><div class="reward">Reward: 50 Points</div></div><button class="btn live" onclick="alert('Coming Soon! 🚀')">Coming Soon</button></div>
-<div class="card"><div><b>💡 Survey 4 - Daily Opinion</b><br><small>Quick 1 min survey.</small><div class="reward">Reward: 15 Points</div></div><button class="btn live" onclick="alert('Coming Soon! 🚀')">Coming Soon</button></div>
+<div class="card"><div><b>📋 Survey 1 - General Questions</b><br><small>Answer simple questions.</small><div class="reward">Reward: 20 Points</div></div><button class="btn live" onclick="openSurvey(this,20)">Start</button></div>
+<div class="card"><div><b>⭐ Survey 2 - Your Interests</b><br><small>Tell us about your interests.</small><div class="reward">Reward: 30 Points</div></div><button class="btn live" onclick="openSurvey(this,30)">Start</button></div>
+<div class="card"><div><b>🌍 Survey 3 - General Feedback</b><br><small>Share your feedback.</small><div class="reward">Reward: 50 Points</div></div><button class="btn live" onclick="openSurvey(this,50)">Start</button></div>
+<div class="card"><div><b>💡 Survey 4 - Daily Opinion</b><br><small>Quick 1 min survey.</small><div class="reward">Reward: 15 Points</div></div><button class="btn live" onclick="openSurvey(this,15)">Start</button></div>
 
 <div class="popup" id="popup"><div class="box2">
 <h3 id="surveyTitle" style="color:#facc15">Survey 📝</h3>
