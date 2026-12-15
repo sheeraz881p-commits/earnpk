@@ -20,7 +20,7 @@ h2{padding:15px}
 .plan h3{color:#facc15;font-size:22px}
 .plan h1{font-size:32px;margin:8px 0}
 .plan p{color:#cbd5e1;font-size:14px;margin:3px 0}
-.expiry{background:#051040;border:1px solid #facc15;border-radius:10px;padding:10px;margin-top:12px;font-size:13px;color:#fde047;text-align:center}
+.expiry{display:none;background:#051040;border:1px solid #facc15;border-radius:10px;padding:10px;margin-top:12px;font-size:13px;color:#fde047;text-align:center}
 .buy{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
 .buy.activated{background:#22c55e !important;color:#fff !important;cursor:default}
 .bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
@@ -33,17 +33,17 @@ h2{padding:15px}
 <div class="top"><b>Earn <span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
 <h2>Buy Plans</h2>
 
-<div class="plan"><h3>Free Plan</h3><h1>Rs 0</h1><p>Daily Earning: Rs 10</p><p>Valid: 1 Day</p><p>Total Profit: Rs 10</p><div class="expiry" id="expiry-Free Plan">Expiry Date: Loading...</div><button class="buy" id="btn-Free Plan" onclick="goPayment('Free Plan',0)">Claim Free</button></div>
+<div class="plan"><h3>Free Plan</h3><h1>Rs 0</h1><p>Daily Earning: Rs 10</p><p>Valid: 1 Day</p><p>Total Profit: Rs 10</p><div class="expiry" id="expiry-Free Plan"></div><button class="buy" id="btn-Free Plan" onclick="goPayment('Free Plan',0)">Claim Free</button></div>
 
-<div class="plan"><h3>Basic Plan</h3><h1>Rs 500</h1><p>Daily Earning: Rs 43</p><p>Valid: 7 Days</p><p>Total Profit: Rs 300</p><div class="expiry" id="expiry-Basic Plan">Expiry Date: Loading...</div><button class="buy" id="btn-Basic Plan" onclick="goPayment('Basic Plan',500)">Buy Now</button></div>
+<div class="plan"><h3>Basic Plan</h3><h1>Rs 500</h1><p>Daily Earning: Rs 43</p><p>Valid: 7 Days</p><p>Total Profit: Rs 300</p><div class="expiry" id="expiry-Basic Plan"></div><button class="buy" id="btn-Basic Plan" onclick="goPayment('Basic Plan',500)">Buy Now</button></div>
 
-<div class="plan"><h3>Pro Plan</h3><h1>Rs 1000</h1><p>Daily Earning: Rs 100</p><p>Valid: 7 Days</p><p>Total Profit: Rs 700</p><div class="expiry" id="expiry-Pro Plan">Expiry Date: Loading...</div><button class="buy" id="btn-Pro Plan" onclick="goPayment('Pro Plan',1000)">Buy Now</button></div>
+<div class="plan"><h3>Pro Plan</h3><h1>Rs 1000</h1><p>Daily Earning: Rs 100</p><p>Valid: 7 Days</p><p>Total Profit: Rs 700</p><div class="expiry" id="expiry-Pro Plan"></div><button class="buy" id="btn-Pro Plan" onclick="goPayment('Pro Plan',1000)">Buy Now</button></div>
 
-<div class="plan"><h3>Premium Plan</h3><h1>Rs 2000</h1><p>Daily Earning: Rs 214</p><p>Valid: 7 Days</p><p>Total Profit: Rs 1500</p><div class="expiry" id="expiry-Premium Plan">Expiry Date: Loading...</div><button class="buy" id="btn-Premium Plan" onclick="goPayment('Premium Plan',2000)">Buy Now</button></div>
+<div class="plan"><h3>Premium Plan</h3><h1>Rs 2000</h1><p>Daily Earning: Rs 214</p><p>Valid: 7 Days</p><p>Total Profit: Rs 1500</p><div class="expiry" id="expiry-Premium Plan"></div><button class="buy" id="btn-Premium Plan" onclick="goPayment('Premium Plan',2000)">Buy Now</button></div>
 
-<div class="plan"><h3>Gold Plan</h3><h1>Rs 5000</h1><p>Daily Earning: Rs 167</p><p>Valid: 30 Days</p><p>Total Profit: Rs 5000</p><div class="expiry" id="expiry-Gold Plan">Expiry Date: Loading...</div><button class="buy" id="btn-Gold Plan" onclick="goPayment('Gold Plan',5000)">Buy Now</button></div>
+<div class="plan"><h3>Gold Plan</h3><h1>Rs 5000</h1><p>Daily Earning: Rs 167</p><p>Valid: 30 Days</p><p>Total Profit: Rs 5000</p><div class="expiry" id="expiry-Gold Plan"></div><button class="buy" id="btn-Gold Plan" onclick="goPayment('Gold Plan',5000)">Buy Now</button></div>
 
-<div class="plan"><h3>Diamond Plan</h3><h1>Rs 10000</h1><p>Daily Earning: Rs 333</p><p>Valid: 30 Days</p><p>Total Profit: Rs 10000</p><div class="expiry" id="expiry-Diamond Plan">Expiry Date: Loading...</div><button class="buy" id="btn-Diamond Plan" onclick="goPayment('Diamond Plan',10000)">Buy Now</button></div>
+<div class="plan"><h3>Diamond Plan</h3><h1>Rs 10000</h1><p>Daily Earning: Rs 333</p><p>Valid: 30 Days</p><p>Total Profit: Rs 10000</p><div class="expiry" id="expiry-Diamond Plan"></div><button class="buy" id="btn-Diamond Plan" onclick="goPayment('Diamond Plan',10000)">Buy Now</button></div>
 
 <div class="bottom">
 <div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
@@ -66,8 +66,6 @@ firebase.initializeApp(firebaseConfig);
 let db = firebase.database();
 let balance = Number(localStorage.getItem('balance') || 0);
 document.getElementById('bal').innerText='Rs '+balance+'.00';
-
-// EXPIRY DATE CALCULATION
 let planValidDays = {
   'Free Plan': 1,
   'Basic Plan': 7,
@@ -80,23 +78,14 @@ function formatDate(d){
   let months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
 }
-function showExpiryDates(activatedAtMap){
-  Object.keys(planValidDays).forEach(planName => {
-    let el = document.getElementById('expiry-'+planName);
-    if(!el) return;
-    if(activatedAtMap && activatedAtMap[planName]){
-      let start = new Date(activatedAtMap[planName]);
-      let exp = new Date(start.getTime() + planValidDays[planName]*24*60*60*1000);
-      el.innerText = 'Your Plan Expires On: ' + formatDate(exp);
-    } else {
-      let today = new Date();
-      let exp = new Date(today.getTime() + planValidDays[planName]*24*60*60*1000);
-      el.innerText = 'If You Buy Today, Expires On: ' + formatDate(exp);
-    }
-  });
+function showExpiryAfterBuy(planName, activatedAt){
+  let el = document.getElementById('expiry-'+planName);
+  if(!el) return;
+  let start = new Date(activatedAt);
+  let exp = new Date(start.getTime() + planValidDays[planName]*24*60*60*1000);
+  el.style.display = 'block';
+  el.innerText = 'Your Plan Expires On: ' + formatDate(exp);
 }
-showExpiryDates(null);
-
 function goPayment(name, price){
   if(price === 0){
     let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
@@ -139,7 +128,6 @@ let myName = (localStorage.getItem('userName') || '').toLowerCase();
 if(myEmail || myPhone){
   db.ref('users').on('value',(snap)=>{
     let users = snap.val() || {};
-    let activatedMap = {};
     Object.values(users).forEach((u)=>{
       let matchEmail = myEmail && u.email && u.email.toLowerCase() === myEmail;
       let matchPhone = myPhone && u.phone && u.phone === myPhone;
@@ -159,13 +147,12 @@ if(myEmail || myPhone){
           if(u.plan.includes('Diamond Plan')) pName = 'Diamond Plan';
           if(pName){
             setActivated(pName);
-            if(u.activatedAt) activatedMap[pName] = u.activatedAt;
-            else if(u.date) activatedMap[pName] = u.date;
+            let act = u.activatedAt || u.date;
+            if(act) showExpiryAfterBuy(pName, act);
           }
         }
       }
     });
-    if(Object.keys(activatedMap).length > 0) showExpiryDates(activatedMap);
   });
 }
 </script>
