@@ -2,189 +2,96 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EarnPK - Settings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Settings - EarnPK</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0a0f0d;color:#e8f5ee}
-.sidebar{position:fixed;inset:0 auto 0 0;width:270px;background:linear-gradient(180deg,#02120a,#001007);color:white;padding:25px 18px;overflow-y:auto;z-index:10;border-right:1px solid #1a3a28}
-.logo{font-size:31px;font-weight:bold;color:#facc15;margin:4px 5px 35px}
-.logo small{display:block;font-size:12px;color:#a7f3d0;margin-top:6px}
-.nav a{display:block;padding:14px 14px;margin:5px 0;color:#cbd5e1;text-decoration:none;border-radius:12px;font-size:16px}
-.nav a:hover,.nav a.active{background:#facc15;color:#002a1c;font-weight:bold}
-.invite{margin-top:30px;text-align:center;border:1px solid #facc15;border-radius:15px;padding:18px;background:#0f2a1a}
-.invite .gift{font-size:42px}
-.invite button{background:#facc15;color:#002a1c;border:0;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
-.main{margin-left:270px}
-.topbar{height:72px;background:#0f1f16;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid #1e3a2a;color:white}
-.topbar .right{display:flex;align-items:center;gap:14px;color:white}
-.topbar .bell{font-size:20px;background:#1e3a2a;padding:8px 10px;border-radius:50%}
-.lang-wrap{position:relative}
-.lang-btn2{display:flex;align-items:center;gap:6px;background:#1e3a2a;color:#facc15;border:1px solid #facc15;border-radius:20px;padding:8px 12px;cursor:pointer;font-weight:bold;font-size:14px;white-space:nowrap}
-.lang-btn2 .lang-arrow{font-size:10px}
-.lang-menu{display:none;position:absolute;top:42px;right:0;background:#122a1d;border:1px solid #facc15;border-radius:12px;overflow:hidden;min-width:140px;z-index:9999;box-shadow:0 10px 25px rgba(0,0,0,.5)}
-.lang-menu.show{display:block}
-.lang-menu button{display:block;width:100%;text-align:left;background:transparent;color:white;padding:11px 14px;border:0;border-radius:0;font-size:14px;cursor:pointer}
-.lang-menu button:hover{background:#facc15;color:#002a1c}
-.container{max-width:780px;margin:auto;padding:22px}
-.hero{background:linear-gradient(110deg,#052e1b,#0a5a35 60%,#0f2a1a);border:1px solid #facc15;color:white;padding:22px 24px;border-radius:16px;margin-bottom:18px}
-.hero h1{margin:0 0 6px;font-size:26px}
-.hero h1 span{color:#facc15}
-.hero p{margin:0;color:#d1fae5;font-size:14px}
-.panel{background:#122a1d;border:1px solid #2a4a35;padding:22px 24px;border-radius:16px;box-shadow:0 5px 20px rgba(0,0,0,.4)}
-.panel h2{color:#facc15;margin:0 0 14px;font-size:20px}
-.set-row{padding:16px 0;border-bottom:1px solid #1e3a2a}
-.set-row:last-child{border:0}
-.set-row h3{margin:0 0 4px;color:white;font-size:17px}
-.set-row p{margin:0 0 10px;color:#94a3b8;font-size:14px}
-button{border:0;border-radius:9px;background:#facc15;color:#002a1c;padding:10px 20px;font-weight:bold;cursor:pointer;font-size:14px}
-button.red{background:#dc2626;color:white}
-.back{display:inline-block;margin-top:16px;color:#facc15;text-decoration:none;font-weight:bold;font-size:14px}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:99999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.5)}
-.wa-float img{width:34px;height:34px}
-@media(max-width:900px){.sidebar{position:relative;width:100%;height:auto}.main{margin-left:0}.container{padding:14px}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#051040;color:#fff;padding-bottom:90px}
+.top{position:sticky;top:0;background:#051040;padding:15px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:24px;color:#facc15}.top b span{color:#fff}
+.top .bal{background:#facc15;color:#000;padding:8px 15px;border-radius:20px;font-weight:900}
+.profileCard{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;margin:15px;text-align:center}
+.avatar{width:80px;height:80px;background:#facc15;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;margin:0 auto 10px}
+.profileCard h2{font-size:22px}
+.profileCard p{color:#cbd5e1;font-size:14px;margin:3px 0}
+.badge{background:#22c55e;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;display:inline-block;margin-top:8px}
+.list{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;margin:15px}
+.list h3{color:#facc15;margin-bottom:8px}
+.list div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e3a8a;padding:14px 0;font-size:14px;cursor:pointer}
+.list div:last-child{border:none}
+.form{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:18px;margin:15px}
+.form label{font-size:14px;color:#cbd5e1}
+.form input{width:100%;padding:12px;border-radius:10px;border:1px solid #facc15;margin:6px 0 12px 0;background:#fff;color:#000;font-size:15px}
+.btn{background:#facc15;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;font-size:16px;cursor:pointer;color:#000;margin-top:8px}
+.btnRed{background:#ef4444;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;font-size:16px;cursor:pointer;color:#fff;margin-top:10px}
+.bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
+.bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important}
+.bottom div.active{color:#facc15 !important}
+.bottom span{font-size:28px !important;display:block !important}
 </style>
 </head>
 <body>
-
-<aside class="sidebar">
-<div class="logo">💰 EarnPK<small data-lang="logoSub">Earn • Complete • Withdraw</small></div>
-<nav class="nav">
-<a href="dashboard.html" data-lang="navDashboard">🏠 Dashboard</a>
-<a href="tasks.html" data-lang="navTasks">☑️ Daily Tasks</a>
-<a href="dashboard.html#plans" data-lang="navPlans">💎 Buy Plans</a>
-<a href="surveys.html" data-lang="navSurveys">📋 Surveys</a>
-<a href="referrals.html" data-lang="navRefer">👥 Refer & Earn</a>
-<a href="withdraw.html" data-lang="navWithdraw">💳 Withdraw</a>
-<a href="transactions.html" data-lang="navTrans">🔄 Transactions</a>
-<a href="profile.html" data-lang="navProfile">👤 Profile</a>
-<a class="active" href="settings.html" data-lang="navSettings">⚙️ Settings</a>
-<a href="#" id="logoutLink" data-lang="navLogout">🚪 Logout</a>
-</nav>
-<div class="invite"><div class="gift">🎁</div><h3 style="color:#facc15" data-lang="inviteTitle">Invite Friends</h3><p style="color:#a7f3d0" data-lang="inviteText">Invite your friends to EarnPK!</p><button onclick="location.href='referrals.html'" data-lang="inviteBtn">Invite Now →</button></div>
-</aside>
-
-<main class="main">
-<div class="topbar"><b data-lang="topTitle">⚙️ Settings</b><div class="right"><span class="bell">🔔</span><div class="lang-wrap"><button class="lang-btn2" onclick="toggleLangMenu(event)">🌐 <span id="langText">English</span> <span class="lang-arrow">▼</span></button><div class="lang-menu" id="langMenu"><button onclick="setLang('en')">English</button><button onclick="setLang('ur')">اردو - Urdu</button></div></div><span>👤 <b id="topName">User</b></span></div></div>
-<div class="container">
-
-<div class="hero">
-<h1><span data-lang="heroTitle">⚙️ Settings</span> <span>💰</span></h1>
-<p data-lang="heroText">Manage your EarnPK account settings.</p>
+<div class="top"><b>💰 Earn<span>PK</span></b><div class="bal" id="bal">Balance: Rs 0.00</div></div>
+<div class="profileCard">
+<div class="avatar" id="avatarLetter">S</div>
+<h2 id="showName">Loading...</h2>
+<p id="showEmail">Loading...</p>
+<p id="showPhone">Loading...</p>
+<span class="badge">✅ Verified User</span>
 </div>
-
-<div class="panel">
-<h2 data-lang="accSettings">Account Settings</h2>
-
-<div class="set-row">
-<h3 data-lang="profileRow">👤 Profile</h3>
-<p data-lang="profileText">View your account information.</p>
-<button onclick="location.href='profile.html'" data-lang="openProfile">Open Profile</button>
+<div class="list">
+<h3>⚙️ Settings</h3>
+<div onclick="location.href='transactions.html'"><span>💰 Transactions</span><span>›</span></div>
+<div onclick="location.href='withdraw.html'"><span>💸 Withdraw</span><span>›</span></div>
+<div onclick="location.href='referrals.html'"><span>👥 Refer & Earn</span><span>›</span></div>
+<div onclick="location.href='plans.html'"><span>💎 My Plans</span><span>›</span></div>
+<div onclick="alert('Language: English ✅')"><span>🌐 Language</span><span>English ›</span></div>
+<div onclick="alert('For Help, contact on WhatsApp: 03440000000')"><span>❓ Help & Support</span><span>›</span></div>
 </div>
-
-<div class="set-row">
-<h3 data-lang="passRow">🔒 Password Security</h3>
-<p data-lang="passText">Reset your account password through email.</p>
-<button onclick="location.href='login.html'" data-lang="goLogin">Go to Login</button>
+<div class="form">
+<h3 style="color:#facc15;text-align:center;margin-bottom:12px">Update Profile ✏️</h3>
+<label>Full Name</label><input type="text" id="fullName" placeholder="Enter your full name">
+<label>Email (Signup Email)</label><input type="email" id="email" placeholder="Enter your email">
+<label>Phone Number (Signup Account)</label><input type="text" id="phone" placeholder="03xxxxxxxxx">
+<label>Easypaisa / JazzCash Number</label><input type="text" id="payNum" placeholder="03xxxxxxxxx">
+<button class="btn" onclick="saveProfile()">Save Changes ✅</button>
+<button class="btnRed" onclick="doLogout()">Logout 🚪</button>
+<p id="msg" style="text-align:center;margin-top:10px;color:#22c55e;font-weight:900"></p>
 </div>
-
-<div class="set-row">
-<h3 data-lang="emailRow">📧 Email Account</h3>
-<p id="userEmail" data-lang="emailText">Manage your registered email through your account.</p>
-<button onclick="location.href='profile.html'" data-lang="viewEmail">View Email</button>
+<div class="bottom">
+<div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
+<div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
+<div onclick="location.href='plans.html'"><span>💎</span>Plans</div>
+<div onclick="location.href='referrals.html'"><span>👥</span>Refer</div>
+<div class="active"><span>⚙️</span>Settings</div>
 </div>
-
-<div class="set-row">
-<h3 data-lang="logoutRow">🚪 Logout</h3>
-<p data-lang="logoutText">Sign out from your EarnPK account.</p>
-<button class="red" id="logoutBtn" data-lang="logoutBtn">Logout</button>
-</div>
-
-</div>
-
-<a class="back" href="dashboard.html" data-lang="backBtn">← Back to Dashboard</a>
-
-</div>
-</main>
-
-<a class="wa-float" href="https://wa.me/923000000000" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/124/124034.png"></a>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
 <script>
-let currentLang = localStorage.getItem('earnPK_lang') || 'en';
-const LANG = {
-logoSub:{en:'Earn • Complete • Withdraw',ur:'کمائیں • مکمل کریں • نکالیں'},
-navDashboard:{en:'🏠 Dashboard',ur:'🏠 ڈیش بورڈ'},
-navTasks:{en:'☑️ Daily Tasks',ur:'☑️ روزانہ ٹاسک'},
-navPlans:{en:'💎 Buy Plans',ur:'💎 پلان خریدیں'},
-navSurveys:{en:'📋 Surveys',ur:'📋 سروے'},
-navRefer:{en:'👥 Refer & Earn',ur:'👥 ریفر کریں اور کمائیں'},
-navWithdraw:{en:'💳 Withdraw',ur:'💳 رقم نکالیں'},
-navTrans:{en:'🔄 Transactions',ur:'🔄 لین دین'},
-navProfile:{en:'👤 Profile',ur:'👤 پروفائل'},
-navSettings:{en:'⚙️ Settings',ur:'⚙️ سیٹنگز'},
-navLogout:{en:'🚪 Logout',ur:'🚪 لاگ آؤٹ'},
-inviteTitle:{en:'Invite Friends',ur:'دوستوں کو بلائیں'},
-inviteText:{en:'Invite your friends to EarnPK!',ur:'اپنے دوستوں کو EarnPK میں بلائیں!'},
-inviteBtn:{en:'Invite Now →',ur:'ابھی بلائیں →'},
-topTitle:{en:'⚙️ Settings',ur:'⚙️ سیٹنگز'},
-heroTitle:{en:'⚙️ Settings',ur:'⚙️ سیٹنگز'},
-heroText:{en:'Manage your EarnPK account settings.',ur:'اپنے EarnPK اکاؤنٹ کی سیٹنگز کا انتظام کریں۔'},
-accSettings:{en:'Account Settings',ur:'اکاؤنٹ سیٹنگز'},
-profileRow:{en:'👤 Profile',ur:'👤 پروفائل'},
-profileText:{en:'View your account information.',ur:'اپنے اکاؤنٹ کی معلومات دیکھیں۔'},
-openProfile:{en:'Open Profile',ur:'پروفائل کھولیں'},
-passRow:{en:'🔒 Password Security',ur:'🔒 پاس ورڈ سیکیورٹی'},
-passText:{en:'Reset your account password through email.',ur:'ای میل کے ذریعے اپنے اکاؤنٹ کا پاس ورڈ ری سیٹ کریں۔'},
-goLogin:{en:'Go to Login',ur:'لاگ ان پر جائیں'},
-emailRow:{en:'📧 Email Account',ur:'📧 ای میل اکاؤنٹ'},
-emailText:{en:'Manage your registered email through your account.',ur:'اپنے اکاؤنٹ کے ذریعے اپنی رجسٹرڈ ای میل کا انتظام کریں۔'},
-viewEmail:{en:'View Email',ur:'ای میل دیکھیں'},
-logoutRow:{en:'🚪 Logout',ur:'🚪 لاگ آؤٹ'},
-logoutText:{en:'Sign out from your EarnPK account.',ur:'اپنے EarnPK اکاؤنٹ سے سائن آؤٹ کریں۔'},
-logoutBtn:{en:'Logout',ur:'لاگ آؤٹ'},
-backBtn:{en:'← Back to Dashboard',ur:'← ڈیش بورڈ پر واپس'}
-};
-function applyLang(){
-  document.querySelectorAll('[data-lang]').forEach(function(el){
-    var k = el.getAttribute('data-lang');
-    if(LANG[k]) el.textContent = LANG[k][currentLang];
-  });
-  document.documentElement.lang = currentLang === 'ur' ? 'ur' : 'en';
-  var t = document.getElementById('langText');
-  if(t) t.textContent = currentLang === 'en' ? 'English' : 'اردو';
+let userName = localStorage.getItem('userName') || localStorage.getItem('fullName') || 'Sheeraz Ahmed';
+let userEmail = localStorage.getItem('userEmail') || localStorage.getItem('email') || 'sheeraz@email.com';
+let userPhone = localStorage.getItem('userPhone') || localStorage.getItem('phone') || '03440000000';
+let balance = Number(localStorage.getItem('balance') || 0);
+document.getElementById('bal').innerText = 'Balance: Rs ' + balance + '.00';
+document.getElementById('showName').innerText = userName;
+document.getElementById('showEmail').innerText = userEmail;
+document.getElementById('showPhone').innerText = userPhone;
+document.getElementById('avatarLetter').innerText = userName.charAt(0).toUpperCase();
+document.getElementById('fullName').value = userName;
+document.getElementById('email').value = userEmail;
+document.getElementById('phone').value = userPhone;
+document.getElementById('payNum').value = localStorage.getItem('payNum') || userPhone;
+function saveProfile(){
+  let n = document.getElementById('fullName').value.trim();
+  let e = document.getElementById('email').value.trim();
+  let p = document.getElementById('phone').value.trim();
+  let pay = document.getElementById('payNum').value.trim();
+  if(!n || !e || !p){ alert('Please fill Full Name, Email and Phone!'); return; }
+  localStorage.setItem('userName', n); localStorage.setItem('userEmail', e); localStorage.setItem('userPhone', p); localStorage.setItem('payNum', pay);
+  localStorage.setItem('fullName', n); localStorage.setItem('email', e); localStorage.setItem('phone', p);
+  document.getElementById('msg').innerText = 'Profile Updated Successfully! ✅';
+  document.getElementById('showName').innerText = n; document.getElementById('showEmail').innerText = e; document.getElementById('showPhone').innerText = p;
+  alert('Profile Updated! ✅');
 }
-function toggleLangMenu(e){ e.stopPropagation(); document.getElementById('langMenu').classList.toggle('show'); }
-function setLang(l){ currentLang = l; localStorage.setItem('earnPK_lang', currentLang); applyLang(); document.getElementById('langMenu').classList.remove('show'); }
-document.addEventListener('click', function(){ var m=document.getElementById('langMenu'); if(m) m.classList.remove('show'); });
-document.addEventListener('DOMContentLoaded', applyLang);
-</script>
-<script>
-function showVipNotify(msg, type){
-var old = document.getElementById('vipSideNotify');
-if(old) old.remove();
-var isError = (type === 'error');
-var div = document.createElement('div');
-div.id = 'vipSideNotify';
-div.style.cssText = "position:fixed;top:20px;right:20px;z-index:10001;max-width:320px;background:#0a1f14;border:2px solid #facc15;border-left:6px solid #22c55e;border-radius:14px;padding:14px 16px;color:white;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Arial,sans-serif;";
-var icon = isError ? '❌' : '👑';
-var title = isError ? 'Oops!' : 'Congratulations!';
-div.innerHTML = "<div style='font-size:28px;line-height:1'>"+icon+"</div><div style='flex:1'><div style='color:#facc15;font-weight:bold;font-size:14px;margin-bottom:2px'>"+title+"</div><div style='font-size:13px;line-height:1.4;color:#e8f5ee'>"+msg+"</div></div><div onclick=\"document.getElementById('vipSideNotify').remove()\" style='cursor:pointer;color:#94a3b8;font-size:18px;padding:0 4px'>×</div>";
-document.body.appendChild(div);
-setTimeout(function(){ var n = document.getElementById('vipSideNotify'); if(n) n.remove(); }, 4000);
-}
-async function loadSettings(){
-  const {data} = await supabaseClient.auth.getUser();
-  if(!data.user){ location.href='login.html'; return; }
-  let name = data.user.user_metadata?.full_name || data.user.email || 'User';
-  document.getElementById('topName').textContent = name;
-  document.getElementById('userEmail').textContent = 'Your Email: ' + data.user.email;
-}
-async function logout(){ await supabaseClient.auth.signOut(); location.href='login.html'; }
-document.getElementById('logoutBtn').addEventListener('click',logout);
-document.getElementById('logoutLink').addEventListener('click',function(e){ e.preventDefault(); logout(); });
-loadSettings();
+function doLogout(){ if(confirm('Are you sure you want to logout?')){ localStorage.removeItem('isLoggedIn'); alert('Logged Out Successfully! 👋'); location.href = 'login.html'; } }
 </script>
 </body>
 </html>
