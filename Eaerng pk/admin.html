@@ -31,14 +31,14 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 </style>
 </head>
 <body>
-<div class="top"><b>🛡️ Admin<span> Panel</span></b><div style="background:#ef4444;padding:8px 15px;border-radius:20px;font-weight:900">ADMIN</div></div>
-<div id="loginDiv"><div class="loginBox"><h2 style="color:#facc15">Admin Login 🔐</h2><input type="password" id="adminPass" placeholder="Enter Admin Password"><button onclick="adminLogin()">Login ✅</button><p style="font-size:12px;margin-top:10px;color:#cbd5e1">Password: admin123</p></div></div>
+<div class="top"><b>Admin<span> Panel</span></b><div style="background:#ef4444;padding:8px 15px;border-radius:20px;font-weight:900">ADMIN</div></div>
+<div id="loginDiv"><div class="loginBox"><h2 style="color:#facc15">Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password"><button onclick="adminLogin()">Login</button><p style="font-size:12px;margin-top:10px;color:#cbd5e1">Password: admin123</p></div></div>
 <div id="adminDiv" style="display:none">
 <div class="grid"><div><p>Total Users</p><b id="totalUsers">0</b></div><div><p>Pending Payments</p><b id="pendingPay">0</b></div><div><p>Pending Withdraw</p><b id="pendingWith">0</b></div><div><p>Total Earning</p><b id="totalEarn">Rs 0</b></div></div>
-<div class="tabs"><button class="active" onclick="showTab('payments',this)">💎 Payments</button><button onclick="showTab('withdraw',this)">💸 Withdrawals</button><button onclick="showTab('users',this)">👥 Users</button></div>
-<div class="list" id="paymentsList"><h3 style="color:#facc15">💎 Plan Payments - LIVE 🔴</h3><div id="payItems"><p>No payments yet.</p></div></div>
-<div class="list" id="withdrawList" style="display:none"><h3 style="color:#facc15">💸 Withdraw Requests - LIVE 🔴</h3><div id="withItems"><p>No withdraw yet.</p></div></div>
-<div class="list" id="usersList" style="display:none"><h3 style="color:#facc15">👥 Users - LIVE 🔴</h3><div id="userItems"></div></div>
+<div class="tabs"><button class="active" onclick="showTab('payments',this)">Payments</button><button onclick="showTab('withdraw',this)">Withdrawals</button><button onclick="showTab('users',this)">Users</button></div>
+<div class="list" id="paymentsList"><h3 style="color:#facc15">Plan Payments - LIVE</h3><div id="payItems"><p>No payments yet.</p></div></div>
+<div class="list" id="withdrawList" style="display:none"><h3 style="color:#facc15">Withdraw Requests - LIVE</h3><div id="withItems"><p>No withdraw yet.</p></div></div>
+<div class="list" id="usersList" style="display:none"><h3 style="color:#facc15">Users - LIVE</h3><div id="userItems"></div></div>
 </div>
 <div class="bottom"><div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div><div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div><div onclick="location.href='plans.html'"><span>💎</span>Plans</div><div onclick="location.href='referrals.html'"><span>👥</span>Refer</div><div onclick="location.href='settings.html'"><span>⚙️</span>Settings</div></div>
 <script>
@@ -71,7 +71,7 @@ function loadData(){
     if(arr.length==0){ div.innerHTML='<p>No payments yet.</p>'; return; }
     div.innerHTML='';
     arr.reverse().forEach(([key,p])=>{
-      div.innerHTML += '<div class="item"><b>'+p.plan+' - Rs '+p.price+'</b><p>Name: '+p.name+' | Number: '+p.easy+'</p><p>TRX: '+p.trx+' | '+p.date+'</p><p>Status: <b style="color:#facc15">'+p.status+'</b></p><select class="statusSelect" onchange="changePayStatus(\''+key+'\',this.value)"><option value="Pending" '+(p.status=='Pending'?'selected':'')+'>⏳ Pending ▼</option><option value="Approved" '+(p.status=='Approved'?'selected':'')+'>✅ Successfully / Approved ▼</option><option value="Rejected" '+(p.status=='Rejected'?'selected':'')+'>❌ Rejected ▼</option></select></div>';
+      div.innerHTML += '<div class="item"><b>'+p.plan+' - Rs '+p.price+'</b><p>Name: '+p.name+' | Number: '+p.easy+'</p><p>TRX: '+p.trx+' | '+p.date+'</p><p>Status: <b style="color:#facc15">'+p.status+'</b></p><select class="statusSelect" onchange="changePayStatus(\''+key+'\',this.value)"><option value="Pending" '+(p.status=='Pending'?'selected':'')+'>Pending</option><option value="Approved" '+(p.status=='Approved'?'selected':'')+'>Approved</option><option value="Rejected" '+(p.status=='Rejected'?'selected':'')+'>Rejected</option></select></div>';
     });
   });
   db.ref('withdraws').on('value',(snap)=>{
@@ -82,7 +82,7 @@ function loadData(){
     if(arr.length==0){ div.innerHTML='<p>No withdraw yet.</p>'; return; }
     div.innerHTML='';
     arr.reverse().forEach(([key,w])=>{
-      div.innerHTML += '<div class="item"><b>'+w.method+' - Rs '+w.amount+'</b><p>Name: '+w.name+' | Number: '+w.num+'</p><p>'+w.date+'</p><p>Status: <b style="color:#facc15">'+w.status+'</b></p><select class="statusSelect" onchange="changeWithStatus(\''+key+'\',this.value)"><option value="Pending" '+(w.status=='Pending'?'selected':'')+'>⏳ Pending ▼</option><option value="Approved" '+(w.status=='Approved'?'selected':'')+'>✅ Successfully ▼</option><option value="Rejected" '+(w.status=='Rejected'?'selected':'')+'>❌ Rejected ▼</option></select></div>';
+      div.innerHTML += '<div class="item"><b>'+w.method+' - Rs '+w.amount+'</b><p>Name: '+w.name+' | Number: '+w.num+'</p><p>'+w.date+'</p><p>Status: <b style="color:#facc15">'+w.status+'</b></p><select class="statusSelect" onchange="changeWithStatus(\''+key+'\',this.value)"><option value="Pending" '+(w.status=='Pending'?'selected':'')+'>Pending</option><option value="Approved" '+(w.status=='Approved'?'selected':'')+'>Approved</option><option value="Rejected" '+(w.status=='Rejected'?'selected':'')+'>Rejected</option></select></div>';
     });
   });
   db.ref('users').on('value',(snap)=>{
@@ -93,38 +93,75 @@ function loadData(){
     if(arr.length==0){ div.innerHTML='<p>No users yet.</p>'; return; }
     div.innerHTML='';
     arr.reverse().forEach(([key,u])=>{
-      div.innerHTML += '<div class="item"><b>'+(u.name||'User')+'</b><p>Email: '+(u.email||'')+'</p><p>Balance: Rs '+(u.balance||0)+' | Plan: '+(u.plan||'No Plan')+'</p><input type="number" id="bal_'+key+'" class="addInput" placeholder="Amount to Add"><button class="addBal" onclick="addBalance(\''+key+'\','+(u.balance||0)+')">+ Add Balance 💰</button></div>';
+      let planText = u.plan || 'No Plan';
+      if(u.pendingStatus === 'Pending' && u.pendingPlan){ planText += ' | Pending: ' + u.pendingPlan; }
+      div.innerHTML += '<div class="item"><b>'+(u.name||'User')+'</b><p>Email: '+(u.email||'')+'</p><p>Balance: Rs '+(u.balance||0)+' | Plan: '+planText+'</p><input type="number" id="bal_'+key+'" class="addInput" placeholder="Amount to Add"><button class="addBal" onclick="addBalance(\''+key+'\','+(u.balance||0)+')">+ Add Balance</button></div>';
     });
   });
 }
+function findUserKey(users, p){
+  // 1. PEHLE userKey SE DHOONDO - SAB SE PAKKA
+  if(p.userKey && users[p.userKey]) return p.userKey;
+  // 2. PHIR EMAIL / PHONE / NAME SE DHOONDO
+  let found = null;
+  Object.entries(users).forEach(([uk,u])=>{
+    let matchEmail = p.email && u.email && u.email.toLowerCase() === p.email.toLowerCase();
+    let matchPhone = p.easy && u.phone && u.phone === p.easy;
+    let matchName = p.name && u.name && u.name.toLowerCase() === p.name.toLowerCase();
+    if(matchEmail || matchPhone || matchName){ found = uk; }
+  });
+  return found;
+}
 function changePayStatus(key,val){
   let p = paymentsData[key];
-  db.ref('payments/'+key).update({status:val});
-  // AGAR APPROVED HAI TO USER KA PLAN BHI ACTIVE KAR DO
-  if(val==='Approved' && p){
+  if(!p) return;
+  // PEHLE PAYMENT KA STATUS UPDATE KARO
+  db.ref('payments/'+key).update({status:val}).then(()=>{
     db.ref('users').once('value').then((snap)=>{
       let users = snap.val() || {};
-      let found = false;
-      Object.entries(users).forEach(([uk,u])=>{
-        let matchEmail = p.email && u.email && u.email.toLowerCase() === p.email.toLowerCase();
-        let matchPhone = p.easy && u.phone && u.phone === p.easy;
-        let matchName = p.name && u.name && u.name.toLowerCase() === p.name.toLowerCase();
-        if(matchEmail || matchPhone || matchName){
-          db.ref('users/'+uk).update({plan: p.plan + ' - Active'});
-          found = true;
-        }
-      });
-      if(found){ alert('Payment Approved + Plan Activated! ✅'); }
-      else{ alert('Payment Approved! ✅ Lekin User nahi mila, us ka Email/Phone match nahi hua.'); }
+      let userKey = findUserKey(users, p);
+      if(!userKey){
+        alert('Payment Status: '+val+' | User Not Found! Email/Phone Did Not Match.');
+        return;
+      }
+      if(val==='Approved'){
+        // APPROVED -> USER KO ACTIVATED KAR DO + PENDING CLEAR KAR DO + EXPIRY KE LIYE activatedAt LAGAO
+        db.ref('users/'+userKey).update({
+          plan: p.plan + ' - Active',
+          activatedAt: new Date().toLocaleString(),
+          pendingPlan: '',
+          pendingStatus: '',
+          pendingPrice: '',
+          pendingTrx: '',
+          pendingEasy: '',
+          pendingDate: ''
+        }).then(()=>{ alert('Payment Approved + Plan Activated! User Will See Activated!'); });
+      } else if(val==='Rejected'){
+        // REJECTED -> PENDING CLEAR KAR DO, USER KO PHIR SE BUY NOW DIKHEGA
+        db.ref('users/'+userKey).update({
+          pendingPlan: '',
+          pendingStatus: '',
+          pendingPrice: '',
+          pendingTrx: '',
+          pendingEasy: '',
+          pendingDate: ''
+        }).then(()=>{ alert('Payment Rejected! User Will See Buy Now Again!'); });
+      } else if(val==='Pending'){
+        // WAPIS PENDING PAR KAR DIYA TO USER KO PHIR SE PENDING DIKHEGA
+        db.ref('users/'+userKey).update({
+          pendingPlan: p.plan,
+          pendingStatus: 'Pending',
+          pendingPrice: p.price,
+          pendingTrx: p.trx,
+          pendingEasy: p.easy,
+          pendingDate: p.date
+        }).then(()=>{ alert('Payment Status: Pending! User Will See Pending Again!'); });
+      }
     });
-  } else if(val==='Rejected' && p){
-    alert('Payment Rejected! ❌');
-  } else {
-    alert('Payment Status: '+val);
-  }
+  });
 }
 function changeWithStatus(key,val){ db.ref('withdraws/'+key).update({status:val}); alert('Withdraw Status: '+val); }
-function addBalance(key,oldBal){ let amt=Number(document.getElementById('bal_'+key).value); if(!amt){ alert('Enter Amount!'); return; } db.ref('users/'+key).update({balance:oldBal+amt}); alert('Rs '+amt+' Added! ✅'); }
+function addBalance(key,oldBal){ let amt=Number(document.getElementById('bal_'+key).value); if(!amt){ alert('Enter Amount!'); return; } db.ref('users/'+key).update({balance:oldBal+amt}); alert('Rs '+amt+' Added!'); }
 </script>
 </body>
 </html>
