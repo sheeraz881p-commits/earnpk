@@ -1,193 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Earn PK - Login</title>
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f172a">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Earn PK - VIP</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0a0f0d;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:0}
-.wrap{display:flex;gap:0;max-width:100%;width:100%;min-height:100vh;align-items:stretch}
-.left{flex:1;background:linear-gradient(160deg,#0a4a2e,#071f16);border-radius:0;padding:38px 42px;color:white;display:flex;flex-direction:column;position:relative;overflow:hidden;border:0;border-right:1px solid #facc15}
-.badge{background:#facc15;color:#002a1c;padding:9px 15px;border-radius:20px;width:fit-content;font-size:13px;font-weight:bold;margin-bottom:18px}
-.left h1{font-size:50px;line-height:1;margin-bottom:10px}
-.left h1 span{color:#facc15}
-.left p{font-size:14px;line-height:1.6;color:#d1fae5}
-.points{margin-top:18px;display:flex;flex-direction:column;gap:9px}
-.points div{display:flex;gap:10px;align-items:center;font-size:14px;color:#e8f5ee}
-.points b{color:#facc15}
-.stats{display:flex;gap:12px;margin-top:20px}
-.stats div{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(250,204,21,.25);border-radius:12px;padding:12px 10px;text-align:center}
-.stats b{display:block;font-size:18px;color:#facc15}
-.stats span{font-size:11px;color:#d1fae5}
-.how{margin-top:18px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px}
-.how h3{font-size:14px;color:#facc15;margin-bottom:10px}
-.how div{display:flex;gap:10px;align-items:center;font-size:13px;margin-bottom:8px;color:#e8f5ee}
-.how i{width:24px;height:24px;background:#facc15;color:#002a1c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:bold;font-size:12px;flex-shrink:0}
-.pay{margin-top:14px;font-size:12px;color:#a7f3d0;text-align:center}
-.trust{margin-top:16px;padding-top:14px;border-top:1px solid rgba(250,204,21,.35);display:flex;gap:10px;align-items:center;font-size:13px;color:#a7f3d0}
-.trust span{font-size:20px}
-.right{flex:1.1;background:#122a1d;border:0;border-radius:0;padding:42px;display:flex;flex-direction:column;justify-content:center}
-.right h2{font-size:28px;color:white;margin-bottom:4px}
-.right .sub{color:#94a3b8;font-size:13px;margin-bottom:20px}
-.right label{font-size:13px;font-weight:600;color:#e8f5ee;display:block;margin-bottom:6px}
-.inp{position:relative;margin-bottom:14px}
-.inp .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px}
-.inp input{width:100%;padding:13px 12px 13px 38px;border:1px solid #2a4a35;background:#0a1f14;color:white;border-radius:10px;outline:none;font-size:14px}
-.inp input::placeholder{color:#64748b}
-.inp input:focus{border-color:#facc15}
-.inp .eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:14px;color:#94a3b8}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cbd5e1;margin:4px 0 14px}
-.row a{color:#facc15;text-decoration:none;font-weight:bold}
-.row label{display:flex;gap:6px;align-items:center;margin:0;cursor:pointer}
-button.main{width:100%;padding:14px;background:#facc15;color:#002a1c;border:0;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
-button.main:hover{background:#eab308}
-.divider{display:flex;align-items:center;gap:10px;color:#64748b;font-size:12px;margin:16px 0}
-.divider::before,.divider::after{content:'';flex:1;height:1px;background:#2a4a35}
-.social{display:flex;gap:10px}
-.social button{flex:1;background:#0a1f14;border:1px solid #2a4a35;color:white;padding:12px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
-.toggle{width:100%;margin-top:16px;background:none;border:0;color:#cbd5e1;font-size:13px;cursor:pointer}
-.toggle b{color:#facc15}
-#message{text-align:center;margin-top:10px;color:#f87171;font-size:13px}
-#nameField,#extraFields{display:none}
-.inp input:-webkit-autofill{-webkit-text-fill-color:white!important;-webkit-box-shadow:0 0 0 1000px #0a1f14 inset!important}
-@media(max-width:820px){
-  body{align-items:flex-start}
-  .wrap{flex-direction:column;min-height:auto}
-  .right{order:1;padding:24px 20px 28px}
-  .left{order:2;padding:22px 20px 18px;border-right:0;border-bottom:0;border-top:1px solid #facc15}
-  .left h1{font-size:32px;margin-bottom:6px}
-  .left p{font-size:13px}
-  .badge{font-size:11px;padding:7px 12px;margin-bottom:10px}
-  .points{margin-top:12px;gap:6px}
-  .points div{font-size:13px}
-  .stats{margin-top:14px;gap:8px}
-  .stats div{padding:10px 6px}
-  .stats b{font-size:15px}
-  .stats span{font-size:10px}
-  .how,.pay,.trust{display:none}
-  .right h2{font-size:24px}
-  .social button{padding:11px 6px;font-size:12px}
-}
-@media(max-width:480px){
-  .left{padding:18px 16px 14px}
-  .right{padding:20px 16px 24px}
-  .social{flex-wrap:wrap}
-  .social button{flex:1 1 30%}
-}
+body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center;padding:20px}
+h1{font-size:42px;margin:10px 0} h1 span{color:#22c55e}
+.vip{font-size:32px} .card{background:#fff;color:#000;border:3px solid #f97316;border-radius:20px;padding:25px 15px;max-width:380px;margin:20px auto}
+.card img{width:90px} .card h2{font-size:24px;margin:10px 0 5px} .card p{color:#555;margin:0}
+.btn1{display:block;background:#f97316;color:#fff;font-size:22px;font-weight:bold;padding:15px;border-radius:12px;margin:20px 0 10px;text-decoration:none;border:none;width:100%;cursor:pointer}
+.btn2{display:block;background:#000;color:#facc15;font-size:18px;font-weight:bold;padding:14px;border-radius:12px;text-decoration:none;border:1px solid #facc15}
+small{color:#777}
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="left">
-<div class="badge">🏆 Pakistan's No.1 Earning Platform</div>
-<h1>Earn <span>PK</span></h1>
-<p>Start earning money online in Pakistan. Complete simple tasks, watch ads and earn daily coins.</p>
-<div class="points">
-<div><b>✔</b> Verified Withdrawals</div>
-<div><b>✔</b> Daily Rewards & Tasks</div>
-<div><b>✔</b> Safe & Fast Platform</div>
-<div><b>✔</b> Instant JazzCash & Easypaisa</div>
+<h1>Earn<span>PK</span></h1>
+<div class="vip">👑 VIP</div>
+<div class="card">
+<img src="icon-512.png">
+<h2>Earn PK App Install Karo</h2>
+<p>Fast Earning, No Browser Bar<br>VIP Earning sirf App me</p>
+<button class="btn1" id="installBtn">⬇️ Download / Install</button>
+<a class="btn2" href="app.html">Skip - Website Kholo →</a>
 </div>
-<div class="stats">
-<div><b>50K+</b><span>Happy Users</span></div>
-<div><b>Rs. 10L+</b><span>Total Paid</span></div>
-<div><b>4.8 ★</b><span>User Rating</span></div>
-</div>
-<div class="how">
-<h3>🚀 How It Works?</h3>
-<div><i>1</i> Free Signup Karo</div>
-<div><i>2</i> Task Karo & Coins Kamao</div>
-<div><i>3</i> JazzCash / Easypaisa Me Withdraw Karo</div>
-</div>
-<div class="pay">💰 Daily 500 - 1000 Coins = Rs. 500 - 1000 Daily Earning</div>
-<div class="trust"><span>🛡️</span> 100% Trusted & Secure &nbsp; • &nbsp; No Investment Needed</div>
-</div>
-<div class="right">
-<h2 id="title">Welcome Back</h2>
-<p class="sub" id="subText">Log in to continue earning</p>
-<form id="authForm">
-<div id="nameField">
-<label>Full Name</label>
-<div class="inp"><span class="ic">👤</span><input type="text" id="name" placeholder="Your Name"></div>
-</div>
-<label>Email</label>
-<div class="inp"><span class="ic">✉️</span><input type="email" id="email" placeholder="you@gmail.com" required></div>
-<label>Password</label>
-<div class="inp"><span class="ic">🔒</span><input type="password" id="password" placeholder="••••••••" required><span class="eye" onclick="let p=document.getElementById('password');p.type=p.type==='password'?'text':'password'">👁️</span></div>
-<div id="extraFields">
-<label>Referral Code (Optional)</label>
-<div class="inp"><span class="ic">🎁</span><input type="text" id="referralCode" placeholder="EARNPK-12345 - Agar hai to likho"></div>
-<label>WhatsApp Number</label>
-<div class="inp"><span class="ic">📱</span><input type="text" id="whatsapp" placeholder="03XX-XXXXXXX"></div>
-</div>
-<div class="row" id="loginRow"><label><input type="checkbox" checked> Remember me</label><a href="#">Forgot password?</a></div>
-<button type="submit" class="main" id="submitBtn">Login →</button>
-</form>
-<div class="divider">Or continue with</div>
-<div class="social"><button>G Google</button><button>🍎 Apple</button><button>f Facebook</button></div>
-<button class="toggle" id="toggleBtn">Don't have an account? <b>Sign Up</b></button>
-<p id="message"></p>
-</div>
-</div>
-<script src="supabase.js"></script>
+<small>Free • 100% Safe • 10 Second me Install</small>
 <script>
-// ===== STEP 3 - VIP SIDE NOTIFICATION - SIRF YE NAYA HAI, BACKGROUND KO KUCH NAHI KAREGA =====
-function showVipNotify(msg, type){
-var old = document.getElementById('vipSideNotify');
-if(old) old.remove();
-var isError = (type === 'error');
-var div = document.createElement('div');
-div.id = 'vipSideNotify';
-div.style.cssText = "position:fixed;top:20px;right:20px;z-index:10001;max-width:320px;background:#0a1f14;border:2px solid #facc15;border-left:6px solid #22c55e;border-radius:14px;padding:14px 16px;color:white;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:Arial,sans-serif;";
-var icon = isError ? '❌' : '👑';
-var title = isError ? 'Oops!' : 'Mubarak ho!';
-div.innerHTML = "<div style='font-size:28px;line-height:1'>"+icon+"</div><div style='flex:1'><div style='color:#facc15;font-weight:bold;font-size:14px;margin-bottom:2px'>"+title+"</div><div style='font-size:13px;line-height:1.4;color:#e8f5ee'>"+msg+"</div></div><div onclick=\"document.getElementById('vipSideNotify').remove()\" style='cursor:pointer;color:#94a3b8;font-size:18px;padding:0 4px'>×</div>";
-document.body.appendChild(div);
-setTimeout(function(){ var n = document.getElementById('vipSideNotify'); if(n) n.remove(); }, 4000);
-}
-let isLogin = true;
-const title=document.getElementById('title');
-const nameField=document.getElementById('nameField');
-const extraFields=document.getElementById('extraFields');
-const submitBtn=document.getElementById('submitBtn');
-const toggleBtn=document.getElementById('toggleBtn');
-const subText=document.getElementById('subText');
-const loginRow=document.getElementById('loginRow');
-toggleBtn.addEventListener('click',()=>{
-  isLogin=!isLogin;
-  if(isLogin){title.textContent='Welcome Back';subText.textContent='Log in to continue earning';submitBtn.textContent='Login →';toggleBtn.innerHTML="Don't have an account? <b>Sign Up</b>";nameField.style.display='none';extraFields.style.display='none';loginRow.style.display='flex';}
-  else{title.textContent='Create Account';subText.textContent='Signup to start earning with EarnPK!';submitBtn.textContent='Sign Up →';toggleBtn.innerHTML="Already have an account? <b>Login</b>";nameField.style.display='block';extraFields.style.display='block';loginRow.style.display='none';}
-});
-document.getElementById('authForm').addEventListener('submit',async(e)=>{
-  e.preventDefault();
-  const name=document.getElementById('name').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const password=document.getElementById('password').value;
-  const referralCode=document.getElementById('referralCode').value.trim();
-  const whatsapp=document.getElementById('whatsapp').value.trim();
-  const message=document.getElementById('message');
-  message.style.color='#f87171';message.textContent='';
-  if(isLogin){
-    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-    // STEP 4-5 - Purana message waisa hi rahega, sath me VIP side notification bhi aayega
-    if(error){message.textContent=error.message; showVipNotify(error.message, 'error');}else{message.style.color='#22c55e';message.textContent='Login Successful!'; showVipNotify('Login Successful!'); window.location.href='dashboard.html';}
-  }else{
-    if(!name){message.textContent='Full Name likhna zaroori hai!'; showVipNotify('Full Name likhna zaroori hai!', 'error'); return;}
-    if(!whatsapp){message.textContent='WhatsApp Number likhna zaroori hai!'; showVipNotify('WhatsApp Number likhna zaroori hai!', 'error'); return;}
-    if(whatsapp.length<10){message.textContent='Sahi WhatsApp Number likho!'; showVipNotify('Sahi WhatsApp Number likho!', 'error'); return;}
-    const {data,error}=await supabaseClient.auth.signUp({email:email,password:password,options:{data:{full_name:name,whatsapp:whatsapp,referral_code_used:referralCode||null}}});
-    if(error){message.textContent=error.message; showVipNotify(error.message, 'error');}
-    else{
-      if(data.user){await supabaseClient.from('users').insert([{id:data.user.id,full_name:name,email:email,whatsapp:whatsapp,referral_code_used:referralCode||null,coins:0}]);}
-      message.style.color='#22c55e';message.textContent='Account created! Check your email.'; showVipNotify('Account created! Check your email.');
-    }
-  }
-});
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
+document.getElementById('installBtn').onclick=async()=>{
+if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
+else{alert('Chrome ke 3 Dots > Add to Home screen dabao!');}
+};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 </body>
 </html>
