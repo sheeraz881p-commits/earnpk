@@ -20,6 +20,7 @@ h2{padding:15px}
 .plan h3{color:#facc15;font-size:22px}
 .plan h1{font-size:32px;margin:8px 0}
 .plan p{color:#cbd5e1;font-size:14px;margin:3px 0}
+.note{background:#051040;border:1px solid #facc15;border-radius:10px;padding:10px;margin-top:12px;font-size:13px;color:#fde047;text-align:left}
 .buy{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;font-size:16px;margin-top:12px;cursor:pointer}
 .buy.activated{background:#22c55e !important;color:#fff !important;cursor:default}
 .bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
@@ -31,9 +32,12 @@ h2{padding:15px}
 <body>
 <div class="top"><b>Earn <span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
 <h2>💎 Buy Plans</h2>
-<div class="plan"><h3>🥉 Basic Plan</h3><h1>Rs 500</h1><p>Daily Earning: Rs 100</p><p>Valid: 30 Days</p><p>Total Profit: Rs 3000</p><button class="buy" id="btn-Basic Plan" onclick="goPayment('Basic Plan',500)">Buy Now</button></div>
-<div class="plan"><h3>🥈 Pro Plan</h3><h1>Rs 1000</h1><p>Daily Earning: Rs 250</p><p>Valid: 30 Days</p><p>Total Profit: Rs 7500</p><button class="buy" id="btn-Pro Plan" onclick="goPayment('Pro Plan',1000)">Buy Now</button></div>
-<div class="plan"><h3>🥇 Premium Plan</h3><h1>Rs 2000</h1><p>Daily Earning: Rs 600</p><p>Valid: 30 Days</p><p>Total Profit: Rs 18000</p><button class="buy" id="btn-Premium Plan" onclick="goPayment('Premium Plan',2000)">Buy Now</button></div>
+<div class="plan"><h3>🆓 Free Plan</h3><h1>Rs 0</h1><p>Daily Earning: Rs 10</p><p>Valid: 1 Day</p><p>Total Profit: Rs 10</p><div class="note">📝 <b>Note:</b> Ye Free Plan 1 Din ke liye hai. Roz Rs 10 milenge. 1 Din ke baad Plan Auto Expire ho jayega.</div><button class="buy" id="btn-Free Plan" onclick="goPayment('Free Plan',0)">Claim Free</button></div>
+<div class="plan"><h3>🥉 Basic Plan</h3><h1>Rs 500</h1><p>Daily Earning: Rs 43</p><p>Valid: 7 Days</p><p>Total Profit: Rs 300</p><div class="note">📝 <b>Note:</b> Ye Plan 7 Din ke liye hai. Roz Rs 43 milenge. 7 Din ke baad Plan Auto Expire ho jayega.</div><button class="buy" id="btn-Basic Plan" onclick="goPayment('Basic Plan',500)">Buy Now</button></div>
+<div class="plan"><h3>🥈 Pro Plan</h3><h1>Rs 1000</h1><p>Daily Earning: Rs 100</p><p>Valid: 7 Days</p><p>Total Profit: Rs 700</p><div class="note">📝 <b>Note:</b> Ye Plan 7 Din ke liye hai. Roz Rs 100 milenge. 7 Din ke baad Plan Auto Expire ho jayega.</div><button class="buy" id="btn-Pro Plan" onclick="goPayment('Pro Plan',1000)">Buy Now</button></div>
+<div class="plan"><h3>🥇 Premium Plan</h3><h1>Rs 2000</h1><p>Daily Earning: Rs 214</p><p>Valid: 7 Days</p><p>Total Profit: Rs 1500</p><div class="note">📝 <b>Note:</b> Ye Plan 7 Din ke liye hai. Roz Rs 214 milenge. 7 Din ke baad Plan Auto Expire ho jayega.</div><button class="buy" id="btn-Premium Plan" onclick="goPayment('Premium Plan',2000)">Buy Now</button></div>
+<div class="plan"><h3>🏆 Gold Plan</h3><h1>Rs 5000</h1><p>Daily Earning: Rs 167</p><p>Valid: 30 Days</p><p>Total Profit: Rs 5000</p><div class="note">📝 <b>Note:</b> Ye Plan 30 Din ke liye hai. Roz Rs 167 milenge. 30 Din ke baad Plan Auto Expire ho jayega.</div><button class="buy" id="btn-Gold Plan" onclick="goPayment('Gold Plan',5000)">Buy Now</button></div>
+<div class="plan"><h3>💎 Diamond Plan</h3><h1>Rs 10000</h1><p>Daily Earning: Rs 333</p><p>Valid: 30 Days</p><p>Total Profit: Rs 10000</p><div class="note">📝 <b>Note:</b> Ye Plan 30 Din ke liye hai. Roz Rs 333 milenge. 30 Din ke baad Plan Auto Expire ho jayega.</div><button class="buy" id="btn-Diamond Plan" onclick="goPayment('Diamond Plan',10000)">Buy Now</button></div>
 <div class="bottom">
 <div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
 <div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
@@ -56,6 +60,30 @@ let db = firebase.database();
 let balance = Number(localStorage.getItem('balance') || 0);
 document.getElementById('bal').innerText='Rs '+balance+'.00';
 function goPayment(name, price){
+  if(price === 0){
+    let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
+    let myPhone = localStorage.getItem('userPhone') || '';
+    let myName = (localStorage.getItem('userName') || '').toLowerCase();
+    db.ref('users').once('value').then((snap)=>{
+      let users = snap.val() || {};
+      let foundKey = null;
+      Object.entries(users).forEach(([key,u])=>{
+        let matchEmail = myEmail && u.email && u.email.toLowerCase() === myEmail;
+        let matchPhone = myPhone && u.phone && u.phone === myPhone;
+        let matchName = myName && u.name && u.name.toLowerCase() === myName;
+        if(matchEmail || matchPhone || matchName){ foundKey = key; }
+      });
+      if(foundKey){
+        db.ref('users/'+foundKey).update({plan: 'Free Plan - Active', activatedAt: new Date().toLocaleString()});
+        alert('Free Plan Activated! ✅ Ab Tasks Unlock ho gaye!');
+        location.reload();
+      } else {
+        alert('Pehle Signup karo!');
+        location.href='signup.html';
+      }
+    });
+    return;
+  }
   location.href = 'payment.html?plan=' + encodeURIComponent(name) + '&price=' + price;
 }
 function setActivated(planName){
@@ -67,7 +95,6 @@ function setActivated(planName){
     btn.onclick = null;
   }
 }
-// USER KA ACTIVE PLAN CHECK KARO - LIVE
 let myEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
 let myPhone = localStorage.getItem('userPhone') || '';
 let myName = (localStorage.getItem('userName') || '').toLowerCase();
@@ -79,16 +106,17 @@ if(myEmail || myPhone){
       let matchPhone = myPhone && u.phone && u.phone === myPhone;
       let matchName = myName && u.name && u.name.toLowerCase() === myName;
       if(matchEmail || matchPhone || matchName){
-        // BALANCE BHI UPDATE KAR DO
         if(u.balance !== undefined){
           document.getElementById('bal').innerText='Rs '+u.balance+'.00';
           localStorage.setItem('balance', u.balance);
         }
-        // AGAR PLAN ACTIVE HAI TO BUTTON BADAL DO
         if(u.plan && u.plan.includes('Active')){
+          if(u.plan.includes('Free Plan')) setActivated('Free Plan');
           if(u.plan.includes('Basic Plan')) setActivated('Basic Plan');
           if(u.plan.includes('Pro Plan')) setActivated('Pro Plan');
           if(u.plan.includes('Premium Plan')) setActivated('Premium Plan');
+          if(u.plan.includes('Gold Plan')) setActivated('Gold Plan');
+          if(u.plan.includes('Diamond Plan')) setActivated('Diamond Plan');
         }
       }
     });
