@@ -5,29 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login - Earn PK</title>
 <style>
+*{box-sizing:border-box}
 body{margin:0;background:#0a2a1a;color:#fff;font-family:Arial;padding:25px}
-h1{font-size:38px;margin:20px 0 5px} p{color:#94a3b8;margin:0 0 25px}
+.logo{text-align:center;margin-top:10px}
+.logo .crown{font-size:28px}
+.logo h1{font-size:42px;margin:0} .logo h1 span{color:#22c55e}
+.logo p{color:#94a3b8;font-size:14px;margin:5px 0 0}
+h2{font-size:38px;margin:35px 0 5px}
+.sub{color:#94a3b8;margin:0 0 25px}
 label{display:block;margin:20px 0 8px;font-weight:bold;font-size:18px}
-input{width:100%;padding:16px;border-radius:14px;border:1px solid #2d5a3d;background:#0f3a26;color:#fff;font-size:16px;box-sizing:border-box;outline:none}
+input{width:100%;padding:16px;border-radius:14px;border:1px solid #2d5a3d;background:#0f3a26;color:#fff;font-size:16px;outline:none}
+input::placeholder{color:#64748b}
 .row{display:flex;justify-content:space-between;align-items:center;margin:18px 0}
 .row a{color:#facc15;text-decoration:none;font-weight:bold}
-.btn{width:100%;background:#facc15;color:#000;border:none;padding:16px;border-radius:14px;font-size:20px;font-weight:bold;cursor:pointer}
-.or{display:flex;align-items:center;gap:10px;color:#64748b;margin:22px 0} .or:before,.or:after{content:"";flex:1;height:1px;background:#2d5a3d}
-.social{display:flex;gap:10px} .social button{flex:1;background:#0f3a26;color:#fff;border:1px solid #2d5a3d;padding:14px;border-radius:14px;font-size:16px;font-weight:bold;cursor:pointer}
+.btn{width:100%;background:#facc15;color:#000;border:none;padding:16px;border-radius:14px;font-size:20px;font-weight:bold;cursor:pointer;margin-top:10px}
 .signup{text-align:center;margin-top:22px;color:#cbd5e1} .signup a{color:#facc15;font-weight:bold;text-decoration:none}
 </style>
 </head>
 <body>
-<h1>Welcome Back</h1>
-<p>Log in to continue earning</p>
+<div class="logo">
+<div class="crown">👑</div>
+<h1>Earn<span>PK</span></h1>
+<p>Pakistan's No.1 Earning App</p>
+</div>
+
+<h2>Welcome Back</h2>
+<p class="sub">Log in to continue earning</p>
+
 <label>Email</label>
 <input type="email" placeholder="✉️  you@gmail.com">
+
 <label>Password</label>
 <input type="password" placeholder="🔒  ........">
-<div class="row"><label style="margin:0"><input type="checkbox" checked style="width:auto"> Remember me</label><a href="#">Forgot password?</a></div>
+
+<div class="row">
+<label style="margin:0"><input type="checkbox" checked style="width:auto"> Remember me</label>
+<a href="#">Forgot password?</a>
+</div>
+
 <button class="btn" onclick="window.location.href='dashboard.html'">Login →</button>
-<div class="or">Or continue with</div>
-<div class="social"><button>G Google</button><button>🍎 Apple</button><button>f Facebook</button></div>
+
 <div class="signup">Don't have an account? <a href="signup.html">Sign Up</a></div>
 </body>
 </html>
