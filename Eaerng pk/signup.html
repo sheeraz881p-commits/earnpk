@@ -83,7 +83,6 @@ function doSignup(){
   if(!document.getElementById('agree').checked){ showErr('Please Agree to Terms!'); return; }
   document.getElementById('signupBtn').innerText='Checking... ⏳';
   document.getElementById('signupBtn').disabled=true;
-  // CHECK KARO - IS EMAIL SE PEHLE ACCOUNT TO NAHI BANA?
   db.ref('users').orderByChild('email').equalTo(email).once('value').then((snap)=>{
     if(snap.exists()){
       showErr('❌ Is Email se Pehle se Account Bana Hua Hai! Login Karo.');
@@ -91,18 +90,16 @@ function doSignup(){
       document.getElementById('signupBtn').disabled=false;
       return;
     }
-    // EMAIL CODE / VERIFICATION BHEJO - FIREBASE AUTH SE
     auth.createUserWithEmailAndPassword(email, pass).then((userCred)=>{
       let user = userCred.user;
       return user.sendEmailVerification().then(()=>{
-        localStorage.setItem('userName', name);
-        localStorage.setItem('userEmail', email);
-        localStorage.setItem('userPhone', phone);
-        localStorage.setItem('isLoggedIn', 'yes');
         return db.ref('users').push({name:name, email:email, phone:phone, balance:0, plan:'No Plan', emailVerified:false, date:new Date().toLocaleString()});
       }).then(()=>{
-        showOk('✅ Verification Code / Link tumhare Email par bhej diya hai! Email kholo aur Verify karo, phir Login karo!');
-        document.getElementById('signupBtn').innerText='Code Bhej Diya ✅';
+        localStorage.removeItem('isLoggedIn');
+        return auth.signOut();
+      }).then(()=>{
+        showOk('✅ Verification Link tumhare Email par bhej diya hai! Email kholo aur Verify karo, phir Login karo!');
+        document.getElementById('signupBtn').innerText='Link Bhej Diya ✅';
         setTimeout(()=>{ window.location.href='login.html'; }, 3000);
       });
     }).catch((e)=>{
