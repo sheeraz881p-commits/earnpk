@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Panel - EarnPK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Withdraw - EarnPK</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
@@ -11,65 +11,42 @@
 body{background:#051040;color:#fff;padding-bottom:90px}
 .top{position:sticky;top:0;background:#051040;padding:15px;display:flex;justify-content:space-between;align-items:center}
 .top b{font-size:24px;color:#facc15}.top b span{color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px}
-.grid div{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;text-align:center}
-.grid b{color:#facc15;font-size:24px;display:block}
-.tabs{display:flex;gap:8px;margin:15px;overflow-x:auto}
-.tabs button{background:#132a7a;color:#fff;border:1px solid #facc15;padding:10px 20px;border-radius:20px;cursor:pointer;white-space:nowrap}
-.tabs button.active{background:#facc15;color:#000;font-weight:900}
-.list{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;margin:15px}
-.item{border:1px solid #1e3a8a;border-radius:10px;padding:12px;margin-bottom:10px}
-.item p{color:#cbd5e1;font-size:13px;margin:3px 0}
-.statusSelect{width:100%;padding:10px;border-radius:10px;border:1px solid #facc15;background:#051040;color:#fff;font-weight:900;cursor:pointer;margin-top:8px}
-.btnRow{display:flex;gap:8px;margin-top:10px}
-.approveBtn{flex:1;background:#22c55e;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px}
-.rejectBtn{flex:1;background:#ef4444;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px}
-.addBal{background:#facc15;color:#000;border:none;padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;width:100%;margin-top:8px}
-.addInput{width:100%;padding:10px;border-radius:10px;border:1px solid #facc15;margin-top:8px;background:#fff;color:#000}
-.loginBox{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;margin:30px 15px;text-align:center}
-.loginBox input{width:100%;padding:12px;border-radius:10px;border:none;margin:8px 0}
-.loginBox button{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;cursor:pointer}
-.bottom{position:fixed;bottom:0;left:0;right:0;height:70px;background:#0a1a5e;border-top:1px solid #facc15;display:flex;justify-content:space-around;align-items:center;z-index:100}
-.bottom div{text-align:center;font-size:14px;cursor:pointer}.bottom span{font-size:28px;display:block}
-.msg{max-width:80%;padding:10px 12px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.4;word-wrap:break-word}
-.msg.user{background:#fff;color:#000;margin-right:auto;border-bottom-left-radius:4px}
-.msg.admin{background:#facc15;color:#000;margin-left:auto;border-bottom-right-radius:4px}
-.msg small{display:block;font-size:10px;opacity:.6;margin-top:4px}
-.msg img{max-width:100%;border-radius:10px;display:block;cursor:pointer}
-.delBtn{float:right;background:none;border:none;font-size:13px;cursor:pointer;padding:0 0 0 8px}
-#delMenu{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;align-items:center;justify-content:center}
-#delMenu div{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;width:85%;max-width:320px;text-align:center}
-#delMenu button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:900;cursor:pointer;margin-top:10px;font-size:15px}
-.chatBox{max-height:350px;overflow-y:auto;padding:5px}
-.replyRow{display:flex;gap:8px;margin-top:10px}
-.replyRow input{flex:1;padding:12px;border-radius:20px;border:none;min-width:0}
-.replyRow button{background:#facc15;border:none;padding:12px 18px;border-radius:20px;font-weight:900;cursor:pointer}
+.top .bal{background:#facc15;color:#000;padding:8px 15px;border-radius:20px;font-weight:900}
+.card{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:18px;margin:15px;text-align:center}
+.card h1{color:#facc15;font-size:38px}
+.form{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:18px;margin:15px}
+.form label{font-size:14px;color:#cbd5e1}
+.form input,.form select{width:100%;padding:14px;border-radius:10px;border:2px solid #facc15;margin:6px 0 12px 0;font-size:16px;background:#fff;color:#000}
+.btn{background:#facc15;border:none;padding:14px;width:100%;border-radius:20px;font-weight:900;font-size:16px;cursor:pointer;color:#000}
+.bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
+.bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important}
+.bottom div.active{color:#facc15 !important}
+.bottom span{font-size:28px !important;display:block !important}
 </style>
 </head>
 <body>
-<div class="top"><b>Admin<span> Panel</span></b><div style="background:#ef4444;padding:8px 15px;border-radius:20px;font-weight:900">ADMIN</div></div>
-<div id="loginDiv"><div class="loginBox"><h2 style="color:#facc15">🔒 Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password" onkeypress="if(event.key=='Enter')adminLogin()"><button onclick="adminLogin()">Login</button></div></div>
-<div id="adminDiv" style="display:none">
-<div class="grid"><div><p>Total Users</p><b id="totalUsers">0</b></div><div><p>Pending Payments</p><b id="pendingPay">0</b></div><div><p>Pending Withdraw</p><b id="pendingWith">0</b></div><div><p>Total Earning</p><b id="totalEarn">Rs 0</b></div></div>
-<div class="tabs"><button class="active" onclick="showTab('payments',this)">Payments</button><button onclick="showTab('withdraw',this)">Withdrawals</button><button onclick="showTab('users',this)">Users</button><button onclick="showTab('support',this)">💬 Support</button></div>
-<div class="list" id="paymentsList"><h3 style="color:#facc15">Plan Payments - LIVE</h3><div id="payItems"><p>No payments yet.</p></div></div>
-<div class="list" id="withdrawList" style="display:none"><h3 style="color:#facc15">Withdraw Requests - LIVE</h3><div id="withItems"><p>No withdraw yet.</p></div></div>
-<div class="list" id="usersList" style="display:none"><h3 style="color:#facc15">Users - LIVE</h3><div id="userItems"></div></div>
-<div class="list" id="supportList" style="display:none"><h3 style="color:#facc15">💬 Support Team - LIVE</h3><div id="supportItems"><p>No messages yet.</p></div>
-<div id="chatView" style="display:none;margin-top:15px;border-top:1px solid #facc15;padding-top:15px">
-<button class="addBal" style="width:auto;margin:0 0 10px" onclick="closeChat()">← Back</button>
-<b id="chatUserName"></b>
-<div class="chatBox" id="chatBox"></div>
-<div class="replyRow"><input id="replyInput" placeholder="Reply likho..." onkeypress="if(event.key=='Enter')sendReply()"><button onclick="sendReply()">Send ➤</button></div>
-</div></div>
+<div class="top"><b>💰 Earn<span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
+<div class="card"><p>Available Balance</p><h1 id="total">Rs 0.00</h1><p>Minimum Withdraw: Rs 500</p><p style="color:#cbd5e1;font-size:13px;margin-top:8px">⚠️ Note: Admin 24 hours me approve karega. Wrong number likha to payment nahi milegi.</p></div>
+<div class="form">
+<h3 style="text-align:center;color:#facc15;margin-bottom:12px">Withdraw Request 💸</h3>
+<label>Payment Method:</label>
+<select id="method"><option value="">Select Payment Method</option><option>Easypaisa</option><option>JazzCash</option></select>
+<label>Account Holder Name:</label>
+<input type="text" id="accName" placeholder="Enter your name - account holder name">
+<label>Account Number:</label>
+<input type="text" id="accNum" placeholder="03XX-XXXXXXX">
+<label>Amount (Rs.):</label>
+<input type="number" id="amount" placeholder="e.g. 500">
+<div style="display:flex;gap:8px;margin:8px 0"><button onclick="setAmt(500)" style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 500</button><button onclick="setAmt(1000)" style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 1000</button><button onclick="setAmt(2000)" style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 2000</button><button onclick="setAmt(myBalance)" style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">All Balance</button></div>
+<button class="btn" onclick="sendWithdraw()">Withdraw Now ✅</button>
 </div>
-<div id="delMenu"><div>
-<b>🗑 Delete Message?</b>
-<button style="background:#facc15;color:#000" onclick="deleteForMe()">Delete for me</button>
-<button style="background:#ef4444;color:#fff" onclick="deleteForEveryone()">Delete for everyone</button>
-<button style="background:#fff;color:#000" onclick="closeDelMenu()">Cancel</button>
-</div></div>
-<div class="bottom"><div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div><div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div><div onclick="location.href='plans.html'"><span>💎</span>Plans</div><div onclick="location.href='referrals.html'"><span>👥</span>Refer</div><div onclick="location.href='settings.html'"><span>⚙️</span>Settings</div></div>
+<div class="bottom">
+<div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
+<div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
+<div onclick="location.href='plans.html'"><span>💎</span>Plans</div>
+<div onclick="location.href='referrals.html'"><span>👥</span>Refer</div>
+<div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
+</div>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
@@ -82,187 +59,47 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 let db = firebase.database();
-let paymentsData = {};
-let withdrawsData = {};
-let currentChatKey = null;
-let delMsgKey = null;
-localStorage.removeItem('isAdmin');
-function adminLogin(){
-  let p=document.getElementById('adminPass').value;
-  if(p==='admin123'){ document.getElementById('loginDiv').style.display='none'; document.getElementById('adminDiv').style.display='block'; loadData(); }
-  else alert('Wrong Password!');
+let userEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
+if(!userEmail || localStorage.getItem('isLoggedIn') !== 'yes'){ location.href='login.html'; }
+let myBalance = 0;
+let myUserKey = '';
+function showBalance(){
+  document.getElementById('bal').innerText='Rs '+myBalance+'.00';
+  document.getElementById('total').innerText='Rs '+myBalance+'.00';
 }
-function showTab(type,btn){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('paymentsList').style.display=type=='payments'?'block':'none'; document.getElementById('withdrawList').style.display=type=='withdraw'?'block':'none'; document.getElementById('usersList').style.display=type=='users'?'block':'none'; document.getElementById('supportList').style.display=type=='support'?'block':'none'; }
-function loadData(){
-  db.ref('supportPresence/admin').set({online:true,lastSeen:Date.now()});
-  db.ref('supportPresence/admin').onDisconnect().set({online:false,lastSeen:Date.now()});
-  setInterval(()=>{ db.ref('supportPresence/admin').update({online:true,lastSeen:Date.now()}); },10000);
-  db.ref('payments').on('value',(snap)=>{
-    paymentsData = snap.val() || {};
-    let arr = Object.entries(paymentsData);
-    document.getElementById('pendingPay').innerText = arr.filter(([k,v])=>v.status=='Pending').length;
-    let div=document.getElementById('payItems');
-    if(arr.length==0){ div.innerHTML='<p>No payments yet.</p>'; return; }
-    div.innerHTML='';
-    arr.reverse();
-    arr.sort((a,b)=>((b[1].status=='Pending')?1:0)-((a[1].status=='Pending')?1:0));
-    arr.forEach(([key,p])=>{
-      div.innerHTML += '<div class="item"><b>'+p.plan+' - Rs '+p.price+'</b>'+(p.status=='Pending'?' <span style="background:#ef4444;padding:2px 8px;border-radius:10px;font-size:11px">NEW</span>':'')+'<p>Name: '+p.name+' | Number: '+p.easy+'</p><p>TRX: '+p.trx+' | '+p.date+'</p><p>Status: <b style="color:#facc15">'+p.status+'</b></p><div class="btnRow"><button class="approveBtn" onclick="changePayStatus(\''+key+'\',\'Approved\')">✅ Approve</button><button class="rejectBtn" onclick="changePayStatus(\''+key+'\',\'Rejected\')">❌ Reject</button></div></div>';
-    });
-  });
-  db.ref('withdraws').on('value',(snap)=>{
-    withdrawsData = snap.val() || {};
-    let arr = Object.entries(withdrawsData);
-    document.getElementById('pendingWith').innerText = arr.filter(([k,v])=>v.status=='Pending').length;
-    let div=document.getElementById('withItems');
-    if(arr.length==0){ div.innerHTML='<p>No withdraw yet.</p>'; return; }
-    div.innerHTML='';
-    arr.reverse().forEach(([key,w])=>{
-      div.innerHTML += '<div class="item"><b>'+w.method+' - Rs '+w.amount+'</b><p>Name: '+w.name+' | Number: '+w.num+'</p><p>'+w.date+'</p><p>Status: <b style="color:#facc15">'+w.status+'</b></p><select class="statusSelect" onchange="changeWithStatus(\''+key+'\',this.value)"><option value="Pending" '+(w.status=='Pending'?'selected':'')+'>Pending</option><option value="Approved" '+(w.status=='Approved'?'selected':'')+'>Approved</option><option value="Rejected" '+(w.status=='Rejected'?'selected':'')+'>Rejected</option></select></div>';
-    });
-  });
-  db.ref('users').on('value',(snap)=>{
-    let users = snap.val() || {};
-    let arr = Object.entries(users);
-    document.getElementById('totalUsers').innerText = arr.length;
-    let div=document.getElementById('userItems');
-    if(arr.length==0){ div.innerHTML='<p>No users yet.</p>'; return; }
-    div.innerHTML='';
-    arr.reverse().forEach(([key,u])=>{
-      let planText = u.plan || 'No Plan';
-      if(u.pendingStatus === 'Pending' && u.pendingPlan){ planText += ' | Pending: ' + u.pendingPlan; }
-      div.innerHTML += '<div class="item"><b>'+(u.name||'User')+'</b><p>Email: '+(u.email||'')+'</p><p>Balance: Rs '+(u.balance||0)+' | Plan: '+planText+'</p><input type="number" id="bal_'+key+'" class="addInput" placeholder="Amount to Add"><button class="addBal" onclick="addBalance(\''+key+'\','+(u.balance||0)+')">+ Add Balance</button></div>';
-    });
-  });
-  db.ref('supportChats').on('value',(snap)=>{
-    let chats = snap.val() || {};
-    let arr = Object.entries(chats);
-    let div=document.getElementById('supportItems');
-    if(arr.length==0){ div.innerHTML='<p>No messages yet.</p>'; return; }
-    div.innerHTML='';
-    arr.sort((a,b)=>((b[1].info||{}).lastTime||0)-((a[1].info||{}).lastTime||0));
-    arr.forEach(([key,c])=>{
-      let info=c.info||{};
-      div.innerHTML += '<div class="item" onclick="openChat(\''+key+'\')" style="cursor:pointer"><b>'+(info.name||'User')+'</b>'+(info.unreadAdmin?' <span style="background:#ef4444;padding:2px 8px;border-radius:10px;font-size:11px">NEW</span>':'')+'<p>'+(info.email||'')+'</p><p>'+(info.lastMsg||'')+'</p></div>';
-    });
-  });
+db.ref('users').orderByChild('email').equalTo(userEmail).once('value').then((snap)=>{
+  if(!snap.exists()){ return; }
+  snap.forEach((child)=>{ myUserKey=child.key; myBalance=Number(child.val().balance || 0); });
+  showBalance();
+});
+function setAmt(a){ document.getElementById('amount').value=a; }
+function sendWithdraw(){
+  let method=document.getElementById('method').value;
+  let name=document.getElementById('accName').value.trim();
+  let num=document.getElementById('accNum').value.trim();
+  let amount=Number(document.getElementById('amount').value);
+  if(!method){ alert('Payment Method select karo!'); return; }
+  if(!name){ alert('Account Holder Name likho!'); return; }
+  if(!num){ alert('Account Number likho!'); return; }
+  if(!amount || amount<500){ alert('Minimum Withdraw Rs 500 hai!'); return; }
+  if(amount>myBalance){ alert('Balance kam hai! Tumhara balance Rs '+myBalance+' hai'); return; }
+  if(!myUserKey){ alert('Thoda wait karo, phir try karo'); return; }
+  db.ref('withdraws').push({
+    method:method,
+    name:name,
+    num:num,
+    amount:amount,
+    email:userEmail,
+    userKey:myUserKey,
+    date:new Date().toLocaleString(),
+    status:'Pending'
+  }).then(()=>{
+    myBalance = myBalance - amount;
+    db.ref('users/'+myUserKey).update({balance:myBalance});
+    showBalance();
+    alert('Withdraw Request Send ho gayi! ✅');
+  }).catch(()=>{ alert('Request nahi gayi, dobara try karo!'); });
 }
-function openChat(key){
-  currentChatKey=key;
-  document.getElementById('supportItems').style.display='none';
-  document.getElementById('chatView').style.display='block';
-  db.ref('supportChats/'+key+'/info').once('value').then(s=>{
-    let info=s.val()||{};
-    document.getElementById('chatUserName').innerText=(info.name||'User')+' - '+(info.email||'');
-  });
-  db.ref('supportChats/'+key+'/info').update({unreadAdmin:false});
-  db.ref('supportChats/'+key+'/messages').off();
-  db.ref('supportChats/'+key+'/messages').on('value',(snap)=>{
-    let msgs=snap.val()||{};
-    snap.forEach(c=>{ let m=c.val(); if(m.from=='user' && !m.seen) c.ref.update({seen:true}); });
-    let box=document.getElementById('chatBox');
-    box.innerHTML='';
-    Object.entries(msgs).filter(([k,m])=>!m.deletedForAdmin).sort((a,b)=>a[1].time-b[1].time).forEach(([key,m])=>{
-      let delBtn = (m.from=='admin') ? '<button class="delBtn" onclick="openDelMenu(\''+key+'\')">🗑</button>' : '';
-      let content = m.image ? '<img src="'+m.image+'" onclick="window.open(this.src)">'+(m.text?'<div style="margin-top:5px">'+m.text+'</div>':'') : m.text;
-      box.innerHTML+='<div class="msg '+(m.from=='admin'?'admin':'user')+'">'+delBtn+content+'<small>'+new Date(m.time).toLocaleString()+'</small></div>';
-    });
-    box.scrollTop=box.scrollHeight;
-  });
-}
-function closeChat(){
-  if(currentChatKey) db.ref('supportChats/'+currentChatKey+'/messages').off();
-  currentChatKey=null;
-  document.getElementById('chatView').style.display='none';
-  document.getElementById('supportItems').style.display='block';
-}
-function openDelMenu(key){ delMsgKey=key; document.getElementById('delMenu').style.display='flex'; }
-function closeDelMenu(){ delMsgKey=null; document.getElementById('delMenu').style.display='none'; }
-function deleteForMe(){
-  if(!delMsgKey||!currentChatKey) return;
-  db.ref('supportChats/'+currentChatKey+'/messages/'+delMsgKey).update({deletedForAdmin:true});
-  closeDelMenu();
-}
-function deleteForEveryone(){
-  if(!delMsgKey||!currentChatKey) return;
-  db.ref('supportChats/'+currentChatKey+'/messages/'+delMsgKey).remove();
-  closeDelMenu();
-}
-function sendReply(){
-  let text=document.getElementById('replyInput').value.trim();
-  if(!text||!currentChatKey) return;
-  document.getElementById('replyInput').value='';
-  db.ref('supportChats/'+currentChatKey+'/messages').push({from:'admin',text:text,time:Date.now()});
-  db.ref('supportChats/'+currentChatKey+'/info').update({lastMsg:'Admin: '+text,lastTime:Date.now(),unreadUser:true});
-}
-function cleanStr(s){ return (s||'').toString().trim().toLowerCase(); }
-function findUserKey(users, p){
-  if(p.userKey && users[p.userKey]) return p.userKey;
-  if(p.uid && users[p.uid]) return p.uid;
-  if(p.userId && users[p.userId]) return p.userId;
-  let found = null;
-  Object.entries(users).forEach(([uk,u])=>{
-    if(p.email && u.email && cleanStr(p.email) === cleanStr(u.email)) found = uk;
-  });
-  if(found) return found;
-  Object.entries(users).forEach(([uk,u])=>{
-    if(p.easy && u.phone && cleanStr(p.easy) === cleanStr(u.phone)) found = uk;
-    if(p.easy && u.easy && cleanStr(p.easy) === cleanStr(u.easy)) found = uk;
-    if(p.num && u.phone && cleanStr(p.num) === cleanStr(u.phone)) found = uk;
-  });
-  if(found) return found;
-  Object.entries(users).forEach(([uk,u])=>{
-    if(p.name && u.name && cleanStr(p.name) === cleanStr(u.name)) found = uk;
-  });
-  return found;
-}
-function changePayStatus(key,val){
-  let p = paymentsData[key];
-  if(!p) return;
-  db.ref('payments/'+key).update({status:val}).then(()=>{
-    db.ref('users').once('value').then((snap)=>{
-      let users = snap.val() || {};
-      let userKey = findUserKey(users, p);
-      if(!userKey){
-        alert('Payment Status: '+val+' | User Not Found! Name: '+p.name);
-        return;
-      }
-      if(val==='Approved'){
-        db.ref('users/'+userKey).update({
-          plan: p.plan + ' - Active',
-          activatedAt: new Date().toLocaleString(),
-          pendingPlan: '',
-          pendingStatus: '',
-          pendingPrice: '',
-          pendingTrx: '',
-          pendingEasy: '',
-          pendingDate: ''
-        }).then(()=>{ alert('Payment Approved + Plan Activated! User Will See Activated!'); });
-      } else if(val==='Rejected'){
-        db.ref('users/'+userKey).update({
-          plan: 'No Plan',
-          pendingPlan: '',
-          pendingStatus: 'Rejected',
-          pendingPrice: '',
-          pendingTrx: '',
-          pendingEasy: '',
-          pendingDate: ''
-        }).then(()=>{ alert('Payment Rejected! User Will See Rejected!'); });
-      } else if(val==='Pending'){
-        db.ref('users/'+userKey).update({
-          pendingPlan: p.plan,
-          pendingStatus: 'Pending',
-          pendingPrice: p.price,
-          pendingTrx: p.trx,
-          pendingEasy: p.easy,
-          pendingDate: p.date
-        }).then(()=>{ alert('Payment Status: Pending! User Will See Pending Again!'); });
-      }
-    });
-  });
-}
-function changeWithStatus(key,val){ db.ref('withdraws/'+key).update({status:val}); alert('Withdraw Status: '+val); }
-function addBalance(key,oldBal){ let amt=Number(document.getElementById('bal_'+key).value); if(!amt){ alert('Enter Amount!'); return; } db.ref('users/'+key).update({balance:oldBal+amt}); alert('Rs '+amt+' Added!'); }
 </script>
 </body>
 </html>
