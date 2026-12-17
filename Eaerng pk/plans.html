@@ -75,7 +75,20 @@ function formatDate(d){
 function showExpiryAfterBuy(planName, activatedAt){
   let el = document.getElementById('expiry-'+planName);
   if(!el) return;
-  let start = new Date(activatedAt);
+  let start = null;
+  let s = (activatedAt || '').toString().trim();
+  let parts = s.split(',')[0].split('/');
+  if(parts.length === 3){
+    let a = Number(parts[0]), b = Number(parts[1]), y = Number(parts[2]);
+    let day, month;
+    if(a > 12){ day = a; month = b; }
+    else if(b > 12){ month = a; day = b; }
+    else { day = a; month = b; }
+    start = new Date(y, month-1, day);
+  } else {
+    start = new Date(s);
+  }
+  if(!start || isNaN(start.getTime())){ el.style.display='none'; return; }
   let exp = new Date(start.getTime() + planValidDays[planName]*24*60*60*1000);
   el.style.display = 'block';
   el.innerText = 'Your Plan Expires On: ' + formatDate(exp);
@@ -168,7 +181,6 @@ if(myEmail || myPhone){
       document.getElementById('bal').innerText='Rs '+u.balance+'.00';
       localStorage.setItem('balance', u.balance);
     }
-    // 1. ACTIVE HAI TO SIRF WO HI ACTIVATED DIKHAO
     if(u.plan && u.plan.includes('Active')){
       let pName = '';
       if(u.plan.includes('Free Plan')) pName = 'Free Plan';
@@ -184,11 +196,9 @@ if(myEmail || myPhone){
       }
       return;
     }
-    // 2. REJECTED HAI TO SAB BUY NOW DIKHAO - USER DOBARA BUY KAR SAKTA HAI
     if(u.pendingStatus === 'Rejected'){
       return;
     }
-    // 3. PENDING HAI TO SIRF PENDING WALA PENDING DIKHAO
     if(u.pendingPlan && u.pendingStatus === 'Pending'){
       setPending(u.pendingPlan);
       return;
