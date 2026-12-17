@@ -33,15 +33,19 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 .msg.admin{background:#facc15;color:#000;margin-left:auto;border-bottom-right-radius:4px}
 .msg small{display:block;font-size:10px;opacity:.6;margin-top:4px}
 .msg img{max-width:100%;border-radius:10px;display:block;cursor:pointer}
+.delBtn{float:right;background:none;border:none;font-size:13px;cursor:pointer;padding:0 0 0 8px}
+#delMenu{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;align-items:center;justify-content:center}
+#delMenu div{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;width:85%;max-width:320px;text-align:center}
+#delMenu button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:900;cursor:pointer;margin-top:10px;font-size:15px}
 .chatBox{max-height:350px;overflow-y:auto;padding:5px}
 .replyRow{display:flex;gap:8px;margin-top:10px}
-.replyRow input{flex:1;padding:12px;border-radius:20px;border:none}
+.replyRow input{flex:1;padding:12px;border-radius:20px;border:none;min-width:0}
 .replyRow button{background:#facc15;border:none;padding:12px 18px;border-radius:20px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="top"><b>Admin<span> Panel</span></b><div style="background:#ef4444;padding:8px 15px;border-radius:20px;font-weight:900">ADMIN</div></div>
-<div id="loginDiv"><div class="loginBox"><h2 style="color:#facc15">Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password"><button onclick="adminLogin()">Login</button><p style="font-size:12px;margin-top:10px;color:#cbd5e1">Password: admin123</p></div></div>
+<div id="loginDiv"><div class="loginBox"><h2 style="color:#facc15">🔒 Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password" onkeypress="if(event.key=='Enter')adminLogin()"><button onclick="adminLogin()">Login</button></div></div>
 <div id="adminDiv" style="display:none">
 <div class="grid"><div><p>Total Users</p><b id="totalUsers">0</b></div><div><p>Pending Payments</p><b id="pendingPay">0</b></div><div><p>Pending Withdraw</p><b id="pendingWith">0</b></div><div><p>Total Earning</p><b id="totalEarn">Rs 0</b></div></div>
 <div class="tabs"><button class="active" onclick="showTab('payments',this)">Payments</button><button onclick="showTab('withdraw',this)">Withdrawals</button><button onclick="showTab('users',this)">Users</button><button onclick="showTab('support',this)">💬 Support</button></div>
@@ -56,6 +60,12 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 <div class="replyRow"><input id="replyInput" placeholder="Reply likho..." onkeypress="if(event.key=='Enter')sendReply()"><button onclick="sendReply()">Send ➤</button></div>
 </div></div>
 </div>
+<div id="delMenu"><div>
+<b>🗑 Delete Message?</b>
+<button style="background:#facc15;color:#000" onclick="deleteForMe()">Delete for me</button>
+<button style="background:#ef4444;color:#fff" onclick="deleteForEveryone()">Delete for everyone</button>
+<button style="background:#fff;color:#000" onclick="closeDelMenu()">Cancel</button>
+</div></div>
 <div class="bottom"><div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div><div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div><div onclick="location.href='plans.html'"><span>💎</span>Plans</div><div onclick="location.href='referrals.html'"><span>👥</span>Refer</div><div onclick="location.href='settings.html'"><span>⚙️</span>Settings</div></div>
 <script>
 const firebaseConfig = {
@@ -72,12 +82,13 @@ let db = firebase.database();
 let paymentsData = {};
 let withdrawsData = {};
 let currentChatKey = null;
+let delMsgKey = null;
+localStorage.removeItem('isAdmin');
 function adminLogin(){
   let p=document.getElementById('adminPass').value;
-  if(p==='admin123'){ localStorage.setItem('isAdmin','yes'); document.getElementById('loginDiv').style.display='none'; document.getElementById('adminDiv').style.display='block'; loadData(); }
+  if(p==='admin123'){ document.getElementById('loginDiv').style.display='none'; document.getElementById('adminDiv').style.display='block'; loadData(); }
   else alert('Wrong Password!');
 }
-if(localStorage.getItem('isAdmin')==='yes'){ document.getElementById('loginDiv').style.display='none'; document.getElementById('adminDiv').style.display='block'; loadData(); }
 function showTab(type,btn){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('paymentsList').style.display=type=='payments'?'block':'none'; document.getElementById('withdrawList').style.display=type=='withdraw'?'block':'none'; document.getElementById('usersList').style.display=type=='users'?'block':'none'; document.getElementById('supportList').style.display=type=='support'?'block':'none'; }
 function loadData(){
   db.ref('supportPresence/admin').set({online:true,lastSeen:Date.now()});
@@ -146,9 +157,10 @@ function openChat(key){
     snap.forEach(c=>{ let m=c.val(); if(m.from=='user' && !m.seen) c.ref.update({seen:true}); });
     let box=document.getElementById('chatBox');
     box.innerHTML='';
-    Object.values(msgs).sort((a,b)=>a.time-b.time).forEach(m=>{
+    Object.entries(msgs).filter(([k,m])=>!m.deletedForAdmin).sort((a,b)=>a[1].time-b[1].time).forEach(([key,m])=>{
+      let delBtn = (m.from=='admin') ? '<button class="delBtn" onclick="openDelMenu(\''+key+'\')">🗑</button>' : '';
       let content = m.image ? '<img src="'+m.image+'" onclick="window.open(this.src)">'+(m.text?'<div style="margin-top:5px">'+m.text+'</div>':'') : m.text;
-      box.innerHTML+='<div class="msg '+(m.from=='admin'?'admin':'user')+'">'+content+'<small>'+new Date(m.time).toLocaleString()+'</small></div>';
+      box.innerHTML+='<div class="msg '+(m.from=='admin'?'admin':'user')+'">'+delBtn+content+'<small>'+new Date(m.time).toLocaleString()+'</small></div>';
     });
     box.scrollTop=box.scrollHeight;
   });
@@ -158,6 +170,18 @@ function closeChat(){
   currentChatKey=null;
   document.getElementById('chatView').style.display='none';
   document.getElementById('supportItems').style.display='block';
+}
+function openDelMenu(key){ delMsgKey=key; document.getElementById('delMenu').style.display='flex'; }
+function closeDelMenu(){ delMsgKey=null; document.getElementById('delMenu').style.display='none'; }
+function deleteForMe(){
+  if(!delMsgKey||!currentChatKey) return;
+  db.ref('supportChats/'+currentChatKey+'/messages/'+delMsgKey).update({deletedForAdmin:true});
+  closeDelMenu();
+}
+function deleteForEveryone(){
+  if(!delMsgKey||!currentChatKey) return;
+  db.ref('supportChats/'+currentChatKey+'/messages/'+delMsgKey).remove();
+  closeDelMenu();
 }
 function sendReply(){
   let text=document.getElementById('replyInput').value.trim();
