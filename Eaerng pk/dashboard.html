@@ -22,6 +22,9 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 .bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important}
 .bottom div.active{color:#facc15 !important}
 .bottom span{font-size:28px !important;display:block !important}
+.hist{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:18px;margin:15px}
+.histItem{border:1px solid #1e3a8a;border-radius:10px;padding:12px;margin-bottom:10px}
+.histItem p{color:#cbd5e1;font-size:13px;margin:3px 0}
 </style>
 </head>
 <body>
@@ -30,15 +33,19 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 <div class="form">
 <h3 style="text-align:center;color:#facc15;margin-bottom:12px">Withdraw Request 💸</h3>
 <label>Payment Method:</label>
-<select><option>Select Payment Method</option><option>Easypaisa</option><option>JazzCash</option></select>
+<select id="method"><option value="">Select Payment Method</option><option>Easypaisa</option><option>JazzCash</option></select>
 <label>Account Holder Name:</label>
-<input type="text" placeholder="Enter your name - account holder name">
+<input type="text" id="accName" placeholder="Enter your name - account holder name">
 <label>Account Number:</label>
-<input type="text" placeholder="03XX-XXXXXXX">
+<input type="text" id="accNum" placeholder="03XX-XXXXXXX">
 <label>Amount (Rs.):</label>
-<input type="number" placeholder="e.g. 500">
-<div style="display:flex;gap:8px;margin:8px 0"><button style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 500</button><button style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 1000</button><button style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 2000</button><button style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">All Balance</button></div>
-<button class="btn" onclick="alert('Withdraw Request Send ho gayi! ✅')">Withdraw Now ✅</button>
+<input type="number" id="amount" placeholder="e.g. 500">
+<div style="display:flex;gap:8px;margin:8px 0"><button onclick="setAmt(500)" style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 500</button><button onclick="setAmt(1000)" style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 1000</button><button onclick="setAmt(2000)" style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">Rs. 2000</button><button onclick="setAmt(myBalance)" style="flex:1;background:#132a7a;color:#facc15;border:1px solid #facc15;padding:8px;border-radius:10px">All Balance</button></div>
+<button class="btn" onclick="sendWithdraw()">Withdraw Now ✅</button>
+</div>
+<div class="hist">
+<h3 style="text-align:center;color:#facc15;margin-bottom:12px">Withdraw History 📜</h3>
+<div id="histItems"><p style="text-align:center;color:#cbd5e1">No withdraw yet.</p></div>
 </div>
 <div class="bottom">
 <div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div>
@@ -61,14 +68,58 @@ firebase.initializeApp(firebaseConfig);
 let db = firebase.database();
 let userEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
 if(!userEmail || localStorage.getItem('isLoggedIn') !== 'yes'){ location.href='login.html'; }
+let myBalance = 0;
+let myUserKey = '';
+function showBalance(){
+  document.getElementById('bal').innerText='Rs '+myBalance+'.00';
+  document.getElementById('total').innerText='Rs '+myBalance+'.00';
+}
 db.ref('users').orderByChild('email').equalTo(userEmail).once('value').then((snap)=>{
   if(!snap.exists()){ return; }
   let u=null;
-  snap.forEach((child)=>{ u=child.val(); });
-  let balance = Number(u.balance || 0);
-  document.getElementById('bal').innerText='Rs '+balance+'.00';
-  document.getElementById('total').innerText='Rs '+balance+'.00';
+  snap.forEach((child)=>{ u=child.val(); myUserKey=child.key; });
+  myBalance = Number(u.balance || 0);
+  showBalance();
 });
+db.ref('withdraws').orderByChild('email').equalTo(userEmail).on('value',(snap)=>{
+  let div=document.getElementById('histItems');
+  if(!snap.exists()){ div.innerHTML='<p style="text-align:center;color:#cbd5e1">No withdraw yet.</p>'; return; }
+  let arr=[];
+  snap.forEach((child)=>{ arr.push(child.val()); });
+  div.innerHTML='';
+  arr.reverse().forEach((w)=>{
+    let color = w.status=='Approved' ? '#22c55e' : (w.status=='Rejected' ? '#ef4444' : '#facc15');
+    div.innerHTML += '<div class="histItem"><b>'+w.method+' - Rs '+w.amount+'</b><p>Name: '+w.name+' | Number: '+w.num+'</p><p>'+w.date+'</p><p>Status: <b style="color:'+color+'">'+w.status+'</b></p></div>';
+  });
+});
+function setAmt(a){ document.getElementById('amount').value=a; }
+function sendWithdraw(){
+  let method=document.getElementById('method').value;
+  let name=document.getElementById('accName').value.trim();
+  let num=document.getElementById('accNum').value.trim();
+  let amount=Number(document.getElementById('amount').value);
+  if(!method){ alert('Payment Method select karo!'); return; }
+  if(!name){ alert('Account Holder Name likho!'); return; }
+  if(!num){ alert('Account Number likho!'); return; }
+  if(!amount || amount<500){ alert('Minimum Withdraw Rs 500 hai!'); return; }
+  if(amount>myBalance){ alert('Balance kam hai! Tumhara balance Rs '+myBalance+' hai'); return; }
+  if(!myUserKey){ alert('Thoda wait karo, phir try karo'); return; }
+  db.ref('withdraws').push({
+    method:method,
+    name:name,
+    num:num,
+    amount:amount,
+    email:userEmail,
+    userKey:myUserKey,
+    date:new Date().toLocaleString(),
+    status:'Pending'
+  }).then(()=>{
+    myBalance = myBalance - amount;
+    db.ref('users/'+myUserKey).update({balance:myBalance});
+    showBalance();
+    alert('Withdraw Request Send ho gayi! ✅');
+  }).catch(()=>{ alert('Request nahi gayi, dobara try karo!'); });
+}
 </script>
 </body>
 </html>
