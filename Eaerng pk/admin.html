@@ -21,6 +21,9 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 .item{border:1px solid #1e3a8a;border-radius:10px;padding:12px;margin-bottom:10px}
 .item p{color:#cbd5e1;font-size:13px;margin:3px 0}
 .statusSelect{width:100%;padding:10px;border-radius:10px;border:1px solid #facc15;background:#051040;color:#fff;font-weight:900;cursor:pointer;margin-top:8px}
+.btnRow{display:flex;gap:8px;margin-top:10px}
+.approveBtn{flex:1;background:#22c55e;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px}
+.rejectBtn{flex:1;background:#ef4444;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px}
 .addBal{background:#facc15;color:#000;border:none;padding:10px 16px;border-radius:10px;font-weight:900;cursor:pointer;width:100%;margin-top:8px}
 .addInput{width:100%;padding:10px;border-radius:10px;border:1px solid #facc15;margin-top:8px;background:#fff;color:#000}
 .loginBox{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;margin:30px 15px;text-align:center}
@@ -101,8 +104,10 @@ function loadData(){
     let div=document.getElementById('payItems');
     if(arr.length==0){ div.innerHTML='<p>No payments yet.</p>'; return; }
     div.innerHTML='';
-    arr.reverse().forEach(([key,p])=>{
-      div.innerHTML += '<div class="item"><b>'+p.plan+' - Rs '+p.price+'</b><p>Name: '+p.name+' | Number: '+p.easy+'</p><p>TRX: '+p.trx+' | '+p.date+'</p><p>Status: <b style="color:#facc15">'+p.status+'</b></p><select class="statusSelect" onchange="changePayStatus(\''+key+'\',this.value)"><option value="Pending" '+(p.status=='Pending'?'selected':'')+'>Pending</option><option value="Approved" '+(p.status=='Approved'?'selected':'')+'>Approved</option><option value="Rejected" '+(p.status=='Rejected'?'selected':'')+'>Rejected</option></select></div>';
+    arr.reverse();
+    arr.sort((a,b)=>((b[1].status=='Pending')?1:0)-((a[1].status=='Pending')?1:0));
+    arr.forEach(([key,p])=>{
+      div.innerHTML += '<div class="item"><b>'+p.plan+' - Rs '+p.price+'</b>'+(p.status=='Pending'?' <span style="background:#ef4444;padding:2px 8px;border-radius:10px;font-size:11px">NEW</span>':'')+'<p>Name: '+p.name+' | Number: '+p.easy+'</p><p>TRX: '+p.trx+' | '+p.date+'</p><p>Status: <b style="color:#facc15">'+p.status+'</b></p><div class="btnRow"><button class="approveBtn" onclick="changePayStatus(\''+key+'\',\'Approved\')">✅ Approve</button><button class="rejectBtn" onclick="changePayStatus(\''+key+'\',\'Rejected\')">❌ Reject</button></div></div>';
     });
   });
   db.ref('withdraws').on('value',(snap)=>{
