@@ -15,7 +15,7 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 .grid div{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;text-align:center}
 .grid b{color:#facc15;font-size:24px;display:block}
 .tabs{display:flex;gap:8px;margin:15px;overflow-x:auto}
-.tabs button{background:#132a7a;color:#fff;border:1px solid #facc15;padding:10px 20px;border-radius:20px;cursor:pointer}
+.tabs button{background:#132a7a;color:#fff;border:1px solid #facc15;padding:10px 20px;border-radius:20px;cursor:pointer;white-space:nowrap}
 .tabs button.active{background:#facc15;color:#000;font-weight:900}
 .list{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:15px;margin:15px}
 .item{border:1px solid #1e3a8a;border-radius:10px;padding:12px;margin-bottom:10px}
@@ -28,6 +28,14 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 .loginBox button{background:#facc15;border:none;padding:12px;width:100%;border-radius:20px;font-weight:900;cursor:pointer}
 .bottom{position:fixed;bottom:0;left:0;right:0;height:70px;background:#0a1a5e;border-top:1px solid #facc15;display:flex;justify-content:space-around;align-items:center;z-index:100}
 .bottom div{text-align:center;font-size:14px;cursor:pointer}.bottom span{font-size:28px;display:block}
+.msg{max-width:80%;padding:10px 12px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.4;word-wrap:break-word}
+.msg.user{background:#fff;color:#000;margin-right:auto;border-bottom-left-radius:4px}
+.msg.admin{background:#facc15;color:#000;margin-left:auto;border-bottom-right-radius:4px}
+.msg small{display:block;font-size:10px;opacity:.6;margin-top:4px}
+.chatBox{max-height:350px;overflow-y:auto;padding:5px}
+.replyRow{display:flex;gap:8px;margin-top:10px}
+.replyRow input{flex:1;padding:12px;border-radius:20px;border:none}
+.replyRow button{background:#facc15;border:none;padding:12px 18px;border-radius:20px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
@@ -35,10 +43,17 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 <div id="loginDiv"><div class="loginBox"><h2 style="color:#facc15">Admin Login</h2><input type="password" id="adminPass" placeholder="Enter Admin Password"><button onclick="adminLogin()">Login</button><p style="font-size:12px;margin-top:10px;color:#cbd5e1">Password: admin123</p></div></div>
 <div id="adminDiv" style="display:none">
 <div class="grid"><div><p>Total Users</p><b id="totalUsers">0</b></div><div><p>Pending Payments</p><b id="pendingPay">0</b></div><div><p>Pending Withdraw</p><b id="pendingWith">0</b></div><div><p>Total Earning</p><b id="totalEarn">Rs 0</b></div></div>
-<div class="tabs"><button class="active" onclick="showTab('payments',this)">Payments</button><button onclick="showTab('withdraw',this)">Withdrawals</button><button onclick="showTab('users',this)">Users</button></div>
+<div class="tabs"><button class="active" onclick="showTab('payments',this)">Payments</button><button onclick="showTab('withdraw',this)">Withdrawals</button><button onclick="showTab('users',this)">Users</button><button onclick="showTab('support',this)">💬 Support</button></div>
 <div class="list" id="paymentsList"><h3 style="color:#facc15">Plan Payments - LIVE</h3><div id="payItems"><p>No payments yet.</p></div></div>
 <div class="list" id="withdrawList" style="display:none"><h3 style="color:#facc15">Withdraw Requests - LIVE</h3><div id="withItems"><p>No withdraw yet.</p></div></div>
 <div class="list" id="usersList" style="display:none"><h3 style="color:#facc15">Users - LIVE</h3><div id="userItems"></div></div>
+<div class="list" id="supportList" style="display:none"><h3 style="color:#facc15">💬 Support Team - LIVE</h3><div id="supportItems"><p>No messages yet.</p></div>
+<div id="chatView" style="display:none;margin-top:15px;border-top:1px solid #facc15;padding-top:15px">
+<button class="addBal" style="width:auto;margin:0 0 10px" onclick="closeChat()">← Back</button>
+<b id="chatUserName"></b>
+<div class="chatBox" id="chatBox"></div>
+<div class="replyRow"><input id="replyInput" placeholder="Reply likho..." onkeypress="if(event.key=='Enter')sendReply()"><button onclick="sendReply()">Send ➤</button></div>
+</div></div>
 </div>
 <div class="bottom"><div onclick="location.href='dashboard.html'"><span>🏠</span>Home</div><div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div><div onclick="location.href='plans.html'"><span>💎</span>Plans</div><div onclick="location.href='referrals.html'"><span>👥</span>Refer</div><div onclick="location.href='settings.html'"><span>⚙️</span>Settings</div></div>
 <script>
@@ -55,13 +70,14 @@ firebase.initializeApp(firebaseConfig);
 let db = firebase.database();
 let paymentsData = {};
 let withdrawsData = {};
+let currentChatKey = null;
 function adminLogin(){
   let p=document.getElementById('adminPass').value;
   if(p==='admin123'){ localStorage.setItem('isAdmin','yes'); document.getElementById('loginDiv').style.display='none'; document.getElementById('adminDiv').style.display='block'; loadData(); }
   else alert('Wrong Password!');
 }
 if(localStorage.getItem('isAdmin')==='yes'){ document.getElementById('loginDiv').style.display='none'; document.getElementById('adminDiv').style.display='block'; loadData(); }
-function showTab(type,btn){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('paymentsList').style.display=type=='payments'?'block':'none'; document.getElementById('withdrawList').style.display=type=='withdraw'?'block':'none'; document.getElementById('usersList').style.display=type=='users'?'block':'none'; }
+function showTab(type,btn){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('paymentsList').style.display=type=='payments'?'block':'none'; document.getElementById('withdrawList').style.display=type=='withdraw'?'block':'none'; document.getElementById('usersList').style.display=type=='users'?'block':'none'; document.getElementById('supportList').style.display=type=='support'?'block':'none'; }
 function loadData(){
   db.ref('payments').on('value',(snap)=>{
     paymentsData = snap.val() || {};
@@ -98,6 +114,51 @@ function loadData(){
       div.innerHTML += '<div class="item"><b>'+(u.name||'User')+'</b><p>Email: '+(u.email||'')+'</p><p>Balance: Rs '+(u.balance||0)+' | Plan: '+planText+'</p><input type="number" id="bal_'+key+'" class="addInput" placeholder="Amount to Add"><button class="addBal" onclick="addBalance(\''+key+'\','+(u.balance||0)+')">+ Add Balance</button></div>';
     });
   });
+  db.ref('supportChats').on('value',(snap)=>{
+    let chats = snap.val() || {};
+    let arr = Object.entries(chats);
+    let div=document.getElementById('supportItems');
+    if(arr.length==0){ div.innerHTML='<p>No messages yet.</p>'; return; }
+    div.innerHTML='';
+    arr.sort((a,b)=>((b[1].info||{}).lastTime||0)-((a[1].info||{}).lastTime||0));
+    arr.forEach(([key,c])=>{
+      let info=c.info||{};
+      div.innerHTML += '<div class="item" onclick="openChat(\''+key+'\')" style="cursor:pointer"><b>'+(info.name||'User')+'</b>'+(info.unreadAdmin?' <span style="background:#ef4444;padding:2px 8px;border-radius:10px;font-size:11px">NEW</span>':'')+'<p>'+(info.email||'')+'</p><p>'+(info.lastMsg||'')+'</p></div>';
+    });
+  });
+}
+function openChat(key){
+  currentChatKey=key;
+  document.getElementById('supportItems').style.display='none';
+  document.getElementById('chatView').style.display='block';
+  db.ref('supportChats/'+key+'/info').once('value').then(s=>{
+    let info=s.val()||{};
+    document.getElementById('chatUserName').innerText=(info.name||'User')+' - '+(info.email||'');
+  });
+  db.ref('supportChats/'+key+'/info').update({unreadAdmin:false});
+  db.ref('supportChats/'+key+'/messages').off();
+  db.ref('supportChats/'+key+'/messages').on('value',(snap)=>{
+    let msgs=snap.val()||{};
+    let box=document.getElementById('chatBox');
+    box.innerHTML='';
+    Object.values(msgs).sort((a,b)=>a.time-b.time).forEach(m=>{
+      box.innerHTML+='<div class="msg '+(m.from=='admin'?'admin':'user')+'">'+m.text+'<small>'+new Date(m.time).toLocaleString()+'</small></div>';
+    });
+    box.scrollTop=box.scrollHeight;
+  });
+}
+function closeChat(){
+  if(currentChatKey) db.ref('supportChats/'+currentChatKey+'/messages').off();
+  currentChatKey=null;
+  document.getElementById('chatView').style.display='none';
+  document.getElementById('supportItems').style.display='block';
+}
+function sendReply(){
+  let text=document.getElementById('replyInput').value.trim();
+  if(!text||!currentChatKey) return;
+  document.getElementById('replyInput').value='';
+  db.ref('supportChats/'+currentChatKey+'/messages').push({from:'admin',text:text,time:Date.now()});
+  db.ref('supportChats/'+currentChatKey+'/info').update({lastMsg:'Admin: '+text,lastTime:Date.now(),unreadUser:true});
 }
 function cleanStr(s){ return (s||'').toString().trim().toLowerCase(); }
 function findUserKey(users, p){
