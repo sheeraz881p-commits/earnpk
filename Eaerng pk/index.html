@@ -19,6 +19,7 @@ h1{font-size:42px;margin:10px 0} h1 span{color:#22c55e}
 .btn1{display:block;background:#f97316;color:#fff;font-size:22px;font-weight:bold;padding:15px;border-radius:12px;margin:20px 0 10px;text-decoration:none;border:none;width:100%;cursor:pointer}
 .btn2{display:block;background:#000;color:#facc15;font-size:18px;font-weight:bold;padding:14px;border-radius:12px;text-decoration:none;border:1px solid #facc15}
 small{color:#777}
+#help{display:none;background:#fff7ed;border:2px solid #f97316;border-radius:12px;padding:15px;margin-top:15px;text-align:left;font-size:16px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -30,6 +31,12 @@ small{color:#777}
 <p>Fast Earning, No Browser Bar<br>VIP Earning sirf App me</p>
 <button class="btn1" id="installBtn">⬇️ Download / Install</button>
 <a class="btn2" href="app.html">Skip - Website Kholo →</a>
+<div id="help">
+<b>App download karne ke liye:</b><br>
+1. Upar Chrome ke <b>3 dots ⋮</b> dabao<br>
+2. <b>Install app</b> ya <b>Add to Home screen</b> dabao<br>
+3. Phir <b>Install</b> dabao, app download ho jayegi ✅
+</div>
 </div>
 <small>Free • 100% Safe • 10 Second me Install</small>
 <script>
@@ -37,7 +44,7 @@ let deferredPrompt;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;});
 document.getElementById('installBtn').onclick=async()=>{
 if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
-else{alert('Chrome ke 3 Dots > Add to Home screen dabao!');}
+else{document.getElementById('help').style.display='block';}
 };
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
