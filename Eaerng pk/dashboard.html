@@ -32,11 +32,15 @@ body{margin:0;background:#051040;color:#fff;font-family:Arial;height:100vh;displ
 .chatTop b{font-size:18px}.chatTop small{color:#ef4444;display:block}
 .backBtn{background:#facc15;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
 #chatBox{flex:1;overflow-y:auto;padding:15px}
-.msg{max-width:80%;padding:10px 12px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.4;word-wrap:break-word}
+.msg{max-width:80%;padding:10px 12px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.4;word-wrap:break-word;position:relative}
 .msg.user{background:#facc15;color:#000;margin-left:auto;border-bottom-right-radius:4px}
 .msg.admin{background:#fff;color:#000;margin-right:auto;border-bottom-left-radius:4px}
 .msg small{display:block;font-size:10px;opacity:.6;margin-top:4px}
 .msg img{max-width:100%;border-radius:10px;display:block;cursor:pointer}
+.delBtn{float:right;background:none;border:none;font-size:13px;cursor:pointer;padding:0 0 0 8px}
+#delMenu{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;align-items:center;justify-content:center}
+#delMenu div{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;width:85%;max-width:320px;text-align:center}
+#delMenu button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:900;cursor:pointer;margin-top:10px;font-size:15px}
 .replyRow{display:flex;gap:8px;padding:12px;background:#0a1a5e;border-top:1px solid #facc15}
 .replyRow input{flex:1;padding:12px;border-radius:20px;border:none;font-size:15px;min-width:0}
 .replyRow button{background:#facc15;border:none;padding:12px 18px;border-radius:20px;font-weight:900;cursor:pointer}
@@ -75,6 +79,12 @@ body{margin:0;background:#051040;color:#fff;font-family:Arial;height:100vh;displ
 <div id="chatBox"><p style="text-align:center;color:#cbd5e1">Assalam-o-Alaikum! Apna masla likho, Support Team reply karegi.</p></div>
 <div class="replyRow"><button class="picBtn" onclick="document.getElementById('picInput').click()">📷</button><input type="file" id="picInput" accept="image/*" style="display:none" onchange="sendPic(this)"><input id="msgInput" placeholder="Message likho..." onkeypress="if(event.key=='Enter')sendMsg()"><button onclick="sendMsg()">Send ➤</button></div>
 </div>
+<div id="delMenu"><div>
+<b>🗑 Delete Message?</b>
+<button style="background:#facc15;color:#000" onclick="deleteForMe()">Delete for me</button>
+<button style="background:#ef4444;color:#fff" onclick="deleteForEveryone()">Delete for everyone</button>
+<button style="background:#fff;color:#000" onclick="closeDelMenu()">Cancel</button>
+</div></div>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
@@ -98,6 +108,7 @@ localStorage.removeItem('myPlan');
 
 let myUserKey = localStorage.getItem('userKey') || '';
 let myName = localStorage.getItem('userName') || 'User';
+let delMsgKey = null;
 
 db.ref('users').orderByChild('email').equalTo(userEmail).once('value').then((snap)=>{
   if(!snap.exists()){ return; }
@@ -129,13 +140,14 @@ function openSupport(){
   db.ref('supportChats/'+myUserKey+'/messages').on('value',(snap)=>{
     let msgs=snap.val()||{};
     let box=document.getElementById('chatBox');
-    let arr=Object.values(msgs).sort((a,b)=>a.time-b.time);
+    let arr=Object.entries(msgs).filter(([k,m])=>!m.deletedForUser).sort((a,b)=>a[1].time-b[1].time);
     if(arr.length==0){ box.innerHTML='<p style="text-align:center;color:#cbd5e1">Assalam-o-Alaikum! Apna masla likho, Support Team reply karegi.</p>'; return; }
     box.innerHTML='';
-    arr.forEach(m=>{
+    arr.forEach(([key,m])=>{
       let seenText = (m.from=='user') ? (m.seen ? ' ✓✓ Seen' : ' ✓ Sent') : '';
+      let delBtn = (m.from=='user') ? '<button class="delBtn" onclick="openDelMenu(\''+key+'\')">🗑</button>' : '';
       let content = m.image ? '<img src="'+m.image+'" onclick="window.open(this.src)">'+(m.text?'<div style="margin-top:5px">'+m.text+'</div>':'') : m.text;
-      box.innerHTML+='<div class="msg '+(m.from=='admin'?'admin':'user')+'">'+content+'<small>'+new Date(m.time).toLocaleString()+seenText+'</small></div>';
+      box.innerHTML+='<div class="msg '+(m.from=='admin'?'admin':'user')+'">'+delBtn+content+'<small>'+new Date(m.time).toLocaleString()+seenText+'</small></div>';
     });
     box.scrollTop=box.scrollHeight;
   });
@@ -144,6 +156,18 @@ function closeSupport(){
   document.getElementById('supportChat').style.display='none';
   db.ref('supportPresence/admin').off();
   if(myUserKey) db.ref('supportChats/'+myUserKey+'/messages').off();
+}
+function openDelMenu(key){ delMsgKey=key; document.getElementById('delMenu').style.display='flex'; }
+function closeDelMenu(){ delMsgKey=null; document.getElementById('delMenu').style.display='none'; }
+function deleteForMe(){
+  if(!delMsgKey||!myUserKey) return;
+  db.ref('supportChats/'+myUserKey+'/messages/'+delMsgKey).update({deletedForUser:true});
+  closeDelMenu();
+}
+function deleteForEveryone(){
+  if(!delMsgKey||!myUserKey) return;
+  db.ref('supportChats/'+myUserKey+'/messages/'+delMsgKey).remove();
+  closeDelMenu();
 }
 function sendMsg(){
   let text=document.getElementById('msgInput').value.trim();
