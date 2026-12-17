@@ -128,7 +128,11 @@ if(!myEmail && !myPhone){
       if(matchEmail || matchPhone || matchName){
         found = true;
         myUserKey = key;
-        if(u.balance !== undefined){ balance = u.balance; localStorage.setItem('balance', balance); show(); }
+        if(u.balance !== undefined){ balance = u.balance; localStorage.setItem('balance', balance); }
+        if(u.todayDate === todayDate){ today = Number(u.today || 0); }
+        else { today = 0; }
+        localStorage.setItem('today', today);
+        show();
         if(u.plan && u.plan.includes('Active')){
           let planName = '';
           if(u.plan.includes('Free Plan')) planName = 'Free Plan';
@@ -168,7 +172,7 @@ function openTask(btn,amount,videoId){
 function claimNow(){
   if(!isPlanActive){ alert('Tasks Locked! Buy a Plan First!'); return; }
   let allBtns=Array.from(document.querySelectorAll('.card .btn')); let index=allBtns.indexOf(currentBtn); balance+=currentAmount; today+=currentAmount; doneTasks.push(index); localStorage.setItem('balance',balance); localStorage.setItem('today',today); localStorage.setItem('doneTasks',JSON.stringify(doneTasks));
-  if(myUserKey){ db.ref('users/'+myUserKey).update({balance: balance}); }
+  if(myUserKey){ db.ref('users/'+myUserKey).update({balance: balance, today: today, todayDate: todayDate}); }
   show(); closePopup(); alert('Congratulations! You Got Rs '+currentAmount+'!');
 }
 function closePopup(){ document.getElementById('popup').style.display='none'; document.getElementById('video').src=''; clearInterval(timerInt); }
