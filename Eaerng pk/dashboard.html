@@ -27,6 +27,18 @@ body{margin:0;background:#051040;color:#fff;font-family:Arial;height:100vh;displ
 .bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important;line-height:1.2 !important}
 .bottom div.active{color:#facc15 !important}
 .bottom span{font-size:28px !important;display:block !important;line-height:1 !important}
+#supportChat{display:none;position:fixed;inset:0;background:#051040;z-index:200;flex-direction:column}
+.chatTop{background:#0a1a5e;border-bottom:1px solid #facc15;padding:15px;display:flex;align-items:center;gap:12px}
+.chatTop b{font-size:18px}.chatTop small{color:#22c55e;display:block}
+.backBtn{background:#facc15;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
+#chatBox{flex:1;overflow-y:auto;padding:15px}
+.msg{max-width:80%;padding:10px 12px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.4;word-wrap:break-word}
+.msg.user{background:#facc15;color:#000;margin-left:auto;border-bottom-right-radius:4px}
+.msg.admin{background:#fff;color:#000;margin-right:auto;border-bottom-left-radius:4px}
+.msg small{display:block;font-size:10px;opacity:.6;margin-top:4px}
+.replyRow{display:flex;gap:8px;padding:12px;background:#0a1a5e;border-top:1px solid #facc15}
+.replyRow input{flex:1;padding:12px;border-radius:20px;border:none;font-size:15px}
+.replyRow button{background:#facc15;border:none;padding:12px 18px;border-radius:20px;font-weight:900;cursor:pointer}
 </style>
 </head>
 <body>
@@ -45,7 +57,7 @@ body{margin:0;background:#051040;color:#fff;font-family:Arial;height:100vh;displ
 <div onclick="location.href='profile.html'">👤 Profile <span>›</span></div>
 <div onclick="location.href='settings.html'">⚙️ Settings <span>›</span></div>
 <div onclick="location.href='referrals.html'">🎁 Invite Friends - Get Rs 500 <span>›</span></div>
-<div>💬 WhatsApp Support <span>›</span></div>
+<div onclick="openSupport()">💬 Support Team <span>›</span></div>
 <div>🚪 Logout <span>›</span></div>
 </div>
 </div>
@@ -55,6 +67,11 @@ body{margin:0;background:#051040;color:#fff;font-family:Arial;height:100vh;displ
 <div onclick="location.href='plans.html'"><span>💎</span>Plans</div>
 <div onclick="location.href='referrals.html'"><span>👥</span>Refer</div>
 <div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
+</div>
+<div id="supportChat">
+<div class="chatTop"><button class="backBtn" onclick="closeSupport()">←</button><div><b>💬 Support Team</b><small>● Online - Reply jald milega</small></div></div>
+<div id="chatBox"><p style="text-align:center;color:#cbd5e1">Assalam-o-Alaikum! Apna masla likho, Support Team reply karegi.</p></div>
+<div class="replyRow"><input id="msgInput" placeholder="Message likho..." onkeypress="if(event.key=='Enter')sendMsg()"><button onclick="sendMsg()">Send ➤</button></div>
 </div>
 <script>
 const firebaseConfig = {
@@ -77,17 +94,51 @@ localStorage.removeItem('balance');
 localStorage.removeItem('today');
 localStorage.removeItem('myPlan');
 
+let myUserKey = localStorage.getItem('userKey') || '';
+let myName = localStorage.getItem('userName') || 'User';
+
 db.ref('users').orderByChild('email').equalTo(userEmail).once('value').then((snap)=>{
   if(!snap.exists()){ return; }
   let userKey=null, u=null;
   snap.forEach((child)=>{ userKey=child.key; u=child.val(); });
   localStorage.setItem('userKey', userKey);
+  myUserKey = userKey;
+  myName = u.name || 'User';
   let balance = Number(u.balance || 0);
   let today = Number(u.today || 0);
   document.getElementById('bal').innerText='Rs '+balance+'.00';
   document.getElementById('total').innerText='Rs '+balance+'.00';
   document.getElementById('today').innerText=today;
 });
+
+function openSupport(){
+  if(!myUserKey){ alert('Thoda wait karo, phir try karo'); return; }
+  document.getElementById('supportChat').style.display='flex';
+  db.ref('supportChats/'+myUserKey+'/info').update({name:myName,email:userEmail,unreadUser:false});
+  db.ref('supportChats/'+myUserKey+'/messages').off();
+  db.ref('supportChats/'+myUserKey+'/messages').on('value',(snap)=>{
+    let msgs=snap.val()||{};
+    let box=document.getElementById('chatBox');
+    let arr=Object.values(msgs).sort((a,b)=>a.time-b.time);
+    if(arr.length==0){ box.innerHTML='<p style="text-align:center;color:#cbd5e1">Assalam-o-Alaikum! Apna masla likho, Support Team reply karegi.</p>'; return; }
+    box.innerHTML='';
+    arr.forEach(m=>{
+      box.innerHTML+='<div class="msg '+(m.from=='admin'?'admin':'user')+'">'+m.text+'<small>'+new Date(m.time).toLocaleString()+'</small></div>';
+    });
+    box.scrollTop=box.scrollHeight;
+  });
+}
+function closeSupport(){
+  document.getElementById('supportChat').style.display='none';
+  if(myUserKey) db.ref('supportChats/'+myUserKey+'/messages').off();
+}
+function sendMsg(){
+  let text=document.getElementById('msgInput').value.trim();
+  if(!text||!myUserKey) return;
+  document.getElementById('msgInput').value='';
+  db.ref('supportChats/'+myUserKey+'/messages').push({from:'user',text:text,time:Date.now()});
+  db.ref('supportChats/'+myUserKey+'/info').update({name:myName,email:userEmail,lastMsg:text,lastTime:Date.now(),unreadAdmin:true});
+}
 </script>
 </body>
 </html>
