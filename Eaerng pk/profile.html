@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Profile - EarnPK</title>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#051040;color:#fff;padding-bottom:90px}
@@ -84,27 +87,48 @@ body{background:#051040;color:#fff;padding-bottom:90px}
 </div>
 
 <script>
-// SIGNUP WALA DATA LOAD KARO
-let userName = localStorage.getItem('userName') || localStorage.getItem('fullName') || localStorage.getItem('signupName') || 'Sheeraz Ahmed';
-let userEmail = localStorage.getItem('userEmail') || localStorage.getItem('email') || localStorage.getItem('signupEmail') || 'sheeraz@email.com';
-let userPhone = localStorage.getItem('userPhone') || localStorage.getItem('phone') || localStorage.getItem('signupPhone') || '03440000000';
-let balance = Number(localStorage.getItem('balance') || 0);
-let myPlan = localStorage.getItem('myPlan') || 'No Plan';
+const firebaseConfig = {
+  apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
+  authDomain: "earnpk-58b93.firebaseapp.com",
+  databaseURL: "https://earnpk-58b93-default-rtdb.firebaseio.com",
+  projectId: "earnpk-58b93",
+  storageBucket: "earnpk-58b93.firebasestorage.app",
+  messagingSenderId: "586937710484",
+  appId: "1:586937710484:web:c8ac9255c847dc2e5a4181"
+};
+firebase.initializeApp(firebaseConfig);
+let db = firebase.database();
+let auth = firebase.auth();
 
-document.getElementById('bal').innerText = 'Balance: Rs ' + balance + '.00';
-document.getElementById('showName').innerText = userName;
-document.getElementById('showEmail').innerText = userEmail;
-document.getElementById('showPhone').innerText = userPhone;
-document.getElementById('avatarLetter').innerText = userName.charAt(0).toUpperCase();
-document.getElementById('showId').innerText = 'ID: EARNPK-' + userPhone.slice(-5);
-document.getElementById('totalEarn').innerText = 'Rs ' + balance;
-document.getElementById('myPlanShow').innerText = myPlan;
+let userEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
+if(!userEmail || localStorage.getItem('isLoggedIn') !== 'yes'){ location.href='login.html'; }
 
-// FORM ME BHI WOHI DATA BHAR DO
-document.getElementById('fullName').value = userName;
-document.getElementById('email').value = userEmail;
-document.getElementById('phone').value = userPhone;
-document.getElementById('payNum').value = localStorage.getItem('payNum') || userPhone;
+// Purana save wala balance/plan istemal nahi hoga
+localStorage.removeItem('balance');
+localStorage.removeItem('myPlan');
+
+db.ref('users').orderByChild('email').equalTo(userEmail).once('value').then((snap)=>{
+  if(!snap.exists()){ alert('Is Email ka Account nahi mila!'); return; }
+  let userKey=null, u=null;
+  snap.forEach((child)=>{ userKey=child.key; u=child.val(); });
+  localStorage.setItem('userKey', userKey);
+  localStorage.setItem('userName', u.name || '');
+  localStorage.setItem('userPhone', u.phone || '');
+  let balance = Number(u.balance || 0);
+  let myPlan = u.plan || 'No Plan';
+  document.getElementById('bal').innerText = 'Balance: Rs ' + balance + '.00';
+  document.getElementById('showName').innerText = u.name || '';
+  document.getElementById('showEmail').innerText = u.email || userEmail;
+  document.getElementById('showPhone').innerText = u.phone || '';
+  document.getElementById('avatarLetter').innerText = (u.name || 'U').charAt(0).toUpperCase();
+  document.getElementById('showId').innerText = 'ID: EARNPK-' + (u.phone || '').slice(-5);
+  document.getElementById('totalEarn').innerText = 'Rs ' + balance;
+  document.getElementById('myPlanShow').innerText = myPlan;
+  document.getElementById('fullName').value = u.name || '';
+  document.getElementById('email').value = u.email || userEmail;
+  document.getElementById('phone').value = u.phone || '';
+  document.getElementById('payNum').value = u.payNum || u.phone || '';
+});
 
 function saveProfile(){
   let n = document.getElementById('fullName').value.trim();
@@ -112,17 +136,13 @@ function saveProfile(){
   let p = document.getElementById('phone').value.trim();
   let pay = document.getElementById('payNum').value.trim();
   if(!n || !e || !p){ alert('Please fill Full Name, Email and Phone!'); return; }
+  let userKey = localStorage.getItem('userKey');
+  if(userKey){ db.ref('users/'+userKey).update({name:n, phone:p, payNum:pay}); }
   localStorage.setItem('userName', n);
-  localStorage.setItem('userEmail', e);
   localStorage.setItem('userPhone', p);
   localStorage.setItem('payNum', pay);
-  // Purani keys bhi update karo taake signup wala data bhi same rahe
-  localStorage.setItem('fullName', n);
-  localStorage.setItem('email', e);
-  localStorage.setItem('phone', p);
   document.getElementById('msg').innerText = 'Profile Updated Successfully! ✅';
   document.getElementById('showName').innerText = n;
-  document.getElementById('showEmail').innerText = e;
   document.getElementById('showPhone').innerText = p;
   document.getElementById('avatarLetter').innerText = n.charAt(0).toUpperCase();
   alert('Profile Updated! ✅');
@@ -130,12 +150,18 @@ function saveProfile(){
 
 function doLogout(){
   if(confirm('Are you sure you want to logout?')){
-    // Sirf login wala data clear karo, balance nahi
-    localStorage.removeItem('isLoggedIn');
-    localStorage.removeItem('userName');
-    localStorage.removeItem('userEmail');
-    alert('Logged Out Successfully! 👋');
-    location.href = 'login.html';
+    auth.signOut().finally(()=>{
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('userKey');
+      localStorage.removeItem('userName');
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('userPhone');
+      localStorage.removeItem('balance');
+      localStorage.removeItem('myPlan');
+      localStorage.removeItem('payNum');
+      alert('Logged Out Successfully! 👋');
+      location.href = 'login.html';
+    });
   }
 }
 </script>
