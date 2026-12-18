@@ -5,80 +5,73 @@
 <title>Poultry Farm Hub</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#111;color:#fff;padding:15px 15px 90px}
+body{margin:0;background:#0a0a0a;color:#fff;padding:18px 16px 100px}
 .top{display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:20px}.top span{color:#f5b301}
-.hero{margin-top:15px;background:linear-gradient(135deg,#f5b301,#b97e00);color:#111;border-radius:22px;padding:20px}
-.hero h1{font-size:42px;margin:5px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.box{background:#1d1d1d;border:1px solid #333;border-radius:18px;padding:18px;text-align:center;cursor:pointer}
-.box b{font-size:26px;color:#f5b301;display:block}
-.box i{font-size:30px;font-style:normal;display:block}
-.btn{width:100%;padding:16px;border:none;border-radius:16px;font-size:17px;font-weight:900;margin-top:12px;cursor:pointer}
-.gold{background:#f5b301;color:#111}
-.dark{background:#1d1d1d;color:#22c55e;border:1px solid #22c55e}
-.card{background:#1d1d1d;border:1px solid #333;border-radius:18px;padding:16px;margin-top:12px}
-.menu div{padding:14px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;cursor:pointer}
-.menu div:last-child{border-bottom:none}
-.link{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;word-break:break-all}
-.bottom{position:fixed;bottom:0;left:0;right:0;height:70px;background:#000;border-top:1px solid #f5b301;display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:13px;z-index:100}
-.bottom span{font-size:24px;display:block}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}
+.logoIcon{width:42px;height:42px;border:1px solid #f5b301;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#161616}
+.avatar{width:44px;height:44px;border-radius:50%;background:#f5b301;color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #22c55e}
+h2{margin:26px 0 16px;font-size:26px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px;min-height:210px;background:linear-gradient(120deg,#6b4e00,#f5b301 55%,#ffe29a);border:1px solid #f5b301}
+.hero img{position:absolute;right:0;top:0;height:100%;width:52%;object-fit:cover;-webkit-mask-image:linear-gradient(to left,#000 65%,transparent);mask-image:linear-gradient(to left,#000 65%,transparent)}
+.hero small{background:rgba(0,0,0,.25);padding:5px 10px;border-radius:8px}
+.hero h1{font-size:58px;margin:12px 0;position:relative;z-index:2}
+.pill{display:inline-block;background:#064e2b;color:#4ade80;border:1px solid #22c55e;padding:8px 14px;border-radius:20px;font-weight:900;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:18px}
+.tag{background:#2a2a2a;padding:5px 10px;border-radius:8px;font-size:14px}
+.box h1{font-size:52px;margin:14px 0}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
+.gold{background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111}
+.dark{background:transparent;color:#4ade80;border:1px solid #22c55e}
+.card{margin-top:16px;background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.card p{color:#a8a29e;margin:6px 0 0}
+.copy{width:52px;height:52px;border:1px solid #f5b301;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#050505;border-top:1px solid #f5b301;border-radius:24px 24px 0 0;display:flex;justify-content:space-around;padding:12px 0 16px;text-align:center;font-size:13px;color:#a8a29e}
+.bottom span{font-size:26px;display:block}
 .active{color:#f5b301}
 </style>
 </head>
 <body>
 
 <div class="top">
-  <b>Poultry <span>Farm Hub</span></b>
-  <div>🔔 👤</div>
+  <div class="logo"><div class="logoIcon">🐔</div>Poultry Farm Hub</div>
+  <div style="display:flex;gap:14px;align-items:center"><span style="font-size:24px">🔔</span><div class="avatar">👤</div></div>
 </div>
 
-<p>Welcome, <b id="userName">Ahmed</b></p>
+<h2>Welcome, Ahmed</h2>
 
 <div class="hero">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Free-Range%20Chicken.jpg?width=800" alt="Hen">
   <small>Total Eggs</small>
-  <h1 id="totalEggs">0</h1>
-  <small>Today: +<span id="todayEggs">0</span> Eggs</small>
+  <h1 id="totalEggs">1,250</h1>
+  <div class="pill">↗ +25 Today</div>
 </div>
 
 <div class="grid">
-  <div class="box"><b id="myHens">0</b>My Hens</div>
-  <div class="box"><b id="eggStock">0</b>Egg Stock</div>
-  <div class="box"><b id="totalSales">Rs 0</b>Total Sales</div>
-  <div class="box"><b id="totalTeam">0</b>Team Members</div>
-</div>
-
-<button class="btn gold">🐔 Buy Hens</button>
-<button class="btn dark">🥚 Sell Eggs</button>
-
-<div class="grid">
-  <div class="box"><i>🥚</i>Egg Collection</div>
-  <div class="box"><i>🌾</i>Feed Record</div>
-  <div class="box"><i>💰</i>Expenses</div>
-  <div class="box"><i>📊</i>Sales Record</div>
+  <div class="box">
+    🐔 <span class="tag">My Hens</span>
+    <h1 id="myHens">10</h1>
+    <button class="btn gold">Buy Hens</button>
+  </div>
+  <div class="box">
+    🎁 <span class="tag">Egg Stock</span>
+    <h1 id="eggStock">40</h1>
+    <button class="btn dark">Sell Eggs</button>
+  </div>
 </div>
 
 <div class="card">
-  <b>Your Referral Link</b>
-  <div class="link" id="refLink">https://yourapp.com/ref?id=12345</div>
-  <button class="btn gold">📋 Copy Link</button>
-  <p>Total Team: <span id="teamCount">0</span> Members</p>
-</div>
-
-<div class="card menu">
-  <div>👤 Profile <span>›</span></div>
-  <div>🐔 My Hens <span>›</span></div>
-  <div>🥚 My Eggs <span>›</span></div>
-  <div>📊 Transactions <span>›</span></div>
-  <div>⚙️ Settings <span>›</span></div>
-  <div>💬 Support Team <span>›</span></div>
-  <div>🚪 Logout <span>›</span></div>
+  <div>
+    <b style="font-size:20px">Your Referral Link</b>
+    <p>Team: <span id="teamCount">12</span> Members</p>
+  </div>
+  <div class="copy">📋</div>
 </div>
 
 <div class="bottom">
   <div class="active"><span>🏠</span>Home</div>
-  <div><span>🐔</span>Products</div>
-  <div><span>🥚</span>My Output</div>
+  <div><span>📦</span>Products</div>
+  <div><span>📈</span>Output</div>
   <div><span>👥</span>Team</div>
   <div><span>👤</span>Profile</div>
 </div>
