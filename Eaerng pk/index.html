@@ -29,7 +29,9 @@ h2{margin:18px 0 12px;font-size:26px}
 .card p{color:#a8a29e;margin:6px 0 0}
 .copy{width:52px;height:52px;border:1px solid #f5b301;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}
 .product{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:14px;display:flex;gap:14px;margin-bottom:14px;align-items:center}
-.product img{width:110px;height:110px;object-fit:cover;border-radius:16px;background:#f5b301}
+.product img{width:110px;height:110px;object-fit:contain;border-radius:16px;background:#f5b301;padding:6px}
+.whiteHen{filter:grayscale(1) brightness(2.4) contrast(.75)}
+.goldenHen{filter:sepia(.7) saturate(2.2) hue-rotate(-12deg) brightness(1.15)}
 .info{flex:1}
 .info h3{margin:0 0 6px;font-size:19px}
 .price{color:#f5b301;font-weight:900;font-size:18px}
@@ -79,11 +81,11 @@ h2{margin:18px 0 12px;font-size:26px}
   <div class="info"><h3>Brown Layer Hen</h3><div class="price">Rs 1,500 / Hen</div><div class="eggs">🥚 250 Eggs / Year</div><button class="buy">Buy</button></div>
 </div>
 <div class="product">
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/ARS-White%20Leghorn%20hen%20(cropped).jpg?width=400" alt="">
+  <img class="whiteHen" src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
   <div class="info"><h3>White Layer Hen</h3><div class="price">Rs 320 / Hen</div><div class="eggs">🥚 280 Eggs / Year</div><button class="buy">Buy</button></div>
 </div>
 <div class="product">
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brown%20Leghorn%20hen%2C%20Ohio.jpg?width=400" alt="">
+  <img class="goldenHen" src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
   <div class="info"><h3>Golden Misri Hen</h3><div class="price">Rs 1,800 / Hen</div><div class="eggs">🥚 200 Eggs / Year</div><button class="buy">Buy</button></div>
 </div>
 </div>
