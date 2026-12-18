@@ -7,6 +7,7 @@
 *{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 84px}
+input{display:none}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900}
 .logoIcon{width:42px;height:42px;border:1px solid #f5b301;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#161616}
@@ -21,48 +22,52 @@ h2{margin:18px 0 12px;font-size:26px}
 .box{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:16px}
 .tag{background:#2a2a2a;padding:5px 10px;border-radius:8px;font-size:14px}
 .box h1{font-size:46px;margin:10px 0}
-.btn{width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:8px}
+.btn{display:block;text-align:center;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:8px}
 .gold{background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111}
 .dark{background:transparent;color:#4ade80;border:1px solid #22c55e}
 .card{margin-top:14px;background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:18px;display:flex;justify-content:space-between;align-items:center}
 .card p{color:#a8a29e;margin:6px 0 0}
-.copy{width:52px;height:52px;border:1px solid #f5b301;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
+.copy{width:52px;height:52px;border:1px solid #f5b301;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}
 .product{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:14px;display:flex;gap:14px;margin-bottom:14px;align-items:center}
 .product img{width:110px;height:110px;object-fit:cover;border-radius:16px;background:#f5b301}
 .info{flex:1}
 .info h3{margin:0 0 6px;font-size:19px}
 .price{color:#f5b301;font-weight:900;font-size:18px}
 .eggs{color:#a8a29e;font-size:14px;margin-top:4px}
-.buy{background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;border:none;padding:11px 28px;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
+.buy{background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;border:none;padding:11px 28px;border-radius:12px;font-size:16px;font-weight:900;margin-top:10px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#050505;border-top:1px solid #f5b301;border-radius:24px 24px 0 0;display:flex;justify-content:space-around;padding:10px 0 14px;text-align:center;font-size:13px;color:#a8a29e;z-index:10}
-.bottom div{cursor:pointer}
+.bottom label{cursor:pointer;padding:0 10px}
 .bottom span{font-size:26px;display:block}
-.active{color:#f5b301}
 .page{display:none}
-.page.show{display:block}
+#tabHome:checked~#homePage{display:block}
+#tabProducts:checked~#productsPage{display:block}
+#tabHome:checked~.bottom label:nth-child(1){color:#f5b301}
+#tabProducts:checked~.bottom label:nth-child(2){color:#f5b301}
 </style>
 </head>
 <body>
+
+<input type="radio" name="tab" id="tabHome" checked>
+<input type="radio" name="tab" id="tabProducts">
 
 <div class="top">
   <div class="logo"><div class="logoIcon">🐔</div>Poultry Farm Hub</div>
   <div style="display:flex;gap:14px;align-items:center"><span style="font-size:24px">🔔</span><div class="avatar">👤</div></div>
 </div>
 
-<div id="homePage" class="page show">
+<div id="homePage" class="page">
 <h2>Welcome, Ahmed</h2>
 <div class="hero">
   <img src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
-  <small>Total Eggs</small>
-  <h1 id="totalEggs">1,250</h1>
+  <small>Total Eggs</small><h1>1,250</h1>
   <div class="pill">↗ +25 Today</div>
 </div>
 <div class="grid">
-  <div class="box">🐔 <span class="tag">My Hens</span><h1 id="myHens">10</h1><button class="btn gold" onclick="showPage('productsPage')">Buy Hens</button></div>
-  <div class="box">🎁 <span class="tag">Egg Stock</span><h1 id="eggStock">40</h1><button class="btn dark">Sell Eggs</button></div>
+  <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><label class="btn gold" for="tabProducts">Buy Hens</label></div>
+  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>40</h1><button class="btn dark">Sell Eggs</button></div>
 </div>
 <div class="card">
-  <div><b style="font-size:20px">Your Referral Link</b><p>Team: <span id="teamCount">12</span> Members</p></div>
+  <div><b style="font-size:20px">Your Referral Link</b><p>Team: 12 Members</p></div>
   <div class="copy">📋</div>
 </div>
 </div>
@@ -84,20 +89,12 @@ h2{margin:18px 0 12px;font-size:26px}
 </div>
 
 <div class="bottom">
-  <div class="active" onclick="showPage('homePage')"><span>🏠</span>Home</div>
-  <div onclick="showPage('productsPage')"><span>📦</span>Products</div>
-  <div><span>📈</span>Output</div>
-  <div><span>👥</span>Team</div>
-  <div><span>👤</span>Profile</div>
+  <label for="tabHome"><span>🏠</span>Home</label>
+  <label for="tabProducts"><span>📦</span>Products</label>
+  <label><span>📈</span>Output</label>
+  <label><span>👥</span>Team</label>
+  <label><span>👤</span>Profile</label>
 </div>
 
-<script>
-function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-  document.getElementById(id).classList.add('show');
-  document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active'));
-  document.querySelectorAll('.bottom div')[id=='homePage'?0:1].classList.add('active');
-}
-</script>
 </body>
 </html>
