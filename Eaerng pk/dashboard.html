@@ -1,202 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Dashboard - Earn PK</title>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poultry Farm Hub</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#051040;color:#fff;font-family:Arial;height:100vh;display:flex;flex-direction:column}
-.top{position:fixed;top:0;left:0;right:0;background:linear-gradient(180deg,#0a1a5e,#051040);padding:12px 15px;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid #1e3a8a}
-.top b{font-size:22px} .top b span{color:#facc15}
-.bal{background:#facc15;color:#000;padding:6px 14px;border-radius:20px;font-weight:900}
-.main{flex:1;overflow-y:auto;padding:70px 15px 90px}
-.card{background:linear-gradient(135deg,#132a7a,#0a1a5e);border:1px solid #facc15;border-radius:18px;padding:18px;text-align:center}
-.card h1{font-size:36px;margin:5px 0;color:#facc15}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-.box{background:#132a7a;border-radius:15px;padding:15px;text-align:center;font-weight:bold;cursor:pointer}
-.box span{font-size:28px;display:block}
-.menu{background:#0f1e5e;border-radius:15px;padding:10px;margin-top:15px}
-.menu div{padding:13px;border-bottom:1px solid #1e3a8a;display:flex;justify-content:space-between;cursor:pointer}
-/* SAB PAGE ME YEHI EK BOTTOM HOGA - 70px */
-.bottom{position:fixed !important;bottom:0 !important;left:0 !important;right:0 !important;height:70px !important;background:#0a1a5e !important;border-top:1px solid #facc15 !important;display:flex !important;justify-content:space-around !important;align-items:center !important;padding:0 !important;z-index:100 !important}
-.bottom div{color:#fff !important;text-align:center !important;font-size:14px !important;cursor:pointer !important;line-height:1.2 !important}
-.bottom div.active{color:#facc15 !important}
-.bottom span{font-size:28px !important;display:block !important;line-height:1 !important}
-#supportChat{display:none;position:fixed;inset:0;background:#051040;z-index:200;flex-direction:column}
-.chatTop{background:#0a1a5e;border-bottom:1px solid #facc15;padding:15px;display:flex;align-items:center;gap:12px}
-.chatTop b{font-size:18px}.chatTop small{color:#ef4444;display:block}
-.backBtn{background:#facc15;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;font-weight:900;cursor:pointer}
-#chatBox{flex:1;overflow-y:auto;padding:15px}
-.msg{max-width:80%;padding:10px 12px;border-radius:15px;margin:8px 0;font-size:14px;line-height:1.4;word-wrap:break-word;position:relative}
-.msg.user{background:#facc15;color:#000;margin-left:auto;border-bottom-right-radius:4px}
-.msg.admin{background:#fff;color:#000;margin-right:auto;border-bottom-left-radius:4px}
-.msg small{display:block;font-size:10px;opacity:.6;margin-top:4px}
-.msg img{max-width:100%;border-radius:10px;display:block;cursor:pointer}
-.delBtn{float:right;background:none;border:none;font-size:13px;cursor:pointer;padding:0 0 0 8px}
-#delMenu{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:300;align-items:center;justify-content:center}
-#delMenu div{background:#132a7a;border:1px solid #facc15;border-radius:15px;padding:20px;width:85%;max-width:320px;text-align:center}
-#delMenu button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:900;cursor:pointer;margin-top:10px;font-size:15px}
-.replyRow{display:flex;gap:8px;padding:12px;background:#0a1a5e;border-top:1px solid #facc15}
-.replyRow input{flex:1;padding:12px;border-radius:20px;border:none;font-size:15px;min-width:0}
-.replyRow button{background:#facc15;border:none;padding:12px 18px;border-radius:20px;font-weight:900;cursor:pointer}
-.replyRow .picBtn{padding:12px 14px;font-size:18px}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#111;color:#fff;padding:15px 15px 90px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:20px}.top span{color:#f5b301}
+.hero{margin-top:15px;background:linear-gradient(135deg,#f5b301,#b97e00);color:#111;border-radius:22px;padding:20px}
+.hero h1{font-size:42px;margin:5px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.box{background:#1d1d1d;border:1px solid #333;border-radius:18px;padding:18px;text-align:center;cursor:pointer}
+.box b{font-size:26px;color:#f5b301;display:block}
+.box i{font-size:30px;font-style:normal;display:block}
+.btn{width:100%;padding:16px;border:none;border-radius:16px;font-size:17px;font-weight:900;margin-top:12px;cursor:pointer}
+.gold{background:#f5b301;color:#111}
+.dark{background:#1d1d1d;color:#22c55e;border:1px solid #22c55e}
+.card{background:#1d1d1d;border:1px solid #333;border-radius:18px;padding:16px;margin-top:12px}
+.menu div{padding:14px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;cursor:pointer}
+.menu div:last-child{border-bottom:none}
+.link{background:#000;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;font-size:13px;word-break:break-all}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:70px;background:#000;border-top:1px solid #f5b301;display:flex;justify-content:space-around;align-items:center;text-align:center;font-size:13px;z-index:100}
+.bottom span{font-size:24px;display:block}
+.active{color:#f5b301}
 </style>
 </head>
 <body>
-<div class="top"><b>Earn <span>PK</span></b><div class="bal" id="bal">Rs 0.00</div></div>
-<div class="main">
-<div class="card"><small>Total Balance</small><h1 id="total">Rs 0.00</h1><p>Today Earning: Rs <span id="today">0</span></p></div>
+
+<div class="top">
+  <b>Poultry <span>Farm Hub</span></b>
+  <div>🔔 👤</div>
+</div>
+
+<p>Welcome, <b id="userName">Ahmed</b></p>
+
+<div class="hero">
+  <small>Total Eggs</small>
+  <h1 id="totalEggs">0</h1>
+  <small>Today: +<span id="todayEggs">0</span> Eggs</small>
+</div>
+
 <div class="grid">
-<div class="box" onclick="location.href='tasks.html'"><span>🎁</span>Daily Tasks</div>
-<div class="box" onclick="location.href='plans.html'"><span>💎</span>Buy Plans</div>
-<div class="box" onclick="location.href='surveys.html'"><span>📝</span>Surveys</div>
-<div class="box" onclick="location.href='referrals.html'"><span>👥</span>Refer & Earn</div>
-<div class="box" onclick="location.href='withdraw.html'"><span>💰</span>Withdraw</div>
-<div class="box" onclick="location.href='transactions.html'"><span>📊</span>Transactions</div>
+  <div class="box"><b id="myHens">0</b>My Hens</div>
+  <div class="box"><b id="eggStock">0</b>Egg Stock</div>
+  <div class="box"><b id="totalSales">Rs 0</b>Total Sales</div>
+  <div class="box"><b id="totalTeam">0</b>Team Members</div>
 </div>
-<div class="menu">
-<div onclick="location.href='profile.html'">👤 Profile <span>›</span></div>
-<div onclick="location.href='settings.html'">⚙️ Settings <span>›</span></div>
-<div onclick="location.href='referrals.html'">🎁 Invite Friends - Get Rs 500 <span>›</span></div>
-<div onclick="openSupport()">💬 Support Team <span>›</span></div>
-<div>🚪 Logout <span>›</span></div>
+
+<button class="btn gold">🐔 Buy Hens</button>
+<button class="btn dark">🥚 Sell Eggs</button>
+
+<div class="grid">
+  <div class="box"><i>🥚</i>Egg Collection</div>
+  <div class="box"><i>🌾</i>Feed Record</div>
+  <div class="box"><i>💰</i>Expenses</div>
+  <div class="box"><i>📊</i>Sales Record</div>
 </div>
+
+<div class="card">
+  <b>Your Referral Link</b>
+  <div class="link" id="refLink">https://yourapp.com/ref?id=12345</div>
+  <button class="btn gold">📋 Copy Link</button>
+  <p>Total Team: <span id="teamCount">0</span> Members</p>
 </div>
+
+<div class="card menu">
+  <div>👤 Profile <span>›</span></div>
+  <div>🐔 My Hens <span>›</span></div>
+  <div>🥚 My Eggs <span>›</span></div>
+  <div>📊 Transactions <span>›</span></div>
+  <div>⚙️ Settings <span>›</span></div>
+  <div>💬 Support Team <span>›</span></div>
+  <div>🚪 Logout <span>›</span></div>
+</div>
+
 <div class="bottom">
-<div class="active"><span>🏠</span>Home</div>
-<div onclick="location.href='tasks.html'"><span>🎁</span>Tasks</div>
-<div onclick="location.href='plans.html'"><span>💎</span>Plans</div>
-<div onclick="location.href='referrals.html'"><span>👥</span>Refer</div>
-<div onclick="location.href='profile.html'"><span>👤</span>Profile</div>
+  <div class="active"><span>🏠</span>Home</div>
+  <div><span>🐔</span>Products</div>
+  <div><span>🥚</span>My Output</div>
+  <div><span>👥</span>Team</div>
+  <div><span>👤</span>Profile</div>
 </div>
-<div id="supportChat">
-<div class="chatTop"><button class="backBtn" onclick="closeSupport()">←</button><div><b>💬 Support Team</b><small id="adminStatus">● Offline</small></div></div>
-<div id="chatBox"><p style="text-align:center;color:#cbd5e1">Assalam-o-Alaikum! Apna masla likho, Support Team reply karegi.</p></div>
-<div class="replyRow"><button class="picBtn" onclick="document.getElementById('picInput').click()">📷</button><input type="file" id="picInput" accept="image/*" style="display:none" onchange="sendPic(this)"><input id="msgInput" placeholder="Message likho..." onkeypress="if(event.key=='Enter')sendMsg()"><button onclick="sendMsg()">Send ➤</button></div>
-</div>
-<div id="delMenu"><div>
-<b>🗑 Delete Message?</b>
-<button style="background:#facc15;color:#000" onclick="deleteForMe()">Delete for me</button>
-<button style="background:#ef4444;color:#fff" onclick="deleteForEveryone()">Delete for everyone</button>
-<button style="background:#fff;color:#000" onclick="closeDelMenu()">Cancel</button>
-</div></div>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
-  authDomain: "earnpk-58b93.firebaseapp.com",
-  databaseURL: "https://earnpk-58b93-default-rtdb.firebaseio.com",
-  projectId: "earnpk-58b93",
-  storageBucket: "earnpk-58b93.firebasestorage.app",
-  messagingSenderId: "586937710484",
-  appId: "1:586937710484:web:c8ac9255c847dc2e5a4181"
-};
-firebase.initializeApp(firebaseConfig);
-let db = firebase.database();
 
-let userEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
-if(!userEmail || localStorage.getItem('isLoggedIn') !== 'yes'){ location.href='login.html'; }
-
-// Purana save wala balance istemal nahi hoga
-localStorage.removeItem('balance');
-localStorage.removeItem('today');
-localStorage.removeItem('myPlan');
-
-let myUserKey = localStorage.getItem('userKey') || '';
-let myName = localStorage.getItem('userName') || 'User';
-let delMsgKey = null;
-
-db.ref('users').orderByChild('email').equalTo(userEmail).once('value').then((snap)=>{
-  if(!snap.exists()){ return; }
-  let userKey=null, u=null;
-  snap.forEach((child)=>{ userKey=child.key; u=child.val(); });
-  localStorage.setItem('userKey', userKey);
-  myUserKey = userKey;
-  myName = u.name || 'User';
-  let balance = Number(u.balance || 0);
-  let today = Number(u.today || 0);
-  document.getElementById('bal').innerText='Rs '+balance+'.00';
-  document.getElementById('total').innerText='Rs '+balance+'.00';
-  document.getElementById('today').innerText=today;
-});
-
-function openSupport(){
-  if(!myUserKey){ alert('Thoda wait karo, phir try karo'); return; }
-  document.getElementById('supportChat').style.display='flex';
-  db.ref('supportPresence/admin').off();
-  db.ref('supportPresence/admin').on('value',(s)=>{
-    let p=s.val()||{};
-    let isOnline = p.online && (Date.now()-(p.lastSeen||0) < 25000);
-    let el=document.getElementById('adminStatus');
-    el.innerText = isOnline ? '● Online' : '● Offline';
-    el.style.color = isOnline ? '#22c55e' : '#ef4444';
-  });
-  db.ref('supportChats/'+myUserKey+'/info').update({name:myName,email:userEmail,unreadUser:false});
-  db.ref('supportChats/'+myUserKey+'/messages').off();
-  db.ref('supportChats/'+myUserKey+'/messages').on('value',(snap)=>{
-    let msgs=snap.val()||{};
-    let box=document.getElementById('chatBox');
-    let arr=Object.entries(msgs).filter(([k,m])=>!m.deletedForUser).sort((a,b)=>a[1].time-b[1].time);
-    if(arr.length==0){ box.innerHTML='<p style="text-align:center;color:#cbd5e1">Assalam-o-Alaikum! Apna masla likho, Support Team reply karegi.</p>'; return; }
-    box.innerHTML='';
-    arr.forEach(([key,m])=>{
-      let seenText = (m.from=='user') ? (m.seen ? ' ✓✓ Seen' : ' ✓ Sent') : '';
-      let delBtn = (m.from=='user') ? '<button class="delBtn" onclick="openDelMenu(\''+key+'\')">🗑</button>' : '';
-      let content = m.image ? '<img src="'+m.image+'" onclick="window.open(this.src)">'+(m.text?'<div style="margin-top:5px">'+m.text+'</div>':'') : m.text;
-      box.innerHTML+='<div class="msg '+(m.from=='admin'?'admin':'user')+'">'+delBtn+content+'<small>'+new Date(m.time).toLocaleString()+seenText+'</small></div>';
-    });
-    box.scrollTop=box.scrollHeight;
-  });
-}
-function closeSupport(){
-  document.getElementById('supportChat').style.display='none';
-  db.ref('supportPresence/admin').off();
-  if(myUserKey) db.ref('supportChats/'+myUserKey+'/messages').off();
-}
-function openDelMenu(key){ delMsgKey=key; document.getElementById('delMenu').style.display='flex'; }
-function closeDelMenu(){ delMsgKey=null; document.getElementById('delMenu').style.display='none'; }
-function deleteForMe(){
-  if(!delMsgKey||!myUserKey) return;
-  db.ref('supportChats/'+myUserKey+'/messages/'+delMsgKey).update({deletedForUser:true});
-  closeDelMenu();
-}
-function deleteForEveryone(){
-  if(!delMsgKey||!myUserKey) return;
-  db.ref('supportChats/'+myUserKey+'/messages/'+delMsgKey).remove();
-  closeDelMenu();
-}
-function sendMsg(){
-  let text=document.getElementById('msgInput').value.trim();
-  if(!text||!myUserKey) return;
-  document.getElementById('msgInput').value='';
-  db.ref('supportChats/'+myUserKey+'/messages').push({from:'user',text:text,time:Date.now(),seen:false});
-  db.ref('supportChats/'+myUserKey+'/info').update({name:myName,email:userEmail,lastMsg:text,lastTime:Date.now(),unreadAdmin:true});
-}
-function sendPic(input){
-  let file=input.files[0];
-  if(!file||!myUserKey) return;
-  input.value='';
-  let reader=new FileReader();
-  reader.onload=function(e){
-    let img=new Image();
-    img.onload=function(){
-      let canvas=document.createElement('canvas');
-      let scale=Math.min(1,800/img.width);
-      canvas.width=img.width*scale;
-      canvas.height=img.height*scale;
-      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-      let pic=canvas.toDataURL('image/jpeg',0.7);
-      db.ref('supportChats/'+myUserKey+'/messages').push({from:'user',text:'',image:pic,time:Date.now(),seen:false});
-      db.ref('supportChats/'+myUserKey+'/info').update({name:myName,email:userEmail,lastMsg:'📷 Photo',lastTime:Date.now(),unreadAdmin:true});
-    };
-    img.src=e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-</script>
 </body>
 </html>
