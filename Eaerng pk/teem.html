@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poultry Farm Hub - Team</title>
+<style>
+*{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 110px}
+a{color:inherit;text-decoration:none}
+.hide{display:none}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}
+.logoIcon{width:42px;height:42px;border:1px solid #f5b301;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#161616}
+.avatar{width:44px;height:44px;border-radius:50%;background:#f5b301;color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #22c55e}
+h2{margin:18px 0 14px;font-size:26px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;min-height:160px;background:linear-gradient(120deg,#6b4e00,#f5b301 55%,#ffe29a);border:1px solid #f5b301}
+.hero .people{position:absolute;right:14px;bottom:8px;font-size:92px}
+.hero small{background:rgba(0,0,0,.25);padding:5px 10px;border-radius:8px}
+.hero h1{font-size:44px;margin:10px 0;position:relative;z-index:2}
+.pill{display:inline-block;background:#064e2b;color:#4ade80;border:1px solid #22c55e;padding:8px 14px;border-radius:20px;font-weight:900;position:relative;z-index:2}
+.card{margin-top:14px;background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:18px}
+.card h3{margin:0 0 12px}
+.refLink{width:100%;padding:14px;border-radius:12px;border:1px solid #3a2f10;background:#0a0a0a;color:#f5b301;font-size:13px}
+.copyBtn{display:block;text-align:center;width:100%;padding:14px;border-radius:14px;border:1px solid #f5b301;color:#f5b301;font-size:16px;font-weight:900;margin-top:12px;cursor:pointer}
+.copied{display:none;background:#052e16;border:1px solid #22c55e;color:#4ade80;border-radius:14px;padding:12px;text-align:center;font-weight:900;margin-top:12px}
+#copyDone:checked~.copied{display:block}
+.levels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+.level{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:20px;padding:14px;text-align:center}
+.level h1{font-size:32px;margin:6px 0 2px;color:#f5b301}
+.level p{color:#a8a29e;margin:0;font-size:13px}
+.member{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #262626}
+.member:last-child{border-bottom:none}
+.mAvatar{width:48px;height:48px;border-radius:50%;background:#f5b301;color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900}
+.member b{display:block}
+.member small{color:#a8a29e}
+.member .earn{margin-left:auto;color:#4ade80;font-weight:900;text-align:right}
+.invite{display:block;text-align:center;width:100%;padding:15px;border-radius:14px;background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;font-size:17px;font-weight:900;margin-top:14px}
+.bottom{position:fixed;bottom:28px;left:10px;right:10px;background:#050505;border:1px solid #f5b301;border-radius:24px;display:flex;justify-content:space-around;padding:10px 0 12px;text-align:center;font-size:13px;color:#a8a29e;z-index:5}
+.bottom span{font-size:26px;display:block}
+.active{color:#f5b301}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo"><div class="logoIcon">🐔</div>Poultry Farm Hub</div>
+  <div style="display:flex;gap:14px;align-items:center"><span style="font-size:24px">🔔</span><div class="avatar">👤</div></div>
+</div>
+
+<h2>Team</h2>
+
+<div class="hero">
+  <div class="people">👥</div>
+  <small>Total Team</small><h1>25 Members</h1>
+  <div class="pill">💰 Team Earning Rs 3,500</div>
+</div>
+
+<div class="card">
+  <h3>🔗 Mera Referral Link</h3>
+  <input class="refLink" type="text" readonly value="https://earnpk-pk.vercel.app/Eaerng%20pk/index.html?ref=SHEERAZ123">
+  <input class="hide" type="checkbox" id="copyDone">
+  <label class="copyBtn" for="copyDone">📋 Link Copy Karo</label>
+  <div class="copied">✅ Link copy ho gaya, ab doston ko bhejo!</div>
+</div>
+
+<div class="levels">
+  <div class="level">🥇<h1>10</h1><p>Level 1<br>10% Commission</p></div>
+  <div class="level">🥈<h1>9</h1><p>Level 2<br>5% Commission</p></div>
+  <div class="level">🥉<h1>6</h1><p>Level 3<br>2% Commission</p></div>
+</div>
+
+<div class="card">
+  <h3>👥 Meri Team</h3>
+  <div class="member"><div class="mAvatar">A</div><div><b>Ahmed</b><small>🐔 5 Hens • Level 1</small></div><div class="earn">+Rs 500</div></div>
+  <div class="member"><div class="mAvatar">A</div><div><b>Ali</b><small>🐔 3 Hens • Level 1</small></div><div class="earn">+Rs 300</div></div>
+  <div class="member"><div class="mAvatar">F</div><div><b>Fatima</b><small>🐔 8 Hens • Level 1</small></div><div class="earn">+Rs 800</div></div>
+  <div class="member"><div class="mAvatar">U</div><div><b>Usman</b><small>🐔 2 Hens • Level 2</small></div><div class="earn">+Rs 100</div></div>
+</div>
+
+<a class="invite" href="https://wa.me/?text=Poultry%20Farm%20Hub%20join%20karo%20aur%20anday%20bech%20kar%20kamao!%20Mera%20link:%20https://earnpk-pk.vercel.app/Eaerng%2520pk/index.html?ref=SHEERAZ123">📲 Invite Friends on WhatsApp</a>
+
+<div class="bottom">
+  <a href="index.html"><span>🏠</span>Home</a>
+  <a href="products.html"><span>📦</span>Products</a>
+  <a href="output.html"><span>📈</span>Output</a>
+  <div class="active"><span>👥</span>Team</div>
+  <a href="profile.html"><span>👤</span>Profile</a>
+</div>
+
+</body>
+</html>
