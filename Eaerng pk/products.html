@@ -4,24 +4,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poultry Farm Hub - Products</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}
+*{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
-body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 84px}
+body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 110px;user-select:none;-webkit-user-select:none}
+a{color:inherit;text-decoration:none}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900}
 .logoIcon{width:42px;height:42px;border:1px solid #f5b301;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#161616}
 .avatar{width:44px;height:44px;border-radius:50%;background:#f5b301;color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #22c55e}
 h2{margin:18px 0 14px;font-size:26px}
 .product{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:14px;display:flex;gap:14px;margin-bottom:14px;align-items:center}
-.product img{width:110px;height:110px;object-fit:cover;border-radius:16px;background:#f5b301}
+.product img{width:110px;height:110px;object-fit:contain;border-radius:16px;background:#f5b301;padding:6px}
+.whiteHen{filter:grayscale(1) brightness(2.4) contrast(.75)}
+.goldenHen{filter:sepia(.7) saturate(2.2) hue-rotate(-12deg) brightness(1.15)}
 .info{flex:1}
 .info h3{margin:0 0 6px;font-size:19px}
 .price{color:#f5b301;font-weight:900;font-size:18px}
 .eggs{color:#a8a29e;font-size:14px;margin-top:4px}
 .buy{background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;border:none;padding:11px 28px;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#050505;border-top:1px solid #f5b301;border-radius:24px 24px 0 0;display:flex;justify-content:space-around;padding:10px 0 14px;text-align:center;font-size:13px;color:#a8a29e}
+.bottom{position:fixed;bottom:28px;left:10px;right:10px;background:#050505;border:1px solid #f5b301;border-radius:24px;display:flex;justify-content:space-around;padding:10px 0 12px;text-align:center;font-size:13px;color:#a8a29e}
 .bottom span{font-size:26px;display:block}
 .active{color:#f5b301}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;padding:20px;overflow:auto}
+.payBox{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #f5b301;border-radius:24px;padding:20px;max-width:420px;margin:30px auto}
+.payBox h3{margin:0 0 4px;font-size:22px}
+.payBox p{color:#a8a29e;margin:4px 0 14px}
+.number{background:#052e16;border:1px solid #22c55e;border-radius:16px;padding:14px;text-align:center;margin-bottom:14px}
+.number small{color:#4ade80;font-weight:900}
+.number b{display:block;font-size:28px;letter-spacing:1px;margin-top:4px}
+.amount{text-align:center;font-size:20px;margin-bottom:14px}
+.amount b{color:#f5b301}
+label{display:block;font-weight:900;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #3a2f10;background:#0a0a0a;color:#fff;font-size:16px}
+.send{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;font-size:17px;font-weight:900;margin-top:18px;cursor:pointer}
+.close{width:100%;padding:13px;border:1px solid #444;border-radius:14px;background:transparent;color:#fff;font-size:16px;font-weight:900;margin-top:10px;cursor:pointer}
+.done{display:none;background:#052e16;border:1px solid #22c55e;color:#4ade80;border-radius:14px;padding:14px;text-align:center;font-weight:900;margin-top:14px}
 </style>
 </head>
 <body>
@@ -35,41 +52,61 @@ h2{margin:18px 0 14px;font-size:26px}
 
 <div class="product">
   <img src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
-  <div class="info">
-    <h3>Brown Layer Hen</h3>
-    <div class="price">Rs 1,500 / Hen</div>
-    <div class="eggs">🥚 250 Eggs / Year</div>
-    <button class="buy">Buy</button>
-  </div>
+  <div class="info"><h3>Brown Layer Hen</h3><div class="price">Rs 1,500 / Hen</div><div class="eggs">🥚 250 Eggs / Year</div><button class="buy" onclick="openBuy('Brown Layer Hen','Rs 1,500')">Buy</button></div>
 </div>
 
 <div class="product">
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/White%20Leghorn%20hen.jpg?width=400" alt="">
-  <div class="info">
-    <h3>White Layer Hen</h3>
-    <div class="price">Rs 320 / Hen</div>
-    <div class="eggs">🥚 280 Eggs / Year</div>
-    <button class="buy">Buy</button>
-  </div>
+  <img class="whiteHen" src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
+  <div class="info"><h3>White Layer Hen</h3><div class="price">Rs 320 / Hen</div><div class="eggs">🥚 280 Eggs / Year</div><button class="buy" onclick="openBuy('White Layer Hen','Rs 320')">Buy</button></div>
 </div>
 
 <div class="product">
-  <img src="https://www.backyardchickencoops.com.au/cdn/shop/files/isa-brown-hen_fafefef5-03f1-4398-8347-04cb2a18ec52_1600x.jpg?v=1613777467" alt="">
-  <div class="info">
-    <h3>Golden Misri Hen</h3>
-    <div class="price">Rs 1,800 / Hen</div>
-    <div class="eggs">🥚 200 Eggs / Year</div>
-    <button class="buy">Buy</button>
+  <img class="goldenHen" src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
+  <div class="info"><h3>Golden Misri Hen</h3><div class="price">Rs 1,800 / Hen</div><div class="eggs">🥚 200 Eggs / Year</div><button class="buy" onclick="openBuy('Golden Misri Hen','Rs 1,800')">Buy</button></div>
+</div>
+
+<div class="overlay" id="payOverlay">
+  <div class="payBox">
+    <h3 id="henName">Buy Hen</h3>
+    <p>Neeche diye gaye Easypaisa number par payment bhejo, phir TRX ID aur proof lagao.</p>
+    <div class="number"><small>🟢 EASYPAISA NUMBER</small><b>03446183269</b></div>
+    <div class="amount">Amount: <b id="henPrice">Rs 0</b></div>
+    <label>TRX ID</label>
+    <input id="trxId" type="text" placeholder="Apni TRX ID likho">
+    <label>Payment Proof (Screenshot)</label>
+    <input id="proofFile" type="file" accept="image/*">
+    <button class="send" onclick="sendProof()">Payment Proof Bhejo</button>
+    <div class="done" id="doneMsg">✅ Proof mil gaya! Check karke hen add kar di jayegi.</div>
+    <button class="close" onclick="closeBuy()">Band Karo</button>
   </div>
 </div>
 
 <div class="bottom">
-  <div><span>🏠</span>Home</div>
+  <a href="index.html"><span>🏠</span>Home</a>
   <div class="active"><span>📦</span>Products</div>
   <div><span>📈</span>Output</div>
   <div><span>👥</span>Team</div>
   <div><span>👤</span>Profile</div>
 </div>
+
+<script>
+function openBuy(name,price){
+  document.getElementById('henName').innerText=name;
+  document.getElementById('henPrice').innerText=price;
+  document.getElementById('doneMsg').style.display='none';
+  document.getElementById('payOverlay').style.display='block';
+}
+function closeBuy(){
+  document.getElementById('payOverlay').style.display='none';
+}
+function sendProof(){
+  var trx=document.getElementById('trxId').value.trim();
+  var file=document.getElementById('proofFile').files.length;
+  if(trx==''){alert('Pehle TRX ID likho');return;}
+  if(file==0){alert('Payment proof ka screenshot lagao');return;}
+  document.getElementById('doneMsg').style.display='block';
+}
+</script>
 
 </body>
 </html>
