@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
-body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 110px}
+body{margin:0 auto;max-width:480px;background:#0a0a0a;color:#fff;padding:14px 16px 110px}
 a{color:inherit;text-decoration:none}
 .hide{display:none}
 .top{display:flex;justify-content:space-between;align-items:center}
@@ -23,7 +23,7 @@ h2{margin:18px 0 14px;font-size:26px}
 .price{color:#f5b301;font-weight:900;font-size:18px}
 .eggs{color:#a8a29e;font-size:14px;margin-top:4px}
 .buy{display:inline-block;background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;padding:11px 28px;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
-.bottom{position:fixed;bottom:28px;left:10px;right:10px;background:#050505;border:1px solid #f5b301;border-radius:24px;display:flex;justify-content:space-around;padding:10px 0 12px;text-align:center;font-size:13px;color:#a8a29e;z-index:5}
+.bottom{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;background:#050505;border:1px solid #f5b301;border-radius:24px;display:flex;justify-content:space-around;padding:10px 0 12px;text-align:center;font-size:13px;color:#a8a29e;z-index:5}
 .bottom span{font-size:26px;display:block}
 .active{color:#f5b301}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;padding:20px;overflow:auto}
@@ -129,9 +129,9 @@ input[type=text],input[type=file]{width:100%;padding:14px;border-radius:12px;bor
 <div class="bottom">
   <a href="index.html"><span>🏠</span>Home</a>
   <div class="active"><span>📦</span>Products</div>
-  <div><span>📈</span>Output</div>
-  <div><span>👥</span>Team</div>
-  <div><span>👤</span>Profile</div>
+  <a href="output.html"><span>📈</span>Output</a>
+  <a href="team.html"><span>👥</span>Team</a>
+  <a href="profile.html"><span>👤</span>Profile</a>
 </div>
 
 </body>
