@@ -307,6 +307,31 @@ if(window.matchMedia('(display-mode: standalone)').matches){
   document.getElementById('installBox').style.display='none';
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+// Admin se Approved hens check karna
+db.ref('orders').on('value', snap=>{
+  const data = snap.val() || {};
+  let myHens = 0;
+  let myOrders = 0;
+  Object.values(data).forEach(o=>{
+    if(o.user == '03446183269'){
+      myOrders++;
+      if(o.status == 'Approved'){
+        myHens += Number(o.qty || 1);
+      }
+    }
+  });
+  document.querySelectorAll('.box').forEach(box=>{
+    if(box.textContent.includes('My Hens')){
+      box.querySelector('h1').innerText = myHens;
+    }
+  });
+  document.querySelectorAll('.row').forEach(row=>{
+    if(row.textContent.includes('My Orders')){
+      row.querySelector('span').innerText = myOrders;
+    }
+  });
+});
 </script>
 
 </body>
