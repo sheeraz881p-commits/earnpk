@@ -3,13 +3,15 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Panel - Poultry Farm Hub</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial}
 body{margin:0;background:#0a0a0a;color:#fff;padding:16px}
-h2{margin:16px 0 12px}
+h2{margin:18px 0 12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .box{background:#161616;border:1px solid #3a2f10;border-radius:18px;padding:16px}
-.box h1{margin:8px 0 0;color:#f5b301;font-size:34px}
+.box h1{margin:8px 0 0;color:#f5b301;font-size:32px}
 .box p{color:#a8a29e;margin:0}
 .card{background:#161616;border:1px solid #3a2f10;border-radius:18px;padding:16px;margin-bottom:12px}
 .card p{color:#a8a29e;margin:5px 0}
@@ -27,44 +29,67 @@ input{width:100%;padding:15px;border-radius:12px;font-size:17px;margin:10px 0}
   <p style="text-align:center;color:#f5b301;font-weight:900">👑 ADMIN PANEL</p>
   <input id="pass" type="password" placeholder="Enter Admin Password">
   <button class="btn gold" onclick="login()">Login</button>
-  <p style="text-align:center;color:#888">Demo Password: 1234</p>
 </div>
 
 <div id="panel" style="display:none">
   <h2>👑 Admin Dashboard</h2>
   <div class="grid">
-    <div class="box"><p>👥 Total Users</p><h1>0</h1></div>
-    <div class="box"><p>📦 Total Orders</p><h1>0</h1></div>
-    <div class="box"><p>🐔 Hens Sold</p><h1>0</h1></div>
-    <div class="box"><p>💰 Total Earning</p><h1>Rs 0</h1></div>
+    <div class="box"><p>📦 Total Orders</p><h1 id="totalOrders">0</h1></div>
+    <div class="box"><p>⏳ Pending</p><h1 id="pending">0</h1></div>
+    <div class="box"><p>🐔 Hens Sold</p><h1 id="sold">0</h1></div>
+    <div class="box"><p>💰 Total Earning</p><h1 id="earning">Rs 0</h1></div>
   </div>
-
-  <h2>📦 New Orders</h2>
-  <div class="card">
-    <b>White Layer Hen x 1</b>
-    <p>User: 03xx-xxxxxxx</p>
-    <p>Amount: Rs 320 • Trx ID: 12345678901</p>
-    <p>Status: <span style="color:#f5b301">Pending ⏳</span></p>
-    <button class="btn green" onclick="alert('Order Approved ✅ Hen user ko add ho gayi')">✅ Approve</button>
-    <button class="btn red" onclick="alert('Order Rejected ❌')">❌ Reject</button>
-  </div>
-  <div class="card"><p style="margin:0">Abhi aur koi order nahi hai</p></div>
-
-  <h2>💸 Withdraw Requests</h2>
-  <div class="card"><p style="margin:0">Abhi koi withdraw request nahi hai</p></div>
-
-  <h2>👥 Users</h2>
-  <div class="card"><p style="margin:0">Abhi koi user nahi hai</p></div>
+  <h2>📦 Orders</h2>
+  <div id="orders"><div class="card"><p>Loading...</p></div></div>
 </div>
 
 <script>
+firebase.initializeApp({
+  apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
+  authDomain: "earnpk-58b93.firebaseapp.com",
+  databaseURL: "https://earnpk-58b93-default-rtdb.firebaseio.com",
+  projectId: "earnpk-58b93",
+  storageBucket: "earnpk-58b93.firebasestorage.app",
+  messagingSenderId: "586937710484",
+  appId: "1:586937710484:web:383f06c7ae304c485a4181"
+});
+const db = firebase.database();
+
 function login(){
   if(document.getElementById('pass').value=='1234'){
     document.getElementById('login').style.display='none';
     document.getElementById('panel').style.display='block';
-  }else{
-    alert('Wrong Password');
-  }
+    loadOrders();
+  }else alert('Wrong Password');
+}
+
+function loadOrders(){
+  db.ref('orders').on('value', snap=>{
+    const data = snap.val() || {};
+    const ids = Object.keys(data).reverse();
+    let pending=0, sold=0, earning=0, html='';
+    ids.forEach(id=>{
+      const o=data[id];
+      if(o.status=='Pending') pending++;
+      if(o.status=='Approved'){ sold++; earning+=Number(o.price||0); }
+      html += `<div class="card">
+        <b>${o.hen||'Hen'} - Rs ${o.price||0}</b>
+        <p>User: ${o.user||'-'}</p>
+        <p>Trx ID: ${o.trx||'-'}</p>
+        <p>Status: <span style="color:#f5b301">${o.status||'Pending'}</span></p>
+        <button class="btn green" onclick="setStatus('${id}','Approved')">✅ Approve</button>
+        <button class="btn red" onclick="setStatus('${id}','Rejected')">❌ Reject</button>
+      </div>`;
+    });
+    document.getElementById('totalOrders').innerText=ids.length;
+    document.getElementById('pending').innerText=pending;
+    document.getElementById('sold').innerText=sold;
+    document.getElementById('earning').innerText='Rs '+earning;
+    document.getElementById('orders').innerHTML = html || '<div class="card"><p>Abhi koi order nahi hai</p></div>';
+  });
+}
+function setStatus(id,status){
+  db.ref('orders/'+id).update({status:status});
 }
 </script>
 </body>
