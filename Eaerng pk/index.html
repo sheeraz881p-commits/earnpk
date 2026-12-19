@@ -55,12 +55,12 @@ h2{margin:18px 0 12px;font-size:26px}
   <div style="font-size:32px;font-weight:900">🐔 Poultry <span style="color:#f5b301">Farm Hub</span></div>
   <p style="color:#f5b301;font-weight:900">👑 VIP</p>
   <div style="background:#fff;color:#111;padding:25px;border-radius:15px;text-align:center;width:100%;max-width:350px">
-    <h3 style="margin:0">Poultry Farm Hub App Install Karo</h3>
-    <p style="color:#666;font-size:14px">Fast App, No Browser Bar<br>VIP Earning sirf App me</p>
+    <h3 style="margin:0">Install Poultry Farm Hub App</h3>
+    <p style="color:#666;font-size:14px">Fast App, No Browser Bar<br>VIP Earning Only in App</p>
     <button id="installBtn" style="width:100%;padding:15px;background:#f97316;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold">⬇️ Download / Install</button>
-    <button onclick="document.getElementById('installBox').style.display='none'" style="width:100%;padding:15px;background:#000;color:#facc15;border:0;border-radius:10px;margin-top:10px;font-weight:bold">Skip - Website Kholo →</button>
+    <button onclick="document.getElementById('installBox').style.display='none'" style="width:100%;padding:15px;background:#000;color:#facc15;border:0;border-radius:10px;margin-top:10px;font-weight:bold">Skip - Open Website →</button>
   </div>
-  <p style="color:#888;font-size:12px">Free • 100% Safe • 10 Second me Install</p>
+  <p style="color:#888;font-size:12px">Free • 100% Safe • Install in 10 Seconds</p>
 </div>
 
 <input type="radio" name="tab" id="tabHome" checked>
@@ -117,7 +117,7 @@ let installPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 document.getElementById('installBtn').onclick=async()=>{
   if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}
-  else{alert('Install ke liye Chrome ke ⋮ menu se "Install app" dabao')}
+  else{alert('To install, tap the Chrome ⋮ menu and select "Install app"')}
 };
 if(window.matchMedia('(display-mode: standalone)').matches){
   document.getElementById('installBox').style.display='none';
