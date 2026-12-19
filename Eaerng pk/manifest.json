@@ -1,21 +1,16 @@
 {
-  "name": "Earn PK",
-  "short_name": "EarnPK",
-  "description": "Pakistan's No.1 Earning Platform",
-  "start_url": "./index.html",
+  "name": "Poultry Farm Hub",
+  "short_name": "Poultry Farm",
+  "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
+      "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
