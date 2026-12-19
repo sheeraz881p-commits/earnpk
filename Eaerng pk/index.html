@@ -39,7 +39,6 @@ h2{margin:18px 0 12px;font-size:26px}
 .buy{background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;border:none;padding:11px 28px;border-radius:12px;font-size:16px;font-weight:900;margin-top:10px}
 .row{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:16px;padding:15px;margin-bottom:10px}
 .row p{color:#a8a29e;margin:4px 0 0;font-size:13px}
-.green{color:#4ade80;font-weight:900}
 .barRow{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
 .barRow b{width:40px}
 .bar{flex:1;height:14px;background:#2a2a2a;border-radius:8px;overflow:hidden}
@@ -83,16 +82,16 @@ h2{margin:18px 0 12px;font-size:26px}
 <h2>Welcome, Ahmed</h2>
 <div class="hero">
   <img src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
-  <small>Total Eggs</small><h1>1,250</h1>
-  <div class="pill">↗ +25 Today</div>
+  <small>Total Eggs</small><h1>0</h1>
+  <div class="pill">↗ +0 Today</div>
 </div>
 <div class="grid">
-  <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><label class="btn gold" for="tabProducts">Buy Hens</label></div>
-  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>40</h1><label class="btn dark" for="tabOutput">Sell Eggs</label></div>
+  <div class="box">🐔 <span class="tag">My Hens</span><h1>0</h1><label class="btn gold" for="tabProducts">Buy Hens</label></div>
+  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>0</h1><label class="btn dark" for="tabOutput">Sell Eggs</label></div>
 </div>
 <div class="card">
   <b style="font-size:20px">Your Referral Link</b>
-  <p id="refLink">Team: 12 Members</p>
+  <p>Team: 0 Members</p>
   <button class="btn gold" onclick="copyRef()">📋 Copy Referral Link</button>
 </div>
 </div>
@@ -117,22 +116,22 @@ h2{margin:18px 0 12px;font-size:26px}
 <h2>Output</h2>
 <div class="hero">
   <img src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
-  <small>Today's Eggs</small><h1>25</h1>
-  <div class="pill">↗ +5 More Than Yesterday</div>
+  <small>Today's Eggs</small><h1>0</h1>
+  <div class="pill">Buy hens to start earning eggs</div>
 </div>
 <div class="grid">
-  <div class="box">🥚 <span class="tag">Total Eggs</span><h1>1,250</h1><p>Total eggs so far</p></div>
-  <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><p>Each hen lays 2-3 eggs daily</p></div>
-  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>40</h1><p>Ready to sell</p></div>
-  <div class="box">💰 <span class="tag">Egg Value</span><h1>Rs 1,200</h1><p>Rs 30 per egg</p></div>
+  <div class="box">🥚 <span class="tag">Total Eggs</span><h1>0</h1><p>Total eggs so far</p></div>
+  <div class="box">🐔 <span class="tag">My Hens</span><h1>0</h1><p>No hens yet</p></div>
+  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>0</h1><p>Ready to sell</p></div>
+  <div class="box">💰 <span class="tag">Egg Value</span><h1>Rs 0</h1><p>Rs 30 per egg</p></div>
 </div>
 <div class="card">
   <h3 style="margin:0 0 14px">📈 Daily Output</h3>
-  <div class="barRow"><b>Mon</b><div class="bar"><div class="fill" style="width:72%"></div></div><span>18 🥚</span></div>
-  <div class="barRow"><b>Tue</b><div class="bar"><div class="fill" style="width:80%"></div></div><span>20 🥚</span></div>
-  <div class="barRow"><b>Wed</b><div class="bar"><div class="fill" style="width:64%"></div></div><span>16 🥚</span></div>
-  <div class="barRow"><b>Thu</b><div class="bar"><div class="fill" style="width:88%"></div></div><span>22 🥚</span></div>
-  <div class="barRow"><b>Fri</b><div class="bar"><div class="fill" style="width:100%"></div></div><span>25 🥚</span></div>
+  <div class="barRow"><b>Mon</b><div class="bar"><div class="fill" style="width:0%"></div></div><span>0 🥚</span></div>
+  <div class="barRow"><b>Tue</b><div class="bar"><div class="fill" style="width:0%"></div></div><span>0 🥚</span></div>
+  <div class="barRow"><b>Wed</b><div class="bar"><div class="fill" style="width:0%"></div></div><span>0 🥚</span></div>
+  <div class="barRow"><b>Thu</b><div class="bar"><div class="fill" style="width:0%"></div></div><span>0 🥚</span></div>
+  <div class="barRow"><b>Fri</b><div class="bar"><div class="fill" style="width:0%"></div></div><span>0 🥚</span></div>
 </div>
 <button class="btn gold" onclick="document.getElementById('sellPage').style.display='block'">🥚 Sell Eggs</button>
 </div>
@@ -140,8 +139,8 @@ h2{margin:18px 0 12px;font-size:26px}
 <div id="teamPage" class="page">
 <h2>My Team</h2>
 <div class="grid" style="margin-top:0">
-  <div class="box">👥 <span class="tag">Total Members</span><h1>12</h1><p>Active team members</p></div>
-  <div class="box">💰 <span class="tag">Team Income</span><h1>Rs 850</h1><p>Total commission earned</p></div>
+  <div class="box">👥 <span class="tag">Total Members</span><h1>0</h1><p>Active team members</p></div>
+  <div class="box">💰 <span class="tag">Team Income</span><h1>Rs 0</h1><p>Total commission earned</p></div>
 </div>
 <div class="card">
   <b style="font-size:18px">Invite Friends and Earn</b>
@@ -150,9 +149,7 @@ h2{margin:18px 0 12px;font-size:26px}
   <button class="btn dark" onclick="shareRef()">📤 Share on WhatsApp</button>
 </div>
 <h2 style="font-size:20px">Team Members</h2>
-<div class="row"><div><b>👤 Ali Raza</b><p>5 Hens • Joined 2 days ago</p></div><span class="green">+Rs 150</span></div>
-<div class="row"><div><b>👤 Usman Khan</b><p>3 Hens • Joined 5 days ago</p></div><span class="green">+Rs 90</span></div>
-<div class="row"><div><b>👤 Bilal Ahmed</b><p>10 Hens • Joined 1 week ago</p></div><span class="green">+Rs 300</span></div>
+<div class="row"><div><b>No team members yet</b><p>Invite friends to build your team</p></div><span>👥</span></div>
 </div>
 
 <div id="profilePage" class="page">
@@ -164,14 +161,14 @@ h2{margin:18px 0 12px;font-size:26px}
   <span class="pill">👑 VIP Member</span>
 </div>
 <div class="grid">
-  <div class="box">💰 <span class="tag">Balance</span><h1>Rs 2,450</h1><p>Available to withdraw</p></div>
-  <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><p>Active hens</p></div>
+  <div class="box">💰 <span class="tag">Balance</span><h1>Rs 0</h1><p>Available to withdraw</p></div>
+  <div class="box">🐔 <span class="tag">My Hens</span><h1>0</h1><p>Active hens</p></div>
 </div>
-<button class="btn gold" onclick="alert('Withdraw request received! Payment will be sent to your EasyPaisa 03446183269.')">💸 Withdraw to EasyPaisa</button>
+<button class="btn gold" onclick="alert('Your balance is Rs 0. Sell eggs first to earn.')">💸 Withdraw to EasyPaisa</button>
 <div style="margin-top:14px">
-  <div class="row"><b>📦 My Orders</b><span>›</span></div>
-  <div class="row"><b>🥚 Egg History</b><span>›</span></div>
-  <div class="row"><b>👥 My Team</b><span>12 Members</span></div>
+  <div class="row"><b>📦 My Orders</b><span>0</span></div>
+  <div class="row"><b>🥚 Egg History</b><span>0</span></div>
+  <div class="row"><b>👥 My Team</b><span>0 Members</span></div>
   <div class="row"><b>🎧 Support</b><span>›</span></div>
   <div class="row"><b style="color:#f87171">🚪 Logout</b><span>›</span></div>
 </div>
@@ -212,7 +209,7 @@ h2{margin:18px 0 12px;font-size:26px}
 <div id="sellPage" style="display:none;position:fixed;inset:0;background:#0a0a0a;z-index:9998;overflow:auto;padding:20px">
   <button onclick="document.getElementById('sellPage').style.display='none'" style="background:none;border:none;color:#f5b301;font-size:18px">← Back</button>
   <h2>🥚 Sell Eggs</h2>
-  <p style="color:#a8a29e">You have 40 eggs in stock, Rs 30 per egg. Payment will be sent to your EasyPaisa.</p>
+  <p style="color:#a8a29e">You have 0 eggs in stock, Rs 30 per egg. Payment will be sent to your EasyPaisa.</p>
   <p>How Many Eggs to Sell?</p>
   <input id="sellQty" class="field" type="number" placeholder="Example: 40" oninput="document.getElementById('sellTotal').innerText='Total: Rs '+((this.value||0)*30).toLocaleString()">
   <p id="sellTotal" style="color:#f5b301;font-size:20px;font-weight:900">Total: Rs 0</p>
@@ -267,11 +264,7 @@ function confirmSell(){
   let q=document.getElementById('sellQty').value;
   let num=document.getElementById('sellNumber').value;
   if(!q||q<1){alert('Please enter how many eggs to sell');return}
-  if(q>40){alert('You only have 40 eggs in stock');return}
-  if(num.length<10){alert('Please enter a valid EasyPaisa number');return}
-  document.getElementById('sellMsg').innerText='✅ Eggs sold successfully! Rs '+(q*30).toLocaleString()+' will be sent to your EasyPaisa.';
-  let msg='Sell Eggs Request%0AEggs: '+q+'%0ATotal: Rs '+(q*30)+'%0AEasyPaisa: '+num;
-  window.open('https://wa.me/923446183269?text='+msg);
+  alert('You have 0 eggs in stock. Buy hens first to earn eggs.');
 }
 function refUrl(){return location.origin+location.pathname+'?ref=AHMED123'}
 function copyRef(){
