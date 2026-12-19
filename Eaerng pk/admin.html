@@ -7,15 +7,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#0a0a0a;color:#fff;padding:16px}<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Panel - Poultry Farm Hub</title>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<style>
-*{box-sizing:border-box;font-family:Arial}
 body{margin:0;background:#0a0a0a;color:#fff;padding:16px}
 h2{margin:18px 0 12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -86,6 +77,9 @@ function login(){
   if(document.getElementById('pass').value=='1234'){
     document.getElementById('login').style.display='none';
     document.getElementById('panel').style.display='block';
+    const statusRef = db.ref('adminStatus');
+    statusRef.set({online:true, time:Date.now()});
+    statusRef.onDisconnect().set({online:false, time:Date.now()});
     loadOrders();
     loadChats();
   }else alert('Wrong Password');
@@ -143,141 +137,6 @@ function loadChats(){
     const data = snap.val() || {};
     chatData = data;
     if(document.getElementById('chatsSection').style.display=='block') markSeen();
-    let html='';
-    Object.keys(data).forEach(num=>{
-      html += '<div class="card"><b>📱 '+num+'</b>';
-      Object.values(data[num]).forEach(m=>{
-        html += '<div class="'+(m.from=='user'?'msgUser':'msgAdmin')+'">'
-          + (m.img ? '<img src="'+m.img+'">' : '')
-          + (m.text || '')
-          + '</div>';
-      });
-      html += '<input id="reply-'+num+'" placeholder="Reply likho...">'
-        + '<button class="btn gold" onclick="replyUser(\''+num+'\')">➤ Send Reply</button></div>';
-    });
-    document.getElementById('adminChats').innerHTML = html || '<div class="card"><p>Abhi koi message nahi hai</p></div>';
-  });
-}
-function replyUser(num){
-  const t = document.getElementById('reply-'+num).value.trim();
-  if(!t) return;
-  db.ref('support/'+num).push({from:'admin', text:t, time:Date.now()});
-}
-</script>
-</body>
-</html>
-h2{margin:18px 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{background:#161616;border:1px solid #3a2f10;border-radius:18px;padding:16px}
-.box h1{margin:8px 0 0;color:#f5b301;font-size:32px}
-.box p{color:#a8a29e;margin:0}
-.card{background:#161616;border:1px solid #3a2f10;border-radius:18px;padding:16px;margin-bottom:12px}
-.card p{color:#a8a29e;margin:5px 0}
-.btn{border:none;padding:12px 18px;border-radius:12px;font-weight:900;font-size:15px;margin-right:8px;margin-top:8px}
-.green{background:#22c55e;color:#fff}
-.red{background:#ef4444;color:#fff}
-.gold{background:#f5b301;color:#111;width:100%;padding:15px}
-input{width:100%;padding:15px;border-radius:12px;font-size:17px;margin:10px 0}
-.msgUser{background:#2a2a2a;border-radius:14px;padding:10px 14px;margin:8px 40px 8px 0;color:#fff}
-.msgAdmin{background:#f5b301;border-radius:14px;padding:10px 14px;margin:8px 0 8px 40px;color:#111;font-weight:bold}
-.msgUser img,.msgAdmin img{width:100%;max-width:220px;border-radius:10px;display:block}
-.tabs{display:flex;gap:10px;margin:20px 0 14px}
-.tab{flex:1;padding:15px;border-radius:14px;border:1px solid #f5b301;background:#161616;color:#f5b301;font-size:16px;font-weight:900;cursor:pointer}
-.tab.active{background:#f5b301;color:#111}
-</style>
-</head>
-<body>
-
-<div id="login">
-  <h2 style="text-align:center">🐔 Poultry Farm Hub</h2>
-  <p style="text-align:center;color:#f5b301;font-weight:900">👑 ADMIN PANEL</p>
-  <input id="pass" type="password" placeholder="Enter Admin Password">
-  <button class="btn gold" onclick="login()">Login</button>
-</div>
-
-<div id="panel" style="display:none">
-  <h2>👑 Admin Dashboard</h2>
-  <div class="grid">
-    <div class="box"><p>📦 Total Orders</p><h1 id="totalOrders">0</h1></div>
-    <div class="box"><p>⏳ Pending</p><h1 id="pending">0</h1></div>
-    <div class="box"><p>🐔 Hens Sold</p><h1 id="sold">0</h1></div>
-    <div class="box"><p>💰 Total Earning</p><h1 id="earning">Rs 0</h1></div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" id="tabOrders" onclick="showTab('orders')">📦 Orders</button>
-    <button class="tab" id="tabChats" onclick="showTab('chats')">🎧 Support Chats</button>
-  </div>
-
-  <div id="ordersSection">
-    <div id="orders"><div class="card"><p>Loading...</p></div></div>
-  </div>
-
-  <div id="chatsSection" style="display:none">
-    <div id="adminChats"><div class="card"><p>Loading...</p></div></div>
-  </div>
-</div>
-
-<script>
-firebase.initializeApp({
-  apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
-  authDomain: "earnpk-58b93.firebaseapp.com",
-  databaseURL: "https://earnpk-58b93-default-rtdb.firebaseio.com",
-  projectId: "earnpk-58b93",
-  storageBucket: "earnpk-58b93.firebasestorage.app",
-  messagingSenderId: "586937710484",
-  appId: "1:586937710484:web:383f06c7ae304c485a4181"
-});
-const db = firebase.database();
-
-function login(){
-  if(document.getElementById('pass').value=='1234'){
-    document.getElementById('login').style.display='none';
-    document.getElementById('panel').style.display='block';
-    loadOrders();
-    loadChats();
-  }else alert('Wrong Password');
-}
-
-function showTab(name){
-  document.getElementById('ordersSection').style.display = name=='orders' ? 'block' : 'none';
-  document.getElementById('chatsSection').style.display = name=='chats' ? 'block' : 'none';
-  document.getElementById('tabOrders').classList.toggle('active', name=='orders');
-  document.getElementById('tabChats').classList.toggle('active', name=='chats');
-}
-
-function loadOrders(){
-  db.ref('orders').on('value', snap=>{
-    const data = snap.val() || {};
-    const ids = Object.keys(data).reverse();
-    let pending=0, sold=0, earning=0, html='';
-    ids.forEach(id=>{
-      const o=data[id];
-      if(o.status=='Pending') pending++;
-      if(o.status=='Approved'){ sold+=Number(o.qty||1); earning+=Number(o.price||0); }
-      html += `<div class="card">
-        <b>${o.hen||'Hen'} x${o.qty||1} - Rs ${o.price||0}</b>
-        <p>User: ${o.user||'-'}</p>
-        <p>Trx ID: ${o.trx||'-'}</p>
-        <p>Status: <span style="color:#f5b301">${o.status||'Pending'}</span></p>
-        <button class="btn green" onclick="setStatus('${id}','Approved')">✅ Approve</button>
-        <button class="btn red" onclick="setStatus('${id}','Rejected')">❌ Reject</button>
-      </div>`;
-    });
-    document.getElementById('totalOrders').innerText=ids.length;
-    document.getElementById('pending').innerText=pending;
-    document.getElementById('sold').innerText=sold;
-    document.getElementById('earning').innerText='Rs '+earning;
-    document.getElementById('orders').innerHTML = html || '<div class="card"><p>Abhi koi order nahi hai</p></div>';
-  });
-}
-function setStatus(id,status){
-  db.ref('orders/'+id).update({status:status});
-}
-
-function loadChats(){
-  db.ref('support').on('value', snap=>{
-    const data = snap.val() || {};
     let html='';
     Object.keys(data).forEach(num=>{
       html += '<div class="card"><b>📱 '+num+'</b>';
