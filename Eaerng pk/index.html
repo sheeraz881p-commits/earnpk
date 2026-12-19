@@ -113,12 +113,20 @@ h2{margin:18px 0 12px;font-size:26px}
   <span id="buyQty" style="font-size:22px;padding:0 18px">1</span>
   <button onclick="qtyChange(1)" style="width:48px;height:48px;font-size:22px;border-radius:12px">+</button>
   <div style="background:#161616;border:1px solid #f5b301;border-radius:16px;padding:16px;margin-top:25px">
-    <b style="color:#4ade80">EasyPaisa par payment bhejo</b>
+    <b style="color:#4ade80">Send Payment to EasyPaisa</b>
     <p style="font-size:22px;font-weight:900;margin:10px 0">03XX-XXXXXXX</p>
     <p style="color:#a8a29e;margin:0">Account Name: Ahmed</p>
   </div>
-  <p style="margin-top:20px">Apna Mobile Number</p>
+  <p style="margin-top:20px">Your Mobile Number</p>
   <input id="payNumber" type="tel" placeholder="03xx-xxxxxxx" style="display:block;width:100%;padding:15px;border-radius:12px;font-size:17px">
+  <p>Transaction ID (Trx ID)</p>
+  <input id="trxId" type="text" placeholder="Example: 12345678901" style="display:block;width:100%;padding:15px;border-radius:12px;font-size:17px">
+  <p>Payment Screenshot</p>
+  <label style="display:block;background:#161616;border:1px dashed #f5b301;border-radius:12px;padding:18px;text-align:center;color:#f5b301;font-weight:900">
+    📸 Upload Screenshot
+    <input id="payShot" type="file" accept="image/*" style="display:none" onchange="showShot(this)">
+  </label>
+  <img id="shotPreview" style="display:none;width:100%;border-radius:12px;margin-top:12px">
   <h3 id="buyTotal"></h3>
   <button onclick="confirmOrder()" class="btn gold">Confirm Order</button>
   <p id="orderMsg" style="color:#4ade80;text-align:center;font-weight:900"></p>
@@ -147,15 +155,29 @@ function updateBuy(){
   document.getElementById('buyQty').innerText=qty;
   document.getElementById('buyTotal').innerText='Total: Rs '+(unitPrice*qty).toLocaleString();
 }
+function showShot(input){
+  if(input.files && input.files[0]){
+    let img=document.getElementById('shotPreview');
+    img.src=URL.createObjectURL(input.files[0]);
+    img.style.display='block';
+  }
+}
 function confirmOrder(){
-  if(document.getElementById('payNumber').value.length<10){alert('Pehle sahi mobile number likho');return}
-  document.getElementById('orderMsg').innerText='✅ Order mil gaya! EasyPaisa payment ke baad hen mil jaye gi.';
+  let num=document.getElementById('payNumber').value;
+  let trx=document.getElementById('trxId').value;
+  let shot=document.getElementById('payShot').files.length;
+  if(num.length<10){alert('Please enter a valid mobile number');return}
+  if(trx.length<5){alert('Please enter your Transaction ID');return}
+  if(!shot){alert('Please upload your payment screenshot');return}
+  document.getElementById('orderMsg').innerText='✅ Order received! Your hen will be added after payment verification.';
+  let msg='New Order%0AHen: '+document.getElementById('buyTitle').innerText+'%0AQuantity: '+qty+'%0ATotal: Rs '+(unitPrice*qty)+'%0AMobile: '+num+'%0ATrx ID: '+trx;
+  window.open('https://wa.me/923XXXXXXXXX?text='+msg);
 }
 let installPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 document.getElementById('installBtn').onclick=async()=>{
   if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}
-  else{alert('To install, tap the Chrome ⋮ menu and select "Install app"')}
+  else{alert('To install, tap the Chrome menu and select "Install app"')}
 };
 if(window.matchMedia('(display-mode: standalone)').matches){
   document.getElementById('installBox').style.display='none';
