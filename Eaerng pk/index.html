@@ -109,9 +109,14 @@ h2{margin:18px 0 12px;font-size:26px}
   <h2 id="buyTitle"></h2>
   <p id="buyPrice" style="color:#f5b301;font-size:20px;font-weight:900"></p>
   <p>Quantity</p>
-  <button onclick="qtyChange(-1)" style="width:48px;height:48px;font-size:22px;border-radius:12px">-</button>
-  <span id="buyQty" style="font-size:22px;padding:0 18px">1</span>
-  <button onclick="qtyChange(1)" style="width:48px;height:48px;font-size:22px;border-radius:12px">+</button>
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <button onclick="qtyChange(-1)" style="width:48px;height:48px;font-size:22px;border-radius:12px">-</button>
+      <span id="buyQty" style="font-size:22px;padding:0 18px">1</span>
+      <button onclick="qtyChange(1)" style="width:48px;height:48px;font-size:22px;border-radius:12px">+</button>
+    </div>
+    <span id="buyTotal" style="color:#f5b301;font-size:20px;font-weight:900"></span>
+  </div>
   <div style="background:#161616;border:1px solid #f5b301;border-radius:16px;padding:16px;margin-top:25px">
     <b style="color:#4ade80">Send Payment to EasyPaisa</b>
     <p style="font-size:22px;font-weight:900;margin:10px 0">03XX-XXXXXXX</p>
@@ -127,8 +132,7 @@ h2{margin:18px 0 12px;font-size:26px}
     <input id="payShot" type="file" accept="image/*" style="display:none" onchange="showShot(this)">
   </label>
   <img id="shotPreview" style="display:none;width:100%;border-radius:12px;margin-top:12px">
-  <h3 id="buyTotal"></h3>
-  <button onclick="confirmOrder()" class="btn gold">Confirm Order</button>
+  <button onclick="confirmOrder()" class="btn gold" style="margin-top:20px">Confirm Order</button>
   <p id="orderMsg" style="color:#4ade80;text-align:center;font-weight:900"></p>
 </div>
 
