@@ -6,9 +6,8 @@
 <link rel="manifest" href="manifest.json">
 <title>Poultry Farm Hub</title>
 <style>
-*{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{height:100%;overflow:hidden}
-body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 110px}
+*{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 120px}
 input[type=radio]{display:none}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900}
@@ -16,37 +15,43 @@ input[type=radio]{display:none}
 .avatar{width:44px;height:44px;border-radius:50%;background:#f5b301;color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #22c55e}
 h2{margin:18px 0 12px;font-size:26px}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;min-height:185px;background:linear-gradient(120deg,#6b4e00,#f5b301 55%,#ffe29a);border:1px solid #f5b301}
-.hero img{position:absolute;right:0;bottom:0;height:105%;width:58%;object-fit:contain;object-position:bottom right;filter:drop-shadow(0 10px 15px rgba(0,0,0,.35))}
+.hero img{position:absolute;right:0;bottom:0;height:105%;width:58%;object-fit:contain;object-position:bottom right}
 .hero small{background:rgba(0,0,0,.25);padding:5px 10px;border-radius:8px}
 .hero h1{font-size:54px;margin:10px 0;position:relative;z-index:2}
 .pill{display:inline-block;background:#064e2b;color:#4ade80;border:1px solid #22c55e;padding:8px 14px;border-radius:20px;font-weight:900;position:relative;z-index:2}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .box{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:16px}
 .tag{background:#2a2a2a;padding:5px 10px;border-radius:8px;font-size:14px}
-.box h1{font-size:46px;margin:10px 0}
-.btn{display:block;text-align:center;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:8px}
+.box h1{font-size:42px;margin:10px 0}
+.box p{color:#a8a29e;margin:0}
+.btn{display:block;text-align:center;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
 .gold{background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111}
 .dark{background:transparent;color:#4ade80;border:1px solid #22c55e}
-.card{margin-top:14px;background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:18px;display:flex;justify-content:space-between;align-items:center}
-.card p{color:#a8a29e;margin:6px 0 0}
-.copy{width:52px;height:52px;border:1px solid #f5b301;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.card{margin-top:14px;background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:18px}
+.card p{color:#a8a29e;margin:6px 0 0;word-break:break-all}
 .product{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:22px;padding:14px;display:flex;gap:14px;margin-bottom:14px;align-items:center}
 .product img{width:110px;height:110px;object-fit:contain;border-radius:16px;background:#f5b301;padding:6px}
 .whiteHen{filter:grayscale(1) brightness(2.4) contrast(.75)}
 .goldenHen{filter:sepia(.7) saturate(2.2) hue-rotate(-12deg) brightness(1.15)}
-.info{flex:1}
-.info h3{margin:0 0 6px;font-size:19px}
+.info{flex:1}.info h3{margin:0 0 6px;font-size:19px}
 .price{color:#f5b301;font-weight:900;font-size:18px}
 .eggs{color:#a8a29e;font-size:14px;margin-top:4px}
 .buy{background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;border:none;padding:11px 28px;border-radius:12px;font-size:16px;font-weight:900;margin-top:10px}
-.bottom{position:fixed;bottom:28px;left:10px;right:10px;background:#050505;border:1px solid #f5b301;border-radius:24px;display:flex;justify-content:space-around;padding:10px 0 12px;text-align:center;font-size:13px;color:#a8a29e;z-index:10}
-.bottom label{cursor:pointer;padding:0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:16px;padding:15px;margin-bottom:10px}
+.row p{color:#a8a29e;margin:4px 0 0;font-size:13px}
+.green{color:#4ade80;font-weight:900}
+.barRow{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}
+.barRow b{width:40px}
+.bar{flex:1;height:14px;background:#2a2a2a;border-radius:8px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#b97f00,#f5b301,#ffd76a);border-radius:8px}
+.barRow span{width:58px;text-align:right;color:#f5b301;font-weight:900}
+.bottom{position:fixed;bottom:20px;left:10px;right:10px;background:#050505;border:1px solid #f5b301;border-radius:24px;display:flex;justify-content:space-around;padding:10px 0 12px;text-align:center;font-size:13px;color:#a8a29e;z-index:10}
+.bottom label{cursor:pointer;padding:0 8px}
 .bottom span{font-size:26px;display:block}
 .page{display:none}
-#tabHome:checked~#homePage{display:block}
-#tabProducts:checked~#productsPage{display:block}
-#tabHome:checked~.bottom label:nth-child(1){color:#f5b301}
-#tabProducts:checked~.bottom label:nth-child(2){color:#f5b301}
+#tabHome:checked~#homePage,#tabProducts:checked~#productsPage,#tabOutput:checked~#outputPage,#tabTeam:checked~#teamPage,#tabProfile:checked~#profilePage{display:block}
+#tabHome:checked~.bottom label:nth-child(1),#tabProducts:checked~.bottom label:nth-child(2),#tabOutput:checked~.bottom label:nth-child(3),#tabTeam:checked~.bottom label:nth-child(4),#tabProfile:checked~.bottom label:nth-child(5){color:#f5b301}
+.field{display:block;width:100%;padding:15px;border-radius:12px;font-size:17px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -65,6 +70,9 @@ h2{margin:18px 0 12px;font-size:26px}
 
 <input type="radio" name="tab" id="tabHome" checked>
 <input type="radio" name="tab" id="tabProducts">
+<input type="radio" name="tab" id="tabOutput">
+<input type="radio" name="tab" id="tabTeam">
+<input type="radio" name="tab" id="tabProfile">
 
 <div class="top">
   <div class="logo"><div class="logoIcon">🐔</div>Poultry Farm Hub</div>
@@ -80,11 +88,12 @@ h2{margin:18px 0 12px;font-size:26px}
 </div>
 <div class="grid">
   <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><label class="btn gold" for="tabProducts">Buy Hens</label></div>
-  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>40</h1><button class="btn dark">Sell Eggs</button></div>
+  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>40</h1><label class="btn dark" for="tabOutput">Sell Eggs</label></div>
 </div>
 <div class="card">
-  <div><b style="font-size:20px">Your Referral Link</b><p>Team: 12 Members</p></div>
-  <div class="copy">📋</div>
+  <b style="font-size:20px">Your Referral Link</b>
+  <p id="refLink">Team: 12 Members</p>
+  <button class="btn gold" onclick="copyRef()">📋 Copy Referral Link</button>
 </div>
 </div>
 
@@ -104,6 +113,70 @@ h2{margin:18px 0 12px;font-size:26px}
 </div>
 </div>
 
+<div id="outputPage" class="page">
+<h2>Output</h2>
+<div class="hero">
+  <img src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
+  <small>Today's Eggs</small><h1>25</h1>
+  <div class="pill">↗ +5 More Than Yesterday</div>
+</div>
+<div class="grid">
+  <div class="box">🥚 <span class="tag">Total Eggs</span><h1>1,250</h1><p>Total eggs so far</p></div>
+  <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><p>Each hen lays 2-3 eggs daily</p></div>
+  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>40</h1><p>Ready to sell</p></div>
+  <div class="box">💰 <span class="tag">Egg Value</span><h1>Rs 1,200</h1><p>Rs 30 per egg</p></div>
+</div>
+<div class="card">
+  <h3 style="margin:0 0 14px">📈 Daily Output</h3>
+  <div class="barRow"><b>Mon</b><div class="bar"><div class="fill" style="width:72%"></div></div><span>18 🥚</span></div>
+  <div class="barRow"><b>Tue</b><div class="bar"><div class="fill" style="width:80%"></div></div><span>20 🥚</span></div>
+  <div class="barRow"><b>Wed</b><div class="bar"><div class="fill" style="width:64%"></div></div><span>16 🥚</span></div>
+  <div class="barRow"><b>Thu</b><div class="bar"><div class="fill" style="width:88%"></div></div><span>22 🥚</span></div>
+  <div class="barRow"><b>Fri</b><div class="bar"><div class="fill" style="width:100%"></div></div><span>25 🥚</span></div>
+</div>
+<button class="btn gold" onclick="document.getElementById('sellPage').style.display='block'">🥚 Sell Eggs</button>
+</div>
+
+<div id="teamPage" class="page">
+<h2>My Team</h2>
+<div class="grid" style="margin-top:0">
+  <div class="box">👥 <span class="tag">Total Members</span><h1>12</h1><p>Active team members</p></div>
+  <div class="box">💰 <span class="tag">Team Income</span><h1>Rs 850</h1><p>Total commission earned</p></div>
+</div>
+<div class="card">
+  <b style="font-size:18px">Invite Friends and Earn</b>
+  <p>Share your referral link. You will earn commission on every hen your team buys.</p>
+  <button class="btn gold" onclick="copyRef()">📋 Copy Referral Link</button>
+  <button class="btn dark" onclick="shareRef()">📤 Share on WhatsApp</button>
+</div>
+<h2 style="font-size:20px">Team Members</h2>
+<div class="row"><div><b>👤 Ali Raza</b><p>5 Hens • Joined 2 days ago</p></div><span class="green">+Rs 150</span></div>
+<div class="row"><div><b>👤 Usman Khan</b><p>3 Hens • Joined 5 days ago</p></div><span class="green">+Rs 90</span></div>
+<div class="row"><div><b>👤 Bilal Ahmed</b><p>10 Hens • Joined 1 week ago</p></div><span class="green">+Rs 300</span></div>
+</div>
+
+<div id="profilePage" class="page">
+<h2>Profile</h2>
+<div class="card" style="text-align:center;margin-top:0">
+  <div class="avatar" style="width:80px;height:80px;font-size:40px;margin:0 auto">👤</div>
+  <h3 style="margin:12px 0 4px;font-size:22px">Ahmed</h3>
+  <p>03446183269</p>
+  <span class="pill">👑 VIP Member</span>
+</div>
+<div class="grid">
+  <div class="box">💰 <span class="tag">Balance</span><h1>Rs 2,450</h1><p>Available to withdraw</p></div>
+  <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><p>Active hens</p></div>
+</div>
+<button class="btn gold" onclick="alert('Withdraw request received! Payment will be sent to your EasyPaisa 03446183269.')">💸 Withdraw to EasyPaisa</button>
+<div style="margin-top:14px">
+  <div class="row"><b>📦 My Orders</b><span>›</span></div>
+  <div class="row"><b>🥚 Egg History</b><span>›</span></div>
+  <div class="row"><b>👥 My Team</b><span>12 Members</span></div>
+  <div class="row"><b>🎧 Support</b><span>›</span></div>
+  <div class="row"><b style="color:#f87171">🚪 Logout</b><span>›</span></div>
+</div>
+</div>
+
 <div id="buyPage" style="display:none;position:fixed;inset:0;background:#0a0a0a;z-index:9998;overflow:auto;padding:20px">
   <button onclick="document.getElementById('buyPage').style.display='none'" style="background:none;border:none;color:#f5b301;font-size:18px">← Back</button>
   <h2 id="buyTitle"></h2>
@@ -119,13 +192,13 @@ h2{margin:18px 0 12px;font-size:26px}
   </div>
   <div style="background:#161616;border:1px solid #f5b301;border-radius:16px;padding:16px;margin-top:25px">
     <b style="color:#4ade80">Send Payment to EasyPaisa</b>
-    <p style="font-size:22px;font-weight:900;margin:10px 0">03XX-XXXXXXX</p>
+    <p style="font-size:24px;font-weight:900;margin:10px 0">03446183269</p>
     <p style="color:#a8a29e;margin:0">Account Name: Ahmed</p>
   </div>
   <p style="margin-top:20px">Your Mobile Number</p>
-  <input id="payNumber" type="tel" placeholder="03xx-xxxxxxx" style="display:block;width:100%;padding:15px;border-radius:12px;font-size:17px">
+  <input id="payNumber" class="field" type="tel" placeholder="03xx-xxxxxxx">
   <p>Transaction ID (Trx ID)</p>
-  <input id="trxId" type="text" placeholder="Example: 12345678901" style="display:block;width:100%;padding:15px;border-radius:12px;font-size:17px">
+  <input id="trxId" class="field" type="text" placeholder="Example: 12345678901">
   <p>Payment Screenshot</p>
   <label style="display:block;background:#161616;border:1px dashed #f5b301;border-radius:12px;padding:18px;text-align:center;color:#f5b301;font-weight:900">
     📸 Upload Screenshot
@@ -136,12 +209,25 @@ h2{margin:18px 0 12px;font-size:26px}
   <p id="orderMsg" style="color:#4ade80;text-align:center;font-weight:900"></p>
 </div>
 
+<div id="sellPage" style="display:none;position:fixed;inset:0;background:#0a0a0a;z-index:9998;overflow:auto;padding:20px">
+  <button onclick="document.getElementById('sellPage').style.display='none'" style="background:none;border:none;color:#f5b301;font-size:18px">← Back</button>
+  <h2>🥚 Sell Eggs</h2>
+  <p style="color:#a8a29e">You have 40 eggs in stock, Rs 30 per egg. Payment will be sent to your EasyPaisa.</p>
+  <p>How Many Eggs to Sell?</p>
+  <input id="sellQty" class="field" type="number" placeholder="Example: 40" oninput="document.getElementById('sellTotal').innerText='Total: Rs '+((this.value||0)*30).toLocaleString()">
+  <p id="sellTotal" style="color:#f5b301;font-size:20px;font-weight:900">Total: Rs 0</p>
+  <p>Your EasyPaisa Number</p>
+  <input id="sellNumber" class="field" type="tel" placeholder="03xx-xxxxxxx">
+  <button onclick="confirmSell()" class="btn gold" style="margin-top:20px">Sell Now</button>
+  <p id="sellMsg" style="color:#4ade80;text-align:center;font-weight:900"></p>
+</div>
+
 <div class="bottom">
   <label for="tabHome"><span>🏠</span>Home</label>
   <label for="tabProducts"><span>📦</span>Products</label>
-  <label><span>📈</span>Output</label>
-  <label><span>👥</span>Team</label>
-  <label><span>👤</span>Profile</label>
+  <label for="tabOutput"><span>📈</span>Output</label>
+  <label for="tabTeam"><span>👥</span>Team</label>
+  <label for="tabProfile"><span>👤</span>Profile</label>
 </div>
 
 <script>
@@ -175,7 +261,25 @@ function confirmOrder(){
   if(!shot){alert('Please upload your payment screenshot');return}
   document.getElementById('orderMsg').innerText='✅ Order received! Your hen will be added after payment verification.';
   let msg='New Order%0AHen: '+document.getElementById('buyTitle').innerText+'%0AQuantity: '+qty+'%0ATotal: Rs '+(unitPrice*qty)+'%0AMobile: '+num+'%0ATrx ID: '+trx;
-  window.open('https://wa.me/923XXXXXXXXX?text='+msg);
+  window.open('https://wa.me/923446183269?text='+msg);
+}
+function confirmSell(){
+  let q=document.getElementById('sellQty').value;
+  let num=document.getElementById('sellNumber').value;
+  if(!q||q<1){alert('Please enter how many eggs to sell');return}
+  if(q>40){alert('You only have 40 eggs in stock');return}
+  if(num.length<10){alert('Please enter a valid EasyPaisa number');return}
+  document.getElementById('sellMsg').innerText='✅ Eggs sold successfully! Rs '+(q*30).toLocaleString()+' will be sent to your EasyPaisa.';
+  let msg='Sell Eggs Request%0AEggs: '+q+'%0ATotal: Rs '+(q*30)+'%0AEasyPaisa: '+num;
+  window.open('https://wa.me/923446183269?text='+msg);
+}
+function refUrl(){return location.origin+location.pathname+'?ref=AHMED123'}
+function copyRef(){
+  if(navigator.clipboard){navigator.clipboard.writeText(refUrl())}
+  alert('Referral link copied: '+refUrl());
+}
+function shareRef(){
+  window.open('https://wa.me/?text='+encodeURIComponent('Join Poultry Farm Hub and start earning: '+refUrl()));
 }
 let installPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
