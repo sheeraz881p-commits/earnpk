@@ -23,6 +23,9 @@ input{width:100%;padding:15px;border-radius:12px;font-size:17px;margin:10px 0}
 .msgUser{background:#2a2a2a;border-radius:14px;padding:10px 14px;margin:8px 40px 8px 0;color:#fff}
 .msgAdmin{background:#f5b301;border-radius:14px;padding:10px 14px;margin:8px 0 8px 40px;color:#111;font-weight:bold}
 .msgUser img,.msgAdmin img{width:100%;max-width:220px;border-radius:10px;display:block}
+.tabs{display:flex;gap:10px;margin:20px 0 14px}
+.tab{flex:1;padding:15px;border-radius:14px;border:1px solid #f5b301;background:#161616;color:#f5b301;font-size:16px;font-weight:900;cursor:pointer}
+.tab.active{background:#f5b301;color:#111}
 </style>
 </head>
 <body>
@@ -42,10 +45,19 @@ input{width:100%;padding:15px;border-radius:12px;font-size:17px;margin:10px 0}
     <div class="box"><p>🐔 Hens Sold</p><h1 id="sold">0</h1></div>
     <div class="box"><p>💰 Total Earning</p><h1 id="earning">Rs 0</h1></div>
   </div>
-  <h2>📦 Orders</h2>
-  <div id="orders"><div class="card"><p>Loading...</p></div></div>
-  <h2>🎧 Support Chats</h2>
-  <div id="adminChats"><div class="card"><p>Loading...</p></div></div>
+
+  <div class="tabs">
+    <button class="tab active" id="tabOrders" onclick="showTab('orders')">📦 Orders</button>
+    <button class="tab" id="tabChats" onclick="showTab('chats')">🎧 Support Chats</button>
+  </div>
+
+  <div id="ordersSection">
+    <div id="orders"><div class="card"><p>Loading...</p></div></div>
+  </div>
+
+  <div id="chatsSection" style="display:none">
+    <div id="adminChats"><div class="card"><p>Loading...</p></div></div>
+  </div>
 </div>
 
 <script>
@@ -67,6 +79,13 @@ function login(){
     loadOrders();
     loadChats();
   }else alert('Wrong Password');
+}
+
+function showTab(name){
+  document.getElementById('ordersSection').style.display = name=='orders' ? 'block' : 'none';
+  document.getElementById('chatsSection').style.display = name=='chats' ? 'block' : 'none';
+  document.getElementById('tabOrders').classList.toggle('active', name=='orders');
+  document.getElementById('tabChats').classList.toggle('active', name=='chats');
 }
 
 function loadOrders(){
