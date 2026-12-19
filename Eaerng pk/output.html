@@ -5,8 +5,8 @@
 <title>Poultry Farm Hub - Output</title>
 <style>
 *{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden}
-body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 110px}
+html,body{height:100%}
+body{margin:0;background:#0a0a0a;color:#fff;padding:14px 16px 110px;overflow:auto}
 a{color:inherit;text-decoration:none}
 .hide{display:none}
 .top{display:flex;justify-content:space-between;align-items:center}
@@ -65,19 +65,19 @@ input[type=text],input[type=number]{width:100%;padding:14px;border-radius:12px;b
 
 <div class="hero">
   <img src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
-  <small>Today Eggs</small><h1>25</h1>
-  <div class="pill">↗ +5 Kal Se Zyada</div>
+  <small>Today's Eggs</small><h1>25</h1>
+  <div class="pill">↗ +5 More Than Yesterday</div>
 </div>
 
 <div class="grid">
-  <div class="box">🥚 <span class="tag">Total Eggs</span><h1>1,250</h1><p>Ab tak ke kul anday</p></div>
-  <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><p>Har hen roz 2-3 anday</p></div>
-  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>40</h1><p>Bechne ke liye tayyar</p></div>
-  <div class="box">💰 <span class="tag">Egg Value</span><h1>Rs 1,200</h1><p>Rs 30 per anda</p></div>
+  <div class="box">🥚 <span class="tag">Total Eggs</span><h1>1,250</h1><p>Total eggs so far</p></div>
+  <div class="box">🐔 <span class="tag">My Hens</span><h1>10</h1><p>Each hen lays 2-3 eggs daily</p></div>
+  <div class="box">🎁 <span class="tag">Egg Stock</span><h1>40</h1><p>Ready to sell</p></div>
+  <div class="box">💰 <span class="tag">Egg Value</span><h1>Rs 1,200</h1><p>Rs 30 per egg</p></div>
 </div>
 
 <div class="card">
-  <h3>📈 Roz Ki Output</h3>
+  <h3>📈 Daily Output</h3>
   <div class="row"><b>Mon</b><div class="bar"><div class="fill" style="width:72%"></div></div><span>18 🥚</span></div>
   <div class="row"><b>Tue</b><div class="bar"><div class="fill" style="width:80%"></div></div><span>20 🥚</span></div>
   <div class="row"><b>Wed</b><div class="bar"><div class="fill" style="width:64%"></div></div><span>16 🥚</span></div>
@@ -90,22 +90,21 @@ input[type=text],input[type=number]{width:100%;padding:14px;border-radius:12px;b
 <div class="overlay" id="sellBox">
   <div class="payBox">
     <h3>🥚 Sell Eggs</h3>
-    <p>Stock mein 40 anday hain, Rs 30 per anda. Kitne bechne hain likho, paisay is Easypaisa par milenge.</p>
-    <div class="number"><small>🟢 EASYPAISA NUMBER</small><b>03446183269</b></div>
-    <label class="flabel">Kitne Anday Bechne Hain?</label>
-    <input type="number" placeholder="Misal: 40">
-    <label class="flabel">Apna Easypaisa Number</label>
+    <p>You have 40 eggs in stock, Rs 30 per egg. Enter how many eggs you want to sell. Payment will be sent to your EasyPaisa.</p>
+    <label class="flabel">How Many Eggs to Sell?</label>
+    <input type="number" placeholder="Example: 40">
+    <label class="flabel">Your EasyPaisa Number</label>
     <input type="text" placeholder="03XX-XXXXXXX">
     <input class="hide doneCheck" type="checkbox" id="sellDone">
-    <label class="send" for="sellDone">Sell Karo</label>
-    <div class="done">✅ Anday sell ho gaye! Paisay Easypaisa par bhej diye jayenge.</div>
-    <label class="close" for="sellClose">Band Karo</label>
+    <label class="send" for="sellDone">Sell Now</label>
+    <div class="done">✅ Eggs sold successfully! Payment will be sent to your EasyPaisa.</div>
+    <label class="close" for="sellClose">Close</label>
   </div>
 </div>
 
 <div class="bottom">
   <a href="index.html"><span>🏠</span>Home</a>
-  <a href="products.html"><span>📦</span>Products</a>
+  <a href="index.html"><span>📦</span>Products</a>
   <div class="active"><span>📈</span>Output</div>
   <a href="team.html"><span>👥</span>Team</a>
   <a href="profile.html"><span>👤</span>Profile</a>
