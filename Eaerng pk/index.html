@@ -171,7 +171,7 @@ h2{margin:18px 0 12px;font-size:26px}
   <div class="row"><b>📦 My Orders</b><span>0</span></div>
   <div class="row"><b>🥚 Egg History</b><span>0</span></div>
   <div class="row"><b>👥 My Team</b><span>0 Members</span></div>
-  <div class="row"><b>🎧 Support</b><span>›</span></div>
+  <div class="row" onclick="openSupport()"><b>🎧 Support</b><span>›</span></div>
   <div class="row"><b style="color:#f87171">🚪 Logout</b><span>›</span></div>
 </div>
 </div>
@@ -221,6 +221,25 @@ h2{margin:18px 0 12px;font-size:26px}
   <p id="sellMsg" style="color:#4ade80;text-align:center;font-weight:900"></p>
 </div>
 
+<div id="supportPage" style="display:none;position:fixed;inset:0;background:#0a0a0a;z-index:10000;flex-direction:column">
+  <div style="display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid #3a2f10">
+    <button onclick="document.getElementById('supportPage').style.display='none'" style="background:none;border:none;color:#f5b301;font-size:22px">←</button>
+    <div style="width:44px;height:44px;border:1px solid #f5b301;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#161616">🐔</div>
+    <div><b>Support Team</b><div style="color:#4ade80;font-size:13px">● Online - Admin</div></div>
+  </div>
+  <div id="chatBox" style="flex:1;overflow:auto;padding:16px"></div>
+  <div style="display:flex;gap:8px;padding:10px 16px;flex-wrap:wrap">
+    <button onclick="quickMsg('Order Issue')" style="background:#161616;color:#f5b301;border:1px solid #f5b301;border-radius:20px;padding:8px 14px">Order Issue</button>
+    <button onclick="quickMsg('Payment Issue')" style="background:#161616;color:#f5b301;border:1px solid #f5b301;border-radius:20px;padding:8px 14px">Payment Issue</button>
+    <button onclick="quickMsg('Withdraw Issue')" style="background:#161616;color:#f5b301;border:1px solid #f5b301;border-radius:20px;padding:8px 14px">Withdraw Issue</button>
+  </div>
+  <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #3a2f10;align-items:center">
+    <label style="font-size:26px;cursor:pointer">📷<input type="file" accept="image/*" style="display:none" onchange="sendPhoto(this)"></label>
+    <input id="chatInput" placeholder="Type your message..." style="flex:1;padding:14px;border-radius:24px;border:1px solid #3a2f10;background:#161616;color:#fff;font-size:16px">
+    <button onclick="sendMsg()" style="width:50px;height:50px;border-radius:50%;border:none;background:#f5b301;font-size:20px">➤</button>
+  </div>
+</div>
+
 <div class="bottom">
   <label for="tabHome"><span>🏠</span>Home</label>
   <label for="tabProducts"><span>📦</span>Products</label>
@@ -240,6 +259,7 @@ firebase.initializeApp({
   appId: "1:586937710484:web:383f06c7ae304c485a4181"
 });
 const db = firebase.database();
+const myNum = '03446183269';
 
 let unitPrice=0,qty=1;
 function openBuy(name,price){
@@ -308,13 +328,12 @@ if(window.matchMedia('(display-mode: standalone)').matches){
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 
-// Admin se Approved hens check karna
 db.ref('orders').on('value', snap=>{
   const data = snap.val() || {};
   let myHens = 0;
   let myOrders = 0;
   Object.values(data).forEach(o=>{
-    if(o.user == '03446183269'){
+    if(o.user == myNum){
       myOrders++;
       if(o.status == 'Approved'){
         myHens += Number(o.qty || 1);
@@ -332,6 +351,48 @@ db.ref('orders').on('value', snap=>{
     }
   });
 });
+
+// Support Team Chat
+function openSupport(){
+  document.getElementById('supportPage').style.display='flex';
+  db.ref('support/'+myNum).on('value', snap=>{
+    const data = snap.val() || {};
+    let html = '<div style="background:#1c1c1c;border-radius:16px;padding:12px;max-width:80%;margin-bottom:10px">Assalamualaikum! Poultry Farm Hub Support me khush amdeed. Aap ko kya help chahiye?</div>';
+    Object.values(data).forEach(m=>{
+      const mine = m.from=='user';
+      html += '<div style="display:flex;justify-content:'+(mine?'flex-end':'flex-start')+';margin-bottom:10px"><div style="background:'+(mine?'#f5b301':'#1c1c1c')+';color:'+(mine?'#111':'#fff')+';border-radius:16px;padding:12px;max-width:80%">'
+        + (m.img ? '<img src="'+m.img+'" style="width:100%;border-radius:10px">' : '')
+        + (m.text || '')
+        + '</div></div>';
+    });
+    const box = document.getElementById('chatBox');
+    box.innerHTML = html;
+    box.scrollTop = box.scrollHeight;
+  });
+}
+function sendMsg(){
+  const t = document.getElementById('chatInput').value.trim();
+  if(!t) return;
+  db.ref('support/'+myNum).push({from:'user', text:t, time:Date.now()});
+  document.getElementById('chatInput').value='';
+}
+function quickMsg(t){
+  db.ref('support/'+myNum).push({from:'user', text:t, time:Date.now()});
+}
+function sendPhoto(input){
+  const file = input.files[0];
+  if(!file) return;
+  const img = new Image();
+  img.onload = ()=>{
+    const c = document.createElement('canvas');
+    const s = Math.min(1, 600/img.width);
+    c.width = img.width*s;
+    c.height = img.height*s;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    db.ref('support/'+myNum).push({from:'user', img:c.toDataURL('image/jpeg',0.6), time:Date.now()});
+  };
+  img.src = URL.createObjectURL(file);
+}
 </script>
 
 </body>
