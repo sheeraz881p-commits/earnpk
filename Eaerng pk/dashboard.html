@@ -3,6 +3,8 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poultry Farm Hub</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
@@ -43,6 +45,10 @@ h2{margin:18px 0 12px;font-size:26px}
 #tabProducts:checked~#productsPage{display:block}
 #tabHome:checked~.bottom label:nth-child(1){color:#f5b301}
 #tabProducts:checked~.bottom label:nth-child(2){color:#f5b301}
+.bellWrap{position:relative;cursor:pointer;font-size:24px;line-height:1}
+.badge{position:absolute;top:-8px;right:-10px;background:#ef4444;color:#fff;font-size:12px;font-weight:900;min-width:20px;height:20px;border-radius:50%;display:none;align-items:center;justify-content:center;padding:0 5px;border:2px solid #0a0a0a}
+.notiRow{background:linear-gradient(180deg,#1c1c1c,#101010);border:1px solid #3a2f10;border-radius:16px;padding:15px;margin-bottom:10px}
+.notiRow p{color:#a8a29e;margin:4px 0 0;font-size:13px}
 </style>
 </head>
 <body>
@@ -52,7 +58,13 @@ h2{margin:18px 0 12px;font-size:26px}
 
 <div class="top">
   <div class="logo"><div class="logoIcon">🐔</div>Poultry Farm Hub</div>
-  <div style="display:flex;gap:14px;align-items:center"><span style="font-size:24px">🔔</span><a href="profile.html" class="avatar" style="text-decoration:none">👤</a></div>
+  <div style="display:flex;gap:18px;align-items:center"><span class="bellWrap" onclick="openNoti()">🔔<span id="notiBadge" class="badge">0</span></span><a href="profile.html" class="avatar" style="text-decoration:none">👤</a></div>
+</div>
+
+<div id="notiPage" style="display:none;position:fixed;inset:0;background:#0a0a0a;z-index:9998;overflow:auto;padding:20px">
+  <button onclick="document.getElementById('notiPage').style.display='none'" style="background:none;border:none;color:#f5b301;font-size:18px">← Back</button>
+  <h2>🔔 Notifications</h2>
+  <div id="notiList"></div>
 </div>
 
 <div id="homePage" class="page">
@@ -95,6 +107,67 @@ h2{margin:18px 0 12px;font-size:26px}
   <label><span>👥</span>Team</label>
   <label><span>👤</span>Profile</label>
 </div>
+
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyCSDsOqU9nCMPpfQ7YQw0R2Ga9H9YAIRkQ",
+  authDomain: "earnpk-58b93.firebaseapp.com",
+  databaseURL: "https://earnpk-58b93-default-rtdb.firebaseio.com",
+  projectId: "earnpk-58b93",
+  storageBucket: "earnpk-58b93.firebasestorage.app",
+  messagingSenderId: "586937710484",
+  appId: "1:586937710484:web:383f06c7ae304c485a4181"
+});
+const db = firebase.database();
+const myNum = '03446183269';
+
+let notiItems = [];
+function renderNoti(){
+  const seen = Number(localStorage.getItem('notiSeen') || 0);
+  const unread = notiItems.filter(n => n.time > seen).length;
+  const badge = document.getElementById('notiBadge');
+  badge.innerText = unread;
+  badge.style.display = unread ? 'flex' : 'none';
+  const list = document.getElementById('notiList');
+  if(!notiItems.length){
+    list.innerHTML = '<div class="notiRow"><b>No notifications yet</b><p>Admin ki update yahan aaye gi</p></div>';
+    return;
+  }
+  list.innerHTML = notiItems.slice().sort((a,b)=>b.time-a.time).map(n =>
+    '<div class="notiRow"><b>'+n.title+'</b><p>'+n.text+'</p><p>'+new Date(n.time).toLocaleString()+'</p></div>'
+  ).join('');
+}
+function openNoti(){
+  document.getElementById('notiPage').style.display='block';
+  localStorage.setItem('notiSeen', Date.now());
+  setTimeout(renderNoti, 300);
+}
+let supportNoti = [], orderNoti = [], adminNoti = [];
+function mergeNoti(){ notiItems = supportNoti.concat(orderNoti, adminNoti); renderNoti(); }
+db.ref('support/'+myNum).on('value', snap=>{
+  const data = snap.val() || {};
+  supportNoti = Object.values(data).filter(m => m.from != 'user').map(m => ({
+    title:'🎧 Support Team', text: m.text || 'Admin ne photo bheji hai', time: m.time || 0
+  }));
+  mergeNoti();
+});
+db.ref('orders').on('value', snap=>{
+  const data = snap.val() || {};
+  orderNoti = Object.values(data).filter(o => o.user == myNum && (o.status=='Approved' || o.status=='Rejected')).map(o => ({
+    title: o.status=='Approved' ? '✅ Order Approved' : '❌ Order Rejected',
+    text: (o.hen || 'Order') + ' - Rs ' + (o.price || 0),
+    time: o.time || 0
+  }));
+  mergeNoti();
+});
+db.ref('notifications').on('value', snap=>{
+  const data = snap.val() || {};
+  adminNoti = Object.values(data).filter(n => !n.user || n.user == myNum).map(n => ({
+    title: n.title || '📢 Admin Update', text: n.text || n.message || '', time: n.time || 0
+  }));
+  mergeNoti();
+});
+</script>
 
 </body>
 </html>
