@@ -119,7 +119,7 @@ firebase.initializeApp({
   appId: "1:586937710484:web:383f06c7ae304c485a4181"
 });
 const db = firebase.database();
-const myNum = '03446183269';
+let myNum = localStorage.getItem('userPhone') || '';
 
 let notiItems = [];
 function renderNoti(){
@@ -144,29 +144,47 @@ function openNoti(){
 }
 let supportNoti = [], orderNoti = [], adminNoti = [];
 function mergeNoti(){ notiItems = supportNoti.concat(orderNoti, adminNoti); renderNoti(); }
-db.ref('support/'+myNum).on('value', snap=>{
-  const data = snap.val() || {};
-  supportNoti = Object.values(data).filter(m => m.from != 'user').map(m => ({
-    title:'🎧 Support Team', text: m.text || 'Admin ne photo bheji hai', time: m.time || 0
-  }));
-  mergeNoti();
-});
-db.ref('orders').on('value', snap=>{
-  const data = snap.val() || {};
-  orderNoti = Object.values(data).filter(o => o.user == myNum && (o.status=='Approved' || o.status=='Rejected')).map(o => ({
-    title: o.status=='Approved' ? '✅ Order Approved' : '❌ Order Rejected',
-    text: (o.hen || 'Order') + ' - Rs ' + (o.price || 0),
-    time: o.time || 0
-  }));
-  mergeNoti();
-});
-db.ref('notifications').on('value', snap=>{
-  const data = snap.val() || {};
-  adminNoti = Object.values(data).filter(n => !n.user || n.user == myNum).map(n => ({
-    title: n.title || '📢 Admin Update', text: n.text || n.message || '', time: n.time || 0
-  }));
-  mergeNoti();
-});
+function startNoti(){
+  if(myNum){
+    db.ref('support/'+myNum).on('value', snap=>{
+      const data = snap.val() || {};
+      supportNoti = Object.values(data).filter(m => m.from != 'user').map(m => ({
+        title:'🎧 Support Team', text: m.text || 'Admin ne photo bheji hai', time: m.time || 0
+      }));
+      mergeNoti();
+    });
+  }
+  db.ref('orders').on('value', snap=>{
+    const data = snap.val() || {};
+    orderNoti = Object.values(data).filter(o => o.user == myNum && (o.status=='Approved' || o.status=='Rejected')).map(o => ({
+      title: o.status=='Approved' ? '✅ Order Approved' : '❌ Order Rejected',
+      text: (o.hen || 'Order') + ' - Rs ' + (o.price || 0),
+      time: o.time || 0
+    }));
+    mergeNoti();
+  });
+  db.ref('notifications').on('value', snap=>{
+    const data = snap.val() || {};
+    adminNoti = Object.values(data).filter(n => !n.user || n.user == myNum).map(n => ({
+      title: n.title || '📢 Admin Update', text: n.text || n.message || '', time: n.time || 0
+    }));
+    mergeNoti();
+  });
+}
+if(myNum){
+  startNoti();
+}else{
+  let userEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
+  if(userEmail){
+    db.ref('users').orderByChild('email').equalTo(userEmail).once('value').then(snap=>{
+      snap.forEach(child=>{ myNum = child.val().phone || ''; });
+      if(myNum) localStorage.setItem('userPhone', myNum);
+      startNoti();
+    });
+  }else{
+    startNoti();
+  }
+}
 </script>
 
 </body>
