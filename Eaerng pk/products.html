@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -21,7 +22,7 @@ h2{margin:18px 0 14px;font-size:26px}
 .info{flex:1}
 .info h3{margin:0 0 6px;font-size:19px}
 .price{color:#f5b301;font-weight:900;font-size:18px}
-.eggs{color:#a8a29e;font-size:14px;margin-top:4px}
+.eggs{color:#4ade80;font-size:14px;margin-top:6px;font-weight:bold}
 .buy{display:inline-block;background:linear-gradient(180deg,#ffd76a,#f5b301);color:#111;padding:11px 28px;border-radius:12px;font-size:16px;font-weight:900;cursor:pointer;margin-top:10px}
 .bottom{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;background:#050505;border:1px solid #f5b301;border-radius:24px;display:flex;justify-content:space-around;padding:10px 0 12px;text-align:center;font-size:13px;color:#a8a29e;z-index:5}
 .bottom span{font-size:26px;display:block}
@@ -62,23 +63,38 @@ input[type=text],input[type=file]{width:100%;padding:14px;border-radius:12px;bor
 
 <div class="product">
   <img src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
-  <div class="info"><h3>Brown Layer Hen</h3><div class="price">Rs 1,500 / Hen</div><div class="eggs">🥚 250 Eggs / Year</div><label class="buy" for="buyBrown">Buy</label></div>
+  <div class="info">
+    <h3>Brown Layer Hen</h3>
+    <div class="price">Rs 1,500 / Hen</div>
+    <div class="eggs">🥚 Daily: 3 Eggs = Rs 60</div>
+    <label class="buy" for="buyBrown">Buy</label>
+  </div>
 </div>
 
 <div class="product">
   <img class="whiteHen" src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
-  <div class="info"><h3>White Layer Hen</h3><div class="price">Rs 320 / Hen</div><div class="eggs">🥚 280 Eggs / Year</div><label class="buy" for="buyWhite">Buy</label></div>
+  <div class="info">
+    <h3>White Layer Hen</h3>
+    <div class="price">Rs 320 / Hen</div>
+    <div class="eggs">🥚 Daily: 1 Egg = Rs 20</div>
+    <label class="buy" for="buyWhite">Buy</label>
+  </div>
 </div>
 
 <div class="product">
   <img class="goldenHen" src="https://static.vecteezy.com/system/resources/thumbnails/060/240/495/small/brown-hen-with-egg-side-view-on-transparent-background-png.png" alt="">
-  <div class="info"><h3>Golden Misri Hen</h3><div class="price">Rs 1,800 / Hen</div><div class="eggs">🥚 200 Eggs / Year</div><label class="buy" for="buyGolden">Buy</label></div>
+  <div class="info">
+    <h3>Golden Misri Hen</h3>
+    <div class="price">Rs 1,800 / Hen</div>
+    <div class="eggs">🥚 Daily: 4 Eggs = Rs 80</div>
+    <label class="buy" for="buyGolden">Buy</label>
+  </div>
 </div>
 
 <div class="overlay" id="payBrown">
   <div class="payBox">
     <h3>Brown Layer Hen</h3>
-    <p>Easypaisa number par payment bhejo, phir TRX ID aur proof lagao.</p>
+    <p>Payment bhejo, phir TRX ID aur proof lagao.</p>
     <div class="number"><small>🟢 EASYPAISA NUMBER</small><b>03446183269</b></div>
     <div class="amount">Amount: <b>Rs 1,500</b></div>
     <label class="flabel">TRX ID</label>
@@ -95,7 +111,7 @@ input[type=text],input[type=file]{width:100%;padding:14px;border-radius:12px;bor
 <div class="overlay" id="payWhite">
   <div class="payBox">
     <h3>White Layer Hen</h3>
-    <p>Easypaisa number par payment bhejo, phir TRX ID aur proof lagao.</p>
+    <p>Payment bhejo, phir TRX ID aur proof lagao.</p>
     <div class="number"><small>🟢 EASYPAISA NUMBER</small><b>03446183269</b></div>
     <div class="amount">Amount: <b>Rs 320</b></div>
     <label class="flabel">TRX ID</label>
@@ -112,7 +128,7 @@ input[type=text],input[type=file]{width:100%;padding:14px;border-radius:12px;bor
 <div class="overlay" id="payGolden">
   <div class="payBox">
     <h3>Golden Misri Hen</h3>
-    <p>Easypaisa number par payment bhejo, phir TRX ID aur proof lagao.</p>
+    <p>Payment bhejo, phir TRX ID aur proof lagao.</p>
     <div class="number"><small>🟢 EASYPAISA NUMBER</small><b>03446183269</b></div>
     <div class="amount">Amount: <b>Rs 1,800</b></div>
     <label class="flabel">TRX ID</label>
